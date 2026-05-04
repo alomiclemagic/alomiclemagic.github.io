@@ -1,803 +1,487 @@
-import { useState, useEffect } from "react";
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mom OS — Your Family Life, Systemized | alo.micle.magic</title>
+  <meta name="description" content="Free interactive tool for overwhelmed moms. Build your personalized morning routine, weekly rhythm, emergency plan, budget system and self-care shield — in minutes." />
+  <meta property="og:title" content="Mom OS — Your Family Life, Systemized" />
+  <meta property="og:description" content="Stop surviving. Start running your home on autopilot. Free tool for moms by alo.micle.magic." />
+  <meta property="og:url" content="https://alomiclemagic.github.io/mom-os.html" />
+  <link rel="canonical" href="https://alomiclemagic.github.io/mom-os.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body { background: #FBF7F2; font-family: 'DM Sans', sans-serif; color: #3D2E22; }
+    ::placeholder { color: #C4A882; }
+    textarea:focus { outline: none; border-color: #C17B74 !important; }
+    .card-hover { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.10); }
+    .btn { transition: transform 0.15s, opacity 0.15s; cursor: pointer; }
+    .btn:hover { opacity: 0.92; transform: scale(1.02); }
+    .btn:active { transform: scale(0.98); }
+    .fade-in { animation: fadeIn 0.45s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .pulse { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .system-result { white-space: pre-wrap; line-height: 1.85; }
+    .topnav { background: #3D2E22; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .topnav-logo { color: #E8956D; font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; text-decoration: none; }
+    .topnav-back { color: #C4A882; font-size: 13px; text-decoration: none; }
+    .topnav-back:hover { color: #fff; }
+    .lang-btn { background: none; border: 1.5px solid #C4A882; border-radius: 8px; padding: 4px 12px; font-size: 13px; font-family: 'DM Sans', sans-serif; color: #7A6555; cursor: pointer; transition: all 0.2s; }
+    .lang-btn.active { background: #C17B74; border-color: #C17B74; color: #fff; font-weight: 600; }
+    .lang-btn:hover:not(.active) { border-color: #C17B74; color: #C17B74; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #EDE0D4; }
+    ::-webkit-scrollbar-thumb { background: #C17B74; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <nav class="topnav">
+    <a href="https://alomiclemagic.github.io" class="topnav-logo">✨ alo.micle.magic</a>
+    <a href="https://alomiclemagic.github.io" class="topnav-back">← Back</a>
+  </nav>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
 
-const SYSTEMS = [
-  {
-    id: "morning",
-    emoji: "🌅",
-    title: "Morning Flow",
-    subtitle: "Start every day with calm",
-    color: "#E8956D",
-    bg: "#FFF5EF",
-    questions: [
-      "What time do you (ideally) wake up?",
-      "What are the 3 things that MUST happen before you leave home?",
-      "What's one thing just for YOU in the morning (even 5 minutes)?",
-      "What's the biggest morning chaos trigger you want to fix?",
-    ],
-  },
-  {
-    id: "weekly",
-    emoji: "📋",
-    title: "Weekly Rhythm",
-    subtitle: "Your week, on your terms",
-    color: "#7B9E87",
-    bg: "#F0F6F2",
-    questions: [
-      "Which day do you plan your week?",
-      "What are your non-negotiable weekly tasks (groceries, laundry, etc.)?",
-      "Which day is your hardest? What would make it easier?",
-      "What do you want more of in your week?",
-    ],
-  },
-  {
-    id: "emergency",
-    emoji: "🛡️",
-    title: "Emergency Protocol",
-    subtitle: "Ready for anything",
-    color: "#C17B74",
-    bg: "#FDF0EF",
-    questions: [
-      "Who are your 3 emergency contacts (name + role)?",
-      "Where are your important documents kept?",
-      "What's your backup plan if you're sick or unavailable?",
-      "What does your child's school need to know in an emergency?",
-    ],
-  },
-  {
-    id: "budget",
-    emoji: "💛",
-    title: "Money Rhythm",
-    subtitle: "Calm finances, not shame",
-    color: "#C9A84C",
-    bg: "#FDFAEE",
-    questions: [
-      "When do you get paid and what bills are due that week?",
-      "What are your 3 non-negotiable monthly expenses?",
-      "What's one money habit you want to build?",
-      "What would financial breathing room look like for you?",
-    ],
-  },
-  {
-    id: "selfcare",
-    emoji: "🌸",
-    title: "Self-Care Shield",
-    subtitle: "You can't pour from empty",
-    color: "#A67FA8",
-    bg: "#F8F0F9",
-    questions: [
-      "What fills your cup? (Even tiny things count)",
-      "When in your week can you protect 30 minutes just for you?",
-      "Who can you ask for help without guilt?",
-      "What does 'good enough' look like on hard days?",
-    ],
-  },
-];
+    const T = {
+      en: {
+        tagline: "You don't need more willpower. You need better systems.",
+        heroSub: "Answer 4 honest questions → get your personalised system, free.",
+        chooseLabel: "Choose a system to build",
+        builtBadge: n => `✨ ${n} of 5 systems built`,
+        donePill: "✓ Built", cardHint: "Tap to view or rebuild →",
+        upsellTitle: "Want all 5 as a printable kit? 📄",
+        upsellText: "The Mom OS Starter Kit — beautiful fillable templates, done-for-you examples, and your complete family system in one download.",
+        upsellBtn: "Get the Full Kit →",
+        footerText: "💙 Made with love for moms everywhere",
+        backBtn: "← Back", qOf: (c,t) => `Question ${c} of ${t}`,
+        placeholder: "Type your answer here — be honest, this is just for you 💙",
+        nextBtn: "Next →", buildBtn: "✨ Build My System",
+        prevLabel: "Your answers so far",
+        loadingTitle: "Building your system...", loadingSubtext: "Making it just for you",
+        resultSub: "Your personal system is ready 🎉",
+        moreSystems: "← More Systems", copyText: "Copy Text", copied: "Copied! ✓",
+        rebuildBtn: "Rebuild this system",
+        upsellResult: "Love this? Get all 5 as printable templates 📄",
+        upsellResultText: "The Mom OS Starter Kit — fill-in templates, done-for-you examples, your full family system in one gorgeous download.",
+        upsellResultBtn: "Get the Full Kit — $17 →",
+        builtOn: d => `Built on ${d}`, rebuild: "Rebuild", copy: "Copy", close: "Close",
+        yourSystem: t => `Your ${t}`,
+        aiIntro: "You are a warm, no-nonsense life coach for overwhelmed moms.",
+        aiLang: "Respond entirely in English.",
+      },
+      ro: {
+        tagline: "Nu ai nevoie de mai multă voință. Ai nevoie de sisteme mai bune.",
+        heroSub: "Răspunde la 4 întrebări sincere → primești sistemul tău personalizat, gratuit.",
+        chooseLabel: "Alege un sistem de construit",
+        builtBadge: n => `✨ ${n} din 5 sisteme construite`,
+        donePill: "✓ Gata", cardHint: "Atinge pentru a vedea sau reconstrui →",
+        upsellTitle: "Vrei toate 5 ca kit imprimabil? 📄",
+        upsellText: "Mom OS Starter Kit — șabloane frumoase de completat, exemple gata de folosit și sistemul tău complet într-un singur download.",
+        upsellBtn: "Ia Kitul Complet →",
+        footerText: "💙 Creat cu dragoste pentru mame de pretutindeni",
+        backBtn: "← Înapoi", qOf: (c,t) => `Întrebarea ${c} din ${t}`,
+        placeholder: "Scrie răspunsul tău aici — fii sinceră, acesta este doar pentru tine 💙",
+        nextBtn: "Următoarea →", buildBtn: "✨ Construiește-mi Sistemul",
+        prevLabel: "Răspunsurile tale până acum",
+        loadingTitle: "Îți construiesc sistemul...", loadingSubtext: "Personalizat special pentru tine",
+        resultSub: "Sistemul tău personal este gata 🎉",
+        moreSystems: "← Mai multe sisteme", copyText: "Copiază", copied: "Copiat! ✓",
+        rebuildBtn: "Reconstruiește acest sistem",
+        upsellResult: "Îți place? Ia toate 5 ca șabloane imprimabile 📄",
+        upsellResultText: "Mom OS Starter Kit — șabloane de completat, exemple gata de folosit și sistemul tău complet într-un download superb.",
+        upsellResultBtn: "Ia Kitul Complet — $17 →",
+        builtOn: d => `Construit pe ${d}`, rebuild: "Reconstruiește", copy: "Copiază", close: "Închide",
+        yourSystem: t => `Sistemul tău: ${t}`,
+        aiIntro: "Ești un coach de viață cald și practic pentru mame copleșite.",
+        aiLang: "Răspunde complet în limba română.",
+      },
+      fr: {
+        tagline: "Vous n'avez pas besoin de plus de volonté. Vous avez besoin de meilleurs systèmes.",
+        heroSub: "Répondez à 4 questions sincères → obtenez votre système personnalisé, gratuitement.",
+        chooseLabel: "Choisissez un système à construire",
+        builtBadge: n => `✨ ${n} systèmes sur 5 construits`,
+        donePill: "✓ Fait", cardHint: "Appuyez pour voir ou reconstruire →",
+        upsellTitle: "Voulez-vous les 5 en kit imprimable? 📄",
+        upsellText: "Le Mom OS Starter Kit — beaux modèles à remplir, exemples prêts à l'emploi et votre système familial complet en un téléchargement.",
+        upsellBtn: "Obtenir le Kit Complet →",
+        footerText: "💙 Créé avec amour pour les mamans du monde entier",
+        backBtn: "← Retour", qOf: (c,t) => `Question ${c} sur ${t}`,
+        placeholder: "Écrivez votre réponse ici — soyez honnête, c'est juste pour vous 💙",
+        nextBtn: "Suivante →", buildBtn: "✨ Construire Mon Système",
+        prevLabel: "Vos réponses jusqu'ici",
+        loadingTitle: "Construction de votre système...", loadingSubtext: "Personnalisé juste pour vous",
+        resultSub: "Votre système personnel est prêt 🎉",
+        moreSystems: "← Plus de systèmes", copyText: "Copier", copied: "Copié! ✓",
+        rebuildBtn: "Reconstruire ce système",
+        upsellResult: "Vous aimez? Obtenez les 5 en modèles imprimables 📄",
+        upsellResultText: "Le Mom OS Starter Kit — modèles à remplir, exemples prêts à l'emploi et votre système complet en un magnifique téléchargement.",
+        upsellResultBtn: "Obtenir le Kit Complet — $17 →",
+        builtOn: d => `Construit le ${d}`, rebuild: "Reconstruire", copy: "Copier", close: "Fermer",
+        yourSystem: t => `Votre ${t}`,
+        aiIntro: "Vous êtes un coach de vie chaleureux et pragmatique pour les mamans débordées.",
+        aiLang: "Répondez entièrement en français.",
+      },
+      es: {
+        tagline: "No necesitas más fuerza de voluntad. Necesitas mejores sistemas.",
+        heroSub: "Responde 4 preguntas honestas → obtén tu sistema personalizado, gratis.",
+        chooseLabel: "Elige un sistema para construir",
+        builtBadge: n => `✨ ${n} de 5 sistemas construidos`,
+        donePill: "✓ Listo", cardHint: "Toca para ver o reconstruir →",
+        upsellTitle: "¿Quieres los 5 como kit imprimible? 📄",
+        upsellText: "El Mom OS Starter Kit — hermosas plantillas para rellenar, ejemplos listos para usar y tu sistema familiar completo en una descarga.",
+        upsellBtn: "Obtener el Kit Completo →",
+        footerText: "💙 Hecho con amor para mamás de todo el mundo",
+        backBtn: "← Atrás", qOf: (c,t) => `Pregunta ${c} de ${t}`,
+        placeholder: "Escribe tu respuesta aquí — sé honesta, esto es solo para ti 💙",
+        nextBtn: "Siguiente →", buildBtn: "✨ Construir Mi Sistema",
+        prevLabel: "Tus respuestas hasta ahora",
+        loadingTitle: "Construyendo tu sistema...", loadingSubtext: "Hecho especialmente para ti",
+        resultSub: "Tu sistema personal está listo 🎉",
+        moreSystems: "← Más sistemas", copyText: "Copiar", copied: "¡Copiado! ✓",
+        rebuildBtn: "Reconstruir este sistema",
+        upsellResult: "¿Te encanta? Obtén los 5 como plantillas imprimibles 📄",
+        upsellResultText: "El Mom OS Starter Kit — plantillas para rellenar, ejemplos listos y tu sistema completo en una descarga preciosa.",
+        upsellResultBtn: "Obtener el Kit Completo — $17 →",
+        builtOn: d => `Construido el ${d}`, rebuild: "Reconstruir", copy: "Copiar", close: "Cerrar",
+        yourSystem: t => `Tu ${t}`,
+        aiIntro: "Eres una coach de vida cálida y práctica para mamás agobiadas.",
+        aiLang: "Responde completamente en español.",
+      },
+    };
 
-const STORAGE_KEY = "mom-os-systems";
+    const SYSTEMS = {
+      en: [
+        { id:"morning", emoji:"🌅", title:"Morning Flow", subtitle:"Start every day with calm", color:"#E8956D", bg:"#FFF5EF",
+          questions:["What time do you wake up, and what time does everyone need to leave?","What are the 3 things that MUST happen before you leave home?","What's one small thing just for YOU in the morning — even 5 minutes?","What's the biggest morning chaos trigger you want to fix?"] },
+        { id:"weekly", emoji:"📋", title:"Weekly Rhythm", subtitle:"Your week, on your terms", color:"#7B9E87", bg:"#F0F6F2",
+          questions:["Which day do you plan or prep for your week?","What are your non-negotiable weekly tasks (groceries, laundry, school admin...)?","Which day is your hardest? What would make it easier?","What would a good week feel like — what would be different?"] },
+        { id:"emergency", emoji:"🛡️", title:"Emergency Protocol", subtitle:"Ready for anything", color:"#C17B74", bg:"#FDF0EF",
+          questions:["Who are your 3 most important emergency contacts and their roles?","Where are your important documents kept (physical + digital)?","What's your backup plan if you're sick or suddenly unavailable?","What key info does your child's school or caregiver need in an emergency?"] },
+        { id:"budget", emoji:"💛", title:"Money Rhythm", subtitle:"Calm finances, not shame", color:"#C9A84C", bg:"#FDFAEE",
+          questions:["When do you get paid and what bills are due that same week?","What are your 3 non-negotiable monthly expenses you always protect?","What's one money habit you want to build this month?","What would financial breathing room actually look like for your family?"] },
+        { id:"selfcare", emoji:"🌸", title:"Self-Care Shield", subtitle:"You can't pour from empty", color:"#A67FA8", bg:"#F8F0F9",
+          questions:["What fills your cup — even tiny, free things count?","When in your week can you protect at least 30 minutes just for you?","Who in your life can you ask for help without feeling guilty?","What does good enough look like for you on a hard day?"] },
+      ],
+      ro: [
+        { id:"morning", emoji:"🌅", title:"Rutina de Dimineață", subtitle:"Începe fiecare zi cu calm", color:"#E8956D", bg:"#FFF5EF",
+          questions:["La ce oră te trezești și la ce oră trebuie să plece toată lumea?","Care sunt cele 3 lucruri care TREBUIE să se întâmple înainte de a pleca de acasă?","Care este un lucru mic doar pentru TINE dimineața — chiar și 5 minute?","Care este cel mai mare factor de haos dimineața pe care vrei să îl rezolvi?"] },
+        { id:"weekly", emoji:"📋", title:"Ritmul Săptămânal", subtitle:"Săptămâna ta, în termenii tăi", color:"#7B9E87", bg:"#F0F6F2",
+          questions:["În ce zi îți planifici săptămâna?","Care sunt sarcinile săptămânale de care nu te poți lipsi?","Care este cea mai grea zi? Ce ar face-o mai ușoară?","Cum ar arăta o săptămână bună pentru tine?"] },
+        { id:"emergency", emoji:"🛡️", title:"Protocol de Urgență", subtitle:"Pregătită pentru orice", color:"#C17B74", bg:"#FDF0EF",
+          questions:["Care sunt cele 3 contacte de urgență ale tale și rolurile lor?","Unde sunt păstrate documentele importante (fizic + digital)?","Care este planul tău de rezervă dacă ești bolnavă sau indisponibilă?","Ce informații cheie are nevoie școala copilului tău în caz de urgență?"] },
+        { id:"budget", emoji:"💛", title:"Ritmul Financiar", subtitle:"Finanțe calme, fără rușine", color:"#C9A84C", bg:"#FDFAEE",
+          questions:["Când ești plătită și ce facturi sunt scadente în aceeași săptămână?","Care sunt cele 3 cheltuieli lunare pe care le protejezi întotdeauna?","Care este un obicei financiar pe care vrei să îl construiești în această lună?","Cum ar arăta o marjă financiară pentru familia ta?"] },
+        { id:"selfcare", emoji:"🌸", title:"Scutul Grijii de Sine", subtitle:"Nu poți turna dintr-un vas gol", color:"#A67FA8", bg:"#F8F0F9",
+          questions:["Ce îți reîncarcă bateriile — chiar și lucrurile mici și gratuite contează?","Când în săptămâna ta poți proteja cel puțin 30 de minute doar pentru tine?","Pe cine poți cere ajutor fără să te simți vinovată?","Cum arată suficient de bine pentru tine într-o zi grea?"] },
+      ],
+      fr: [
+        { id:"morning", emoji:"🌅", title:"Routine du Matin", subtitle:"Commencez chaque journée avec calme", color:"#E8956D", bg:"#FFF5EF",
+          questions:["À quelle heure vous réveillez-vous et à quelle heure tout le monde doit-il partir?","Quelles sont les 3 choses qui DOIVENT se passer avant de quitter la maison?","Quelle est une petite chose juste pour VOUS le matin — même 5 minutes?","Quel est le plus grand facteur de chaos matinal que vous voulez résoudre?"] },
+        { id:"weekly", emoji:"📋", title:"Rythme Hebdomadaire", subtitle:"Votre semaine, à vos conditions", color:"#7B9E87", bg:"#F0F6F2",
+          questions:["Quel jour planifiez-vous votre semaine?","Quelles sont vos tâches hebdomadaires non négociables?","Quel est votre jour le plus difficile? Qu'est-ce qui le rendrait plus facile?","À quoi ressemblerait une bonne semaine pour vous?"] },
+        { id:"emergency", emoji:"🛡️", title:"Protocole d'Urgence", subtitle:"Prête pour tout", color:"#C17B74", bg:"#FDF0EF",
+          questions:["Quels sont vos 3 contacts d'urgence et leurs rôles?","Où sont conservés vos documents importants?","Quel est votre plan de secours si vous êtes indisponible?","Quelles informations clés l'école de votre enfant a-t-elle besoin en urgence?"] },
+        { id:"budget", emoji:"💛", title:"Rythme Financier", subtitle:"Des finances sereines, sans honte", color:"#C9A84C", bg:"#FDFAEE",
+          questions:["Quand êtes-vous payée et quelles factures sont dues cette semaine?","Quelles sont vos 3 dépenses mensuelles non négociables?","Quelle habitude financière voulez-vous construire ce mois-ci?","À quoi ressemblerait une marge financière pour votre famille?"] },
+        { id:"selfcare", emoji:"🌸", title:"Bouclier du Soin de Soi", subtitle:"On ne peut pas verser d'un vase vide", color:"#A67FA8", bg:"#F8F0F9",
+          questions:["Qu'est-ce qui vous recharge — même les petites choses gratuites?","Quand pouvez-vous protéger 30 minutes rien que pour vous?","À qui pouvez-vous demander de l'aide sans culpabilité?","À quoi ressemble suffisamment bien lors d'une journée difficile?"] },
+      ],
+      es: [
+        { id:"morning", emoji:"🌅", title:"Flujo Matutino", subtitle:"Empieza cada día con calma", color:"#E8956D", bg:"#FFF5EF",
+          questions:["¿A qué hora te despiertas y a qué hora tiene que salir todo el mundo?","¿Cuáles son las 3 cosas que DEBEN pasar antes de salir de casa?","¿Cuál es una pequeña cosa solo para TI por la mañana — incluso 5 minutos?","¿Cuál es el mayor desencadenante de caos matutino que quieres solucionar?"] },
+        { id:"weekly", emoji:"📋", title:"Ritmo Semanal", subtitle:"Tu semana, en tus términos", color:"#7B9E87", bg:"#F0F6F2",
+          questions:["¿Qué día planificas tu semana?","¿Cuáles son tus tareas semanales innegociables?","¿Cuál es tu día más difícil? ¿Qué lo haría más fácil?","¿Cómo sería una buena semana para ti?"] },
+        { id:"emergency", emoji:"🛡️", title:"Protocolo de Emergencia", subtitle:"Lista para todo", color:"#C17B74", bg:"#FDF0EF",
+          questions:["¿Quiénes son tus 3 contactos de emergencia y sus roles?","¿Dónde se guardan tus documentos importantes?","¿Cuál es tu plan de respaldo si no estás disponible?","¿Qué información clave necesita la escuela de tu hijo en emergencia?"] },
+        { id:"budget", emoji:"💛", title:"Ritmo Financiero", subtitle:"Finanzas tranquilas, sin vergüenza", color:"#C9A84C", bg:"#FDFAEE",
+          questions:["¿Cuándo cobras y qué facturas vencen esa semana?","¿Cuáles son tus 3 gastos mensuales innegociables?","¿Cuál es un hábito financiero que quieres construir este mes?","¿Cómo sería un margen financiero para tu familia?"] },
+        { id:"selfcare", emoji:"🌸", title:"Escudo del Autocuidado", subtitle:"No puedes dar lo que no tienes", color:"#A67FA8", bg:"#F8F0F9",
+          questions:["¿Qué te recarga — incluso las cosas pequeñas y gratuitas?","¿Cuándo puedes proteger 30 minutos solo para ti?","¿A quién puedes pedir ayuda sin sentirte culpable?","¿Cómo es suficientemente bueno para ti en un día difícil?"] },
+      ],
+    };
 
-async function generateSystem(systemTitle, answers, questions) {
-  const prompt = `You are a warm, practical life coach for overwhelmed moms. A mom just answered some questions to build her "${systemTitle}" system. 
+    const FLAGS = { en:"🇬🇧 EN", ro:"🇷🇴 RO", fr:"🇫🇷 FR", es:"🇪🇸 ES" };
 
-Her answers:
-${questions.map((q, i) => `Q: ${q}\nA: ${answers[i] || "Not answered"}`).join("\n\n")}
+    async function generateSystem(sys, answers, lang) {
+      const t = T[lang];
+      const prompt = `${t.aiIntro} A mom is building her "${sys.title}" system and answered these questions:
 
-Write her a personalized, actionable "${systemTitle}" system. Format it as:
-1. A warm 1-sentence affirmation (just for her)
-2. Her System Steps (3-6 numbered steps, specific to her answers)
-3. Her Trigger Phrase (a short phrase she says to herself to START this system)
-4. Her "Good Enough" version (what this looks like on hard days, in 1 sentence)
+${sys.questions.map((q,i) => `Q: ${q}\nA: ${answers[i]||"(skipped)"}`).join("\n\n")}
 
-Keep it warm, practical, and specific to HER answers. No fluff. She's a real mom with real constraints. Make her feel seen.`;
+Write her personalised "${sys.title}" system structured exactly like this:
 
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-20250514",
-      max_tokens: 1000,
-      messages: [{ role: "user", content: prompt }],
-    }),
-  });
-  const data = await response.json();
-  return data.content[0].text;
-}
+💌 [One warm sentence acknowledging what she shared]
 
-export default function MomOS() {
-  const [screen, setScreen] = useState("home"); // home | builder | result | dashboard
-  const [activeSystem, setActiveSystem] = useState(null);
-  const [answers, setAnswers] = useState([]);
-  const [currentQ, setCurrentQ] = useState(0);
-  const [currentAnswer, setCurrentAnswer] = useState("");
-  const [generatedSystem, setGeneratedSystem] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [savedSystems, setSavedSystems] = useState({});
-  const [showSaved, setShowSaved] = useState(null);
+📍 Her System Steps:
+[3–6 numbered, specific, actionable steps based on HER answers]
 
-  useEffect(() => {
-    try {
-      const load = async () => {
-        const result = await window.storage.get(STORAGE_KEY);
-        if (result) setSavedSystems(JSON.parse(result.value));
-      };
-      load();
-    } catch {}
-  }, []);
+⚡ Her Trigger Phrase:
+[4–8 words she says to START this system]
 
-  const saveSystems = async (updated) => {
-    setSavedSystems(updated);
-    try {
-      await window.storage.set(STORAGE_KEY, JSON.stringify(updated));
-    } catch {}
-  };
+🌿 Good Enough Version:
+[One sentence: what this looks like on hard days]
 
-  const startSystem = (sys) => {
-    setActiveSystem(sys);
-    setAnswers([]);
-    setCurrentQ(0);
-    setCurrentAnswer("");
-    setScreen("builder");
-  };
+${t.aiLang} Be warm, specific to HER answers. Make her feel seen.`;
 
-  const nextQuestion = () => {
-    const newAnswers = [...answers];
-    newAnswers[currentQ] = currentAnswer;
-    setAnswers(newAnswers);
-    setCurrentAnswer("");
-    if (currentQ + 1 < activeSystem.questions.length) {
-      setCurrentQ(currentQ + 1);
-    } else {
-      buildSystem(newAnswers);
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ model:"claude-sonnet-4-20250514", max_tokens:900, messages:[{role:"user",content:prompt}] })
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+      return data.content[0].text;
     }
-  };
 
-  const buildSystem = async (finalAnswers) => {
-    setScreen("result");
-    setLoading(true);
-    setGeneratedSystem("");
-    try {
-      const text = await generateSystem(
-        activeSystem.title,
-        finalAnswers,
-        activeSystem.questions
-      );
-      setGeneratedSystem(text);
-      const updated = {
-        ...savedSystems,
-        [activeSystem.id]: {
-          text,
-          answers: finalAnswers,
-          date: new Date().toLocaleDateString(),
-        },
+    function MomOS() {
+      const [lang, setLang] = useState("en");
+      const [screen, setScreen] = useState("home");
+      const [active, setActive] = useState(null);
+      const [answers, setAnswers] = useState([]);
+      const [qIdx, setQIdx] = useState(0);
+      const [answer, setAnswer] = useState("");
+      const [result, setResult] = useState("");
+      const [loading, setLoading] = useState(false);
+      const [saved, setSaved] = useState({});
+      const [viewing, setViewing] = useState(null);
+      const [copied, setCopied] = useState(false);
+      const topRef = useRef(null);
+      const t = T[lang];
+      const systems = SYSTEMS[lang];
+
+      useEffect(() => { try { const r = localStorage.getItem("mom-os-v2"); if(r) setSaved(JSON.parse(r)); } catch{} }, []);
+      const persist = u => { setSaved(u); try { localStorage.setItem("mom-os-v2", JSON.stringify(u)); } catch{} };
+      const scrollTop = () => setTimeout(() => topRef.current?.scrollIntoView({behavior:"smooth"}), 50);
+
+      const startSystem = sys => { setActive(sys); setAnswers([]); setQIdx(0); setAnswer(""); setResult(""); setScreen("builder"); scrollTop(); };
+
+      const nextQ = () => {
+        if (!answer.trim()) return;
+        const next = [...answers]; next[qIdx] = answer.trim(); setAnswers(next); setAnswer("");
+        if (qIdx + 1 < active.questions.length) { setQIdx(qIdx+1); }
+        else { buildIt(next); }
       };
-      saveSystems(updated);
-    } catch {
-      setGeneratedSystem(
-        "Oops — something went wrong. Your answers are safe. Please try again!"
+
+      const buildIt = async finalAnswers => {
+        setScreen("result"); setLoading(true); setResult(""); scrollTop();
+        try {
+          const text = await generateSystem(active, finalAnswers, lang);
+          setResult(text);
+          persist({...saved, [active.id]: {text, date: new Date().toLocaleDateString(), answers: finalAnswers, lang}});
+        } catch { setResult("Something went wrong — please try again!"); }
+        setLoading(false);
+      };
+
+      const copyResult = () => { navigator.clipboard?.writeText(result).then(() => { setCopied(true); setTimeout(()=>setCopied(false),2200); }); };
+      const completedCount = Object.keys(saved).length;
+      const pct = active ? Math.round((qIdx / active.questions.length)*100) : 0;
+
+      const LangBar = () => (
+        <div style={{background:"#EDE0D4",padding:"8px 16px",display:"flex",alignItems:"center",gap:8,justifyContent:"center",flexWrap:"wrap"}}>
+          <span style={{fontSize:11,color:"#7A6555"}}>🌍</span>
+          {Object.entries(FLAGS).map(([code,label]) => (
+            <button key={code} className={`lang-btn${lang===code?" active":""}`} onClick={()=>setLang(code)}>{label}</button>
+          ))}
+        </div>
       );
-    }
-    setLoading(false);
-  };
 
-  const progress = activeSystem
-    ? ((currentQ / activeSystem.questions.length) * 100).toFixed(0)
-    : 0;
+      const Upsell = () => (
+        <div style={s.upsell}>
+          <div style={s.upsellTitle}>{screen==="result" ? t.upsellResult : t.upsellTitle}</div>
+          <div style={s.upsellText}>{screen==="result" ? t.upsellResultText : t.upsellText}</div>
+          <a href="https://alomiclemagic.gumroad.com" target="_blank" style={s.upsellBtn} className="btn">
+            {screen==="result" ? t.upsellResultBtn : t.upsellBtn}
+          </a>
+        </div>
+      );
 
-  const completedCount = Object.keys(savedSystems).length;
-
-  return (
-    <div style={styles.shell}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        ::placeholder { color: #C4A882; }
-        textarea:focus, input:focus { outline: none; }
-        .card-hover { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
-        .card-hover:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
-        .btn-primary { transition: transform 0.15s, opacity 0.15s; cursor: pointer; }
-        .btn-primary:hover { transform: scale(1.02); opacity: 0.93; }
-        .btn-primary:active { transform: scale(0.98); }
-        .fade-in { animation: fadeIn 0.5s ease forwards; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-        .pulse { animation: pulse 2s infinite; }
-        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
-        .system-text { white-space: pre-wrap; line-height: 1.75; }
-      `}</style>
-
-      {/* HOME */}
-      {screen === "home" && (
-        <div style={styles.page} className="fade-in">
-          <div style={styles.header}>
-            <div style={styles.logoRow}>
-              <span style={styles.logo}>Mom OS</span>
-              <span style={styles.logoTag}>by alo.micle.magic</span>
+      if (screen==="home") return (
+        <div ref={topRef}>
+          <LangBar/>
+          <div style={s.page} className="fade-in">
+            <div style={s.hero}>
+              <div style={s.logo}>Mom OS</div>
+              <div style={s.by}>by alo.micle.magic</div>
+              <p style={s.quote}>{t.tagline}</p>
+              <p style={s.sub}>{t.heroSub}</p>
+              {completedCount>0 && <div style={s.badge}>{t.builtBadge(completedCount)}</div>}
             </div>
-            <p style={styles.heroSub}>
-              Your life, systemized. Built by you, for you.
-            </p>
-            <div style={styles.heroQuote}>
-              "You don't need more willpower.<br />You need better systems."
+            <p style={s.label}>{t.chooseLabel}</p>
+            <div style={s.grid}>
+              {systems.map(sys => {
+                const done = saved[sys.id];
+                return (
+                  <div key={sys.id} className="card-hover"
+                    style={{...s.card, background:sys.bg, borderLeft:`4px solid ${sys.color}`}}
+                    onClick={()=> done ? setViewing(sys.id) : startSystem(sys)}>
+                    <div style={s.cardRow}>
+                      <span style={{fontSize:28}}>{sys.emoji}</span>
+                      {done && <span style={{...s.pill, background:sys.color}}>{t.donePill}</span>}
+                    </div>
+                    <div style={{...s.cardTitle, color:sys.color}}>{sys.title}</div>
+                    <div style={s.cardSub}>{sys.subtitle}</div>
+                    {done && <div style={s.cardHint}>{t.cardHint}</div>}
+                  </div>
+                );
+              })}
             </div>
-            {completedCount > 0 && (
-              <div style={styles.progressPill}>
-                ✨ {completedCount} of 5 systems built
+            <Upsell/>
+            <div style={s.footer}>
+              <p>{t.footerText}</p>
+              <a href="https://alomiclemagic.github.io" style={s.footerLink}>alomiclemagic.github.io</a>
+            </div>
+            {viewing && (()=>{
+              const sys = systems.find(x=>x.id===viewing);
+              const sv = saved[viewing];
+              return (
+                <div style={s.overlay} onClick={()=>setViewing(null)}>
+                  <div style={{...s.modal, borderTop:`4px solid ${sys.color}`}} onClick={e=>e.stopPropagation()}>
+                    <div style={s.modalHead}>
+                      <span style={{fontFamily:"'Playfair Display',serif",fontSize:17,fontWeight:700}}>{sys.emoji} {sys.title}</span>
+                      <button style={s.closeBtn} onClick={()=>setViewing(null)}>✕</button>
+                    </div>
+                    <p style={{fontSize:11,color:"#B8A090",marginBottom:14}}>{t.builtOn(sv.date)}</p>
+                    <div className="system-result" style={{fontSize:14,color:"#3D2E22",lineHeight:1.8}}>{sv.text}</div>
+                    <div style={{display:"flex",gap:10,marginTop:20}}>
+                      {[{l:t.rebuild,bg:sys.color,fn:()=>{setViewing(null);startSystem(sys);}},
+                        {l:t.copy,bg:"#7B9E87",fn:()=>navigator.clipboard?.writeText(sv.text)},
+                        {l:t.close,bg:"#B8A090",fn:()=>setViewing(null)}
+                      ].map((b,i)=><button key={i} className="btn" style={{...s.modalBtn,background:b.bg}} onClick={b.fn}>{b.l}</button>)}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        </div>
+      );
+
+      if (screen==="builder") return (
+        <div ref={topRef}>
+          <LangBar/>
+          <div style={s.page} className="fade-in">
+            <button style={s.backBtn} onClick={()=>setScreen("home")}>{t.backBtn}</button>
+            <div style={{...s.builderTop, background:active.bg, borderBottom:`3px solid ${active.color}`}}>
+              <span style={{fontSize:40,display:"block",marginBottom:8}}>{active.emoji}</span>
+              <div style={{fontFamily:"'Playfair Display',serif",fontSize:26,fontWeight:700,color:active.color,marginBottom:4}}>{active.title}</div>
+              <div style={{fontSize:13,color:"#7A6555"}}>{active.subtitle}</div>
+            </div>
+            <div style={s.progressWrap}>
+              <div style={s.progressTrack}><div style={{...s.progressBar,width:`${pct}%`,background:active.color}}/></div>
+              <span style={s.progressLabel}>{t.qOf(qIdx+1, active.questions.length)}</span>
+            </div>
+            <div style={s.qCard} className="fade-in" key={qIdx}>
+              <p style={s.qText}>{active.questions[qIdx]}</p>
+              <textarea style={{...s.textarea, borderColor:answer.trim()?active.color:"#EDE0D4"}}
+                rows={4} placeholder={t.placeholder} value={answer}
+                onChange={e=>setAnswer(e.target.value)} autoFocus/>
+              <button className="btn" onClick={nextQ}
+                style={{...s.nextBtn, background:answer.trim()?active.color:"#D4C5B8", cursor:answer.trim()?"pointer":"default"}}>
+                {qIdx+1===active.questions.length ? t.buildBtn : t.nextBtn}
+              </button>
+            </div>
+            {answers.length>0 && (
+              <div style={s.prevBox}>
+                <p style={s.prevLabel}>{t.prevLabel}</p>
+                {answers.slice(0,qIdx).map((a,i)=>(
+                  <div key={i} style={{marginBottom:10}}>
+                    <span style={{display:"block",fontSize:11,color:"#B8A090",marginBottom:2}}>{active.questions[i]}</span>
+                    <span style={{display:"block",fontSize:13,color:"#3D2E22"}}>{a}</span>
+                  </div>
+                ))}
               </div>
             )}
           </div>
+        </div>
+      );
 
-          <p style={styles.sectionLabel}>Choose a system to build →</p>
-
-          <div style={styles.cardGrid}>
-            {SYSTEMS.map((sys) => {
-              const done = savedSystems[sys.id];
-              return (
-                <div
-                  key={sys.id}
-                  className="card-hover"
-                  style={{ ...styles.systemCard, background: sys.bg, borderLeft: `4px solid ${sys.color}` }}
-                  onClick={() => done ? setShowSaved(sys.id) : startSystem(sys)}
-                >
-                  <div style={styles.cardTop}>
-                    <span style={styles.cardEmoji}>{sys.emoji}</span>
-                    {done && <span style={{ ...styles.doneBadge, background: sys.color }}>✓ Done</span>}
-                  </div>
-                  <div style={{ ...styles.cardTitle, color: sys.color }}>{sys.title}</div>
-                  <div style={styles.cardSub}>{sys.subtitle}</div>
-                  {done && (
-                    <div style={styles.cardAction}>View or rebuild →</div>
-                  )}
+      if (screen==="result") return (
+        <div ref={topRef}>
+          <LangBar/>
+          <div style={s.page} className="fade-in">
+            {loading ? (
+              <div style={{textAlign:"center",paddingTop:80}}>
+                <span className="pulse" style={{fontSize:60,display:"block",marginBottom:20}}>✨</span>
+                <p style={{fontFamily:"'Playfair Display',serif",fontSize:22,color:"#C17B74",marginBottom:8}}>{t.loadingTitle}</p>
+                <p style={{fontSize:14,color:"#B8A090"}}>{t.loadingSubtext}</p>
+              </div>
+            ) : (
+              <>
+                <div style={{...s.resultTop, background:active?.bg}}>
+                  <span style={{fontSize:44,display:"block",marginBottom:8}}>{active?.emoji}</span>
+                  <div style={{fontFamily:"'Playfair Display',serif",fontSize:24,fontWeight:700,color:active?.color,marginBottom:4}}>{t.yourSystem(active?.title)}</div>
+                  <div style={{fontSize:14,color:"#7A6555"}}>{t.resultSub}</div>
                 </div>
-              );
-            })}
-          </div>
-
-          <div style={styles.footer}>
-            <p style={styles.footerText}>💙 Built with love for single moms everywhere</p>
-            <a href="https://alomiclemagic.github.io" target="_blank" style={styles.footerLink}>
-              alomiclemagic.github.io
-            </a>
-          </div>
-        </div>
-      )}
-
-      {/* SAVED SYSTEM VIEW */}
-      {screen === "home" && showSaved && (
-        <div style={styles.overlay} onClick={() => setShowSaved(null)}>
-          <div style={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <div style={styles.modalHeader}>
-              <span>{SYSTEMS.find(s => s.id === showSaved)?.emoji} {SYSTEMS.find(s => s.id === showSaved)?.title}</span>
-              <button style={styles.closeBtn} onClick={() => setShowSaved(null)}>✕</button>
-            </div>
-            <p style={{ ...styles.systemText, ...styles.system_text_style }}>
-              {savedSystems[showSaved]?.text}
-            </p>
-            <p style={styles.savedDate}>Built on {savedSystems[showSaved]?.date}</p>
-            <button
-              className="btn-primary"
-              style={styles.rebuildBtn}
-              onClick={() => { setShowSaved(null); startSystem(SYSTEMS.find(s => s.id === showSaved)); }}
-            >
-              Rebuild this system
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* BUILDER */}
-      {screen === "builder" && activeSystem && (
-        <div style={styles.page} className="fade-in">
-          <button style={styles.backBtn} onClick={() => setScreen("home")}>← Back</button>
-
-          <div style={{ ...styles.builderHeader, background: activeSystem.bg, borderBottom: `3px solid ${activeSystem.color}` }}>
-            <span style={styles.builderEmoji}>{activeSystem.emoji}</span>
-            <div style={{ ...styles.builderTitle, color: activeSystem.color }}>{activeSystem.title}</div>
-            <div style={styles.builderSub}>{activeSystem.subtitle}</div>
-          </div>
-
-          {/* Progress bar */}
-          <div style={styles.progressBar}>
-            <div style={{ ...styles.progressFill, width: `${progress}%`, background: activeSystem.color }} />
-          </div>
-          <p style={styles.progressText}>Question {currentQ + 1} of {activeSystem.questions.length}</p>
-
-          <div style={styles.questionCard} className="fade-in" key={currentQ}>
-            <p style={styles.questionText}>{activeSystem.questions[currentQ]}</p>
-            <textarea
-              style={styles.textarea}
-              placeholder="Type your answer here... be honest, this is just for you 💙"
-              value={currentAnswer}
-              onChange={(e) => setCurrentAnswer(e.target.value)}
-              rows={4}
-              autoFocus
-            />
-            <button
-              className="btn-primary"
-              style={{
-                ...styles.nextBtn,
-                background: currentAnswer.trim() ? activeSystem.color : "#D4C5B8",
-                cursor: currentAnswer.trim() ? "pointer" : "default",
-              }}
-              onClick={nextQuestion}
-              disabled={!currentAnswer.trim()}
-            >
-              {currentQ + 1 === activeSystem.questions.length ? "✨ Build My System" : "Next →"}
-            </button>
-          </div>
-
-          {currentQ > 0 && (
-            <div style={styles.prevAnswers}>
-              <p style={styles.prevLabel}>Your answers so far:</p>
-              {answers.slice(0, currentQ).map((a, i) => (
-                <div key={i} style={styles.prevItem}>
-                  <span style={styles.prevQ}>{activeSystem.questions[i]}</span>
-                  <span style={styles.prevA}>{a}</span>
+                <div style={s.resultBox} className="system-result">{result}</div>
+                <div style={{display:"flex",gap:12,marginBottom:12}}>
+                  <button className="btn" style={{...s.actionBtn,background:active?.color}} onClick={()=>setScreen("home")}>{t.moreSystems}</button>
+                  <button className="btn" style={{...s.actionBtn,background:copied?"#7B9E87":"#A67FA8"}} onClick={copyResult}>{copied?t.copied:t.copyText}</button>
                 </div>
-              ))}
-            </div>
-          )}
+                <button className="btn" style={{...s.rebuildBtn,borderColor:active?.color,color:active?.color}} onClick={()=>startSystem(active)}>{t.rebuildBtn}</button>
+                <Upsell/>
+              </>
+            )}
+          </div>
         </div>
-      )}
+      );
 
-      {/* RESULT */}
-      {screen === "result" && (
-        <div style={styles.page} className="fade-in">
-          {loading ? (
-            <div style={styles.loadingState}>
-              <div style={styles.loadingEmoji} className="pulse">✨</div>
-              <p style={styles.loadingText}>Building your personal system...</p>
-              <p style={styles.loadingSubtext}>Making it just for you</p>
-            </div>
-          ) : (
-            <>
-              <div style={{ ...styles.resultHeader, background: activeSystem?.bg }}>
-                <span style={styles.resultEmoji}>{activeSystem?.emoji}</span>
-                <div style={{ ...styles.resultTitle, color: activeSystem?.color }}>
-                  Your {activeSystem?.title}
-                </div>
-                <div style={styles.resultSub}>Your personal system is ready 🎉</div>
-              </div>
+      return null;
+    }
 
-              <div style={styles.systemBox} className="system-text">
-                {generatedSystem}
-              </div>
+    const s = {
+      page:{maxWidth:500,margin:"0 auto",padding:"28px 18px 60px"},
+      hero:{textAlign:"center",paddingBottom:32},
+      logo:{fontFamily:"'Playfair Display',serif",fontSize:40,fontWeight:700,color:"#C17B74",letterSpacing:"-1px"},
+      by:{fontSize:11,color:"#B8A090",letterSpacing:"0.07em",marginBottom:16},
+      quote:{fontFamily:"'Playfair Display',serif",fontStyle:"italic",fontSize:17,color:"#C17B74",lineHeight:1.55,background:"#FFF0EC",padding:"14px 20px",borderRadius:12,marginBottom:12},
+      sub:{fontSize:14,color:"#7A6555",lineHeight:1.6},
+      badge:{display:"inline-block",background:"#7B9E87",color:"#fff",fontSize:12,fontWeight:600,padding:"6px 16px",borderRadius:20,marginTop:14},
+      label:{fontSize:11,fontWeight:600,color:"#B8A090",letterSpacing:"0.1em",textTransform:"uppercase",marginBottom:12},
+      grid:{display:"flex",flexDirection:"column",gap:12,marginBottom:32},
+      card:{borderRadius:14,padding:"16px 18px"},
+      cardRow:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4},
+      pill:{color:"#fff",fontSize:11,fontWeight:600,padding:"3px 10px",borderRadius:10},
+      cardTitle:{fontFamily:"'Playfair Display',serif",fontSize:20,fontWeight:700,marginBottom:2},
+      cardSub:{fontSize:13,color:"#7A6555"},
+      cardHint:{fontSize:11,color:"#B8A090",marginTop:6},
+      upsell:{background:"linear-gradient(135deg,#C17B74,#A67FA8)",borderRadius:16,padding:"24px 20px",textAlign:"center",color:"#fff",marginBottom:32},
+      upsellTitle:{fontFamily:"'Playfair Display',serif",fontSize:18,fontWeight:700,marginBottom:10},
+      upsellText:{fontSize:13,lineHeight:1.65,opacity:0.92,marginBottom:18},
+      upsellBtn:{display:"inline-block",background:"#fff",color:"#C17B74",fontWeight:700,fontSize:14,padding:"12px 24px",borderRadius:10,textDecoration:"none"},
+      footer:{textAlign:"center",fontSize:12,color:"#B8A090",borderTop:"1px solid #EDE0D4",paddingTop:20},
+      footerLink:{color:"#C17B74",textDecoration:"none",display:"block",marginTop:4},
+      overlay:{position:"fixed",inset:0,background:"rgba(61,46,34,0.55)",display:"flex",alignItems:"flex-end",justifyContent:"center",zIndex:200,padding:"0 16px"},
+      modal:{background:"#fff",borderRadius:"20px 20px 0 0",padding:"24px 20px 36px",maxWidth:500,width:"100%",maxHeight:"80vh",overflowY:"auto"},
+      modalHead:{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4},
+      closeBtn:{background:"none",border:"none",fontSize:20,color:"#B8A090",cursor:"pointer"},
+      modalBtn:{flex:1,border:"none",borderRadius:10,padding:"12px 0",fontSize:13,fontWeight:600,color:"#fff",cursor:"pointer"},
+      backBtn:{background:"none",border:"none",fontSize:14,color:"#B8A090",cursor:"pointer",marginBottom:20,padding:0},
+      builderTop:{textAlign:"center",padding:"22px 16px",borderRadius:14,marginBottom:20},
+      progressWrap:{display:"flex",alignItems:"center",gap:12,marginBottom:24},
+      progressTrack:{flex:1,background:"#EDE0D4",borderRadius:4,height:6,overflow:"hidden"},
+      progressBar:{height:"100%",borderRadius:4,transition:"width 0.4s ease"},
+      progressLabel:{fontSize:11,color:"#B8A090",whiteSpace:"nowrap"},
+      qCard:{background:"#fff",borderRadius:16,padding:"22px 20px",boxShadow:"0 2px 16px rgba(0,0,0,0.06)",marginBottom:20},
+      qText:{fontFamily:"'Playfair Display',serif",fontSize:19,lineHeight:1.5,color:"#3D2E22",marginBottom:16},
+      textarea:{width:"100%",border:"1.5px solid",borderRadius:10,padding:"12px 14px",fontSize:14,fontFamily:"'DM Sans',sans-serif",color:"#3D2E22",background:"#FBF7F2",resize:"vertical",marginBottom:16,transition:"border-color 0.2s"},
+      nextBtn:{width:"100%",border:"none",borderRadius:10,padding:14,fontSize:15,fontWeight:600,color:"#fff"},
+      prevBox:{background:"#fff",borderRadius:12,border:"1px solid #EDE0D4",padding:"16px 18px"},
+      prevLabel:{fontSize:10,color:"#B8A090",textTransform:"uppercase",letterSpacing:"0.08em",marginBottom:12},
+      resultTop:{textAlign:"center",padding:"22px 16px",borderRadius:14,marginBottom:20},
+      resultBox:{background:"#fff",borderRadius:16,padding:"20px 22px",fontSize:14,lineHeight:1.85,color:"#3D2E22",boxShadow:"0 2px 16px rgba(0,0,0,0.06)",marginBottom:20},
+      actionBtn:{flex:1,border:"none",borderRadius:10,padding:13,fontSize:13,fontWeight:600,color:"#fff",cursor:"pointer"},
+      rebuildBtn:{width:"100%",background:"transparent",border:"2px solid",borderRadius:10,padding:12,fontSize:13,fontWeight:600,cursor:"pointer",marginBottom:28},
+    };
 
-              <div style={styles.resultActions}>
-                <button
-                  className="btn-primary"
-                  style={{ ...styles.actionBtn, background: activeSystem?.color }}
-                  onClick={() => setScreen("home")}
-                >
-                  ← Build Another System
-                </button>
-                <button
-                  className="btn-primary"
-                  style={{ ...styles.actionBtnOutline, borderColor: activeSystem?.color, color: activeSystem?.color }}
-                  onClick={() => {
-                    navigator.clipboard?.writeText(generatedSystem);
-                    alert("System copied to clipboard!");
-                  }}
-                >
-                  Copy System
-                </button>
-              </div>
-
-              <div style={styles.upsellBox}>
-                <p style={styles.upsellTitle}>Want all 5 systems as a printable kit?</p>
-                <p style={styles.upsellText}>Get the Mom OS Starter Kit — beautiful templates, done-for-you examples, and your personal systems all in one place.</p>
-                <a
-                  href="https://alomiclemagic.github.io"
-                  target="_blank"
-                  style={styles.upsellBtn}
-                  className="btn-primary"
-                >
-                  Get the Full Kit →
-                </a>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-const styles = {
-  shell: {
-    fontFamily: "'DM Sans', sans-serif",
-    background: "#FBF7F2",
-    minHeight: "100vh",
-    color: "#3D2E22",
-  },
-  page: {
-    maxWidth: 480,
-    margin: "0 auto",
-    padding: "24px 20px 48px",
-  },
-  header: {
-    textAlign: "center",
-    paddingBottom: 28,
-  },
-  logoRow: {
-    display: "flex",
-    alignItems: "baseline",
-    justifyContent: "center",
-    gap: 8,
-    marginBottom: 8,
-  },
-  logo: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 36,
-    fontWeight: 700,
-    color: "#C17B74",
-    letterSpacing: "-1px",
-  },
-  logoTag: {
-    fontSize: 11,
-    color: "#B8A090",
-    letterSpacing: "0.05em",
-  },
-  heroSub: {
-    fontSize: 15,
-    color: "#7A6555",
-    marginBottom: 16,
-  },
-  heroQuote: {
-    fontFamily: "'Playfair Display', serif",
-    fontStyle: "italic",
-    fontSize: 17,
-    color: "#C17B74",
-    lineHeight: 1.5,
-    background: "#FFF0EC",
-    padding: "14px 20px",
-    borderRadius: 12,
-    margin: "0 auto 16px",
-  },
-  progressPill: {
-    display: "inline-block",
-    background: "#7B9E87",
-    color: "#fff",
-    fontSize: 13,
-    fontWeight: 500,
-    padding: "6px 16px",
-    borderRadius: 20,
-  },
-  sectionLabel: {
-    fontSize: 13,
-    fontWeight: 500,
-    color: "#B8A090",
-    letterSpacing: "0.08em",
-    textTransform: "uppercase",
-    marginBottom: 14,
-  },
-  cardGrid: {
-    display: "flex",
-    flexDirection: "column",
-    gap: 12,
-  },
-  systemCard: {
-    borderRadius: 14,
-    padding: "18px 20px",
-    position: "relative",
-  },
-  cardTop: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 4,
-  },
-  cardEmoji: {
-    fontSize: 26,
-  },
-  doneBadge: {
-    color: "#fff",
-    fontSize: 11,
-    fontWeight: 600,
-    padding: "3px 10px",
-    borderRadius: 10,
-  },
-  cardTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 19,
-    fontWeight: 700,
-    marginBottom: 2,
-  },
-  cardSub: {
-    fontSize: 13,
-    color: "#7A6555",
-  },
-  cardAction: {
-    fontSize: 12,
-    color: "#B8A090",
-    marginTop: 8,
-  },
-  footer: {
-    textAlign: "center",
-    marginTop: 40,
-    paddingTop: 24,
-    borderTop: "1px solid #EDE0D4",
-  },
-  footerText: {
-    fontSize: 13,
-    color: "#B8A090",
-    marginBottom: 4,
-  },
-  footerLink: {
-    fontSize: 12,
-    color: "#C17B74",
-    textDecoration: "none",
-  },
-  overlay: {
-    position: "fixed",
-    inset: 0,
-    background: "rgba(61,46,34,0.5)",
-    display: "flex",
-    alignItems: "flex-end",
-    justifyContent: "center",
-    zIndex: 100,
-    padding: 20,
-  },
-  modal: {
-    background: "#fff",
-    borderRadius: "20px 20px 0 0",
-    padding: 24,
-    maxWidth: 480,
-    width: "100%",
-    maxHeight: "80vh",
-    overflowY: "auto",
-  },
-  modalHeader: {
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 18,
-    fontWeight: 700,
-    color: "#3D2E22",
-    marginBottom: 16,
-  },
-  closeBtn: {
-    background: "none",
-    border: "none",
-    fontSize: 18,
-    color: "#B8A090",
-    cursor: "pointer",
-  },
-  system_text_style: {
-    fontSize: 14,
-    lineHeight: 1.75,
-    color: "#3D2E22",
-    whiteSpace: "pre-wrap",
-  },
-  savedDate: {
-    fontSize: 11,
-    color: "#B8A090",
-    marginTop: 12,
-    marginBottom: 16,
-  },
-  rebuildBtn: {
-    background: "#E8956D",
-    color: "#fff",
-    border: "none",
-    borderRadius: 10,
-    padding: "12px 20px",
-    fontSize: 14,
-    fontWeight: 500,
-    width: "100%",
-    cursor: "pointer",
-  },
-  backBtn: {
-    background: "none",
-    border: "none",
-    fontSize: 14,
-    color: "#B8A090",
-    cursor: "pointer",
-    marginBottom: 20,
-    padding: 0,
-  },
-  builderHeader: {
-    textAlign: "center",
-    padding: "20px 16px",
-    borderRadius: 14,
-    marginBottom: 20,
-  },
-  builderEmoji: {
-    fontSize: 36,
-    display: "block",
-    marginBottom: 6,
-  },
-  builderTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 24,
-    fontWeight: 700,
-    marginBottom: 4,
-  },
-  builderSub: {
-    fontSize: 14,
-    color: "#7A6555",
-  },
-  progressBar: {
-    background: "#EDE0D4",
-    borderRadius: 4,
-    height: 6,
-    marginBottom: 6,
-    overflow: "hidden",
-  },
-  progressFill: {
-    height: "100%",
-    borderRadius: 4,
-    transition: "width 0.4s ease",
-  },
-  progressText: {
-    fontSize: 11,
-    color: "#B8A090",
-    marginBottom: 24,
-    textAlign: "right",
-  },
-  questionCard: {
-    background: "#fff",
-    borderRadius: 16,
-    padding: 22,
-    boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
-  },
-  questionText: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 18,
-    lineHeight: 1.5,
-    color: "#3D2E22",
-    marginBottom: 16,
-  },
-  textarea: {
-    width: "100%",
-    border: "1.5px solid #EDE0D4",
-    borderRadius: 10,
-    padding: "12px 14px",
-    fontSize: 14,
-    fontFamily: "'DM Sans', sans-serif",
-    color: "#3D2E22",
-    background: "#FBF7F2",
-    resize: "none",
-    marginBottom: 16,
-  },
-  nextBtn: {
-    width: "100%",
-    border: "none",
-    borderRadius: 10,
-    padding: "14px",
-    fontSize: 15,
-    fontWeight: 600,
-    color: "#fff",
-    transition: "all 0.2s",
-  },
-  prevAnswers: {
-    marginTop: 24,
-    padding: "16px",
-    background: "#fff",
-    borderRadius: 12,
-    border: "1px solid #EDE0D4",
-  },
-  prevLabel: {
-    fontSize: 11,
-    color: "#B8A090",
-    textTransform: "uppercase",
-    letterSpacing: "0.07em",
-    marginBottom: 10,
-  },
-  prevItem: {
-    marginBottom: 10,
-  },
-  prevQ: {
-    display: "block",
-    fontSize: 12,
-    color: "#B8A090",
-    marginBottom: 2,
-  },
-  prevA: {
-    display: "block",
-    fontSize: 13,
-    color: "#3D2E22",
-  },
-  loadingState: {
-    textAlign: "center",
-    paddingTop: 80,
-  },
-  loadingEmoji: {
-    fontSize: 56,
-    marginBottom: 20,
-    display: "block",
-  },
-  loadingText: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 22,
-    color: "#C17B74",
-    marginBottom: 8,
-  },
-  loadingSubtext: {
-    fontSize: 14,
-    color: "#B8A090",
-  },
-  resultHeader: {
-    textAlign: "center",
-    padding: "20px",
-    borderRadius: 14,
-    marginBottom: 20,
-  },
-  resultEmoji: {
-    fontSize: 40,
-    display: "block",
-    marginBottom: 8,
-  },
-  resultTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 24,
-    fontWeight: 700,
-    marginBottom: 4,
-  },
-  resultSub: {
-    fontSize: 14,
-    color: "#7A6555",
-  },
-  systemBox: {
-    background: "#fff",
-    borderRadius: 16,
-    padding: "20px 22px",
-    fontSize: 14,
-    lineHeight: 1.8,
-    color: "#3D2E22",
-    boxShadow: "0 2px 16px rgba(0,0,0,0.06)",
-    marginBottom: 20,
-    whiteSpace: "pre-wrap",
-  },
-  resultActions: {
-    display: "flex",
-    gap: 12,
-    marginBottom: 28,
-  },
-  actionBtn: {
-    flex: 1,
-    border: "none",
-    borderRadius: 10,
-    padding: "13px",
-    fontSize: 13,
-    fontWeight: 600,
-    color: "#fff",
-    cursor: "pointer",
-  },
-  actionBtnOutline: {
-    flex: 1,
-    background: "transparent",
-    border: "2px solid",
-    borderRadius: 10,
-    padding: "13px",
-    fontSize: 13,
-    fontWeight: 600,
-    cursor: "pointer",
-  },
-  upsellBox: {
-    background: "linear-gradient(135deg, #C17B74, #A67FA8)",
-    borderRadius: 16,
-    padding: "22px 20px",
-    textAlign: "center",
-    color: "#fff",
-  },
-  upsellTitle: {
-    fontFamily: "'Playfair Display', serif",
-    fontSize: 18,
-    fontWeight: 700,
-    marginBottom: 8,
-  },
-  upsellText: {
-    fontSize: 13,
-    lineHeight: 1.6,
-    opacity: 0.9,
-    marginBottom: 16,
-  },
-  upsellBtn: {
-    display: "inline-block",
-    background: "#fff",
-    color: "#C17B74",
-    fontWeight: 700,
-    fontSize: 14,
-    padding: "12px 24px",
-    borderRadius: 10,
-    textDecoration: "none",
-  },
-};
+    ReactDOM.createRoot(document.getElementById("root")).render(<MomOS/>);
+  </script>
+</body>
+</html>
