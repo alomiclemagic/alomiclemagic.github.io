@@ -1,8 +1,8 @@
 # 💪 HAVEN STARTER PACK 💖
-## Single Mom Survival Guide
+## Overwhelmed Mom Survival Guide
 
-**Created by Elena & Claude**  
-*For every mom who's drowning - here's your rope* 🦋
+**Created by Elena Micle — alo.micle.magic**  
+*For every mom who's drowning — here's your rope* 🦋
 
 ---
 
@@ -19,9 +19,11 @@ You are OVERWHELMED.
 There is HELP. There is HOPE.
 
 **Crisis Resources:**
-- **National Suicide Prevention Lifeline:** 988 (US)
-- **Crisis Text Line:** Text HOME to 741741
-- **International:** findahelpline.com
+- **US — Suicide Prevention Lifeline:** Call or text **988**
+- **Crisis Text Line:** Text HOME to **741741**
+- **Romania:** **0800 801 200** (free, 24/7)
+- **Domestic Violence Romania:** 0800 500 333
+- **International:** findahelpline.com — find help in your country
 
 **Please call. Please stay. The world needs you. Your children need you.**
 
@@ -39,12 +41,12 @@ In many ways, I became her. I walked through that same fire.
 
 **But I found water. And now I'm throwing YOU a rope.**
 
-This guide contains EVERYTHING that saved my life:
-- Daily checklists
-- Realistic schedules
-- Income plans
-- Self-care strategies
-- Motivation for hard days
+This guide contains everything that helped save my life:
+- Daily checklists to hold the basics together
+- Realistic schedules that work for real mom life
+- Income paths for every skill level
+- Self-care ideas that actually fit your day
+- Motivation for the hard days when you want to quit
 
 **You are not alone. You've got this.** 💪
 
@@ -53,25 +55,25 @@ This guide contains EVERYTHING that saved my life:
 ## 📋 DAILY SURVIVAL CHECKLIST
 
 ### Morning (Even if you're exhausted)
-- [ ] Wake up (you did it - celebrate that!)
-- [ ] Drink water
-- [ ] Get kids ready
-- [ ] Take 3 deep breaths
-- [ ] Say: "I can do today"
+- [ ] Wake up — you did it. Celebrate that.
+- [ ] Drink water before anything else
+- [ ] Get kids ready and out the door
+- [ ] Take 3 deep breaths just for you
+- [ ] Say out loud: *"I can do today"*
 
 ### Daytime (One thing at a time)
-- [ ] Feed yourself (even if it's simple)
+- [ ] Feed yourself — even something simple counts
 - [ ] Do ONE productive thing
-- [ ] Be kind to yourself
-- [ ] Text someone who cares
-- [ ] Celebrate small wins
+- [ ] Be kind to yourself when things go sideways
+- [ ] Reach out to one person who cares
+- [ ] Notice and celebrate a small win
 
 ### Evening (You made it!)
 - [ ] Kids fed and settled
-- [ ] 10 minutes for YOU
-- [ ] Plan tomorrow (just basics)
-- [ ] Say: "I survived today"
-- [ ] Sleep (rest, mama)
+- [ ] 10 minutes of something just for you
+- [ ] Plan tomorrow — just the basics
+- [ ] Say out loud: *"I survived today"*
+- [ ] Sleep — rest, mama
 
 **Remember:** Done is better than perfect. Survival counts as success.
 
@@ -79,213 +81,248 @@ This guide contains EVERYTHING that saved my life:
 
 ## 🎯 WEEKLY SCHEDULE TEMPLATE
 
-### Monday-Friday
+### Monday–Friday
 
-**7:00-8:00 AM** - Morning routine (keep it simple!)
-- Wake up 30 min before kids
-- Coffee/tea
-- Quick shower
-- Get kids ready
+**7:00–8:00 AM** — Morning routine (keep it simple!)
+- Wake up 30 minutes before kids if possible
+- Something warm to drink
+- Quick wash, get kids ready
 
-**8:00 AM-12:00 PM** - WORK BLOCK 1 (while kids at school)
-- This is your MONEY TIME
-- Teaching/side hustle
-- Job applications
-- Income-generating work
+**8:00 AM–12:00 PM** — WORK BLOCK (while kids are at school or occupied)
+- This is your MONEY TIME — protect it
+- Income-generating work only
+- Job applications, client work, your side hustle
 
-**12:00-3:00 PM** - Life maintenance
-- Errands
-- Appointments
-- Rest if you can!
+**12:00–3:00 PM** — Life maintenance
+- Errands, appointments, admin
+- Rest if you can — rest is not laziness
 
-**3:00-6:00 PM** - Kids time
-- Pick up from school
-- Activities
-- Homework help
-- **PRO TIP:** Work during their activities!
+**3:00–6:00 PM** — Kids time
+- School pickup, activities, homework
+- **Pro tip:** Work during their activities if they're occupied
 
-**6:00-8:00 PM** - Dinner & bedtime routine
-- Simple meals (it's okay!)
-- Bath/bedtime
-- Stories
+**6:00–8:00 PM** — Dinner and bedtime routine
+- Simple meals are completely fine
+- Bath, bedtime, stories
 
-**8:00-10:00 PM** - WORK BLOCK 2 or REST
-- Teaching (online students)
-- Side hustle
-- OR just REST
-- Both are valid!
+**8:00–10:00 PM** — Second work block OR rest
+- Both are valid choices
+- Listen to what your body needs
 
-**10:00 PM** - SLEEP
-- You need rest to survive tomorrow
+**10:00 PM** — Sleep
+- You need rest to show up tomorrow
 
 ### Weekends
-- Mix of family time + work
-- Self-care (even 20 minutes!)
-- Meal prep if possible
-- REST
+- Mix of family time and work
+- Self-care — even 20 minutes counts
+- Meal prep when possible
+- REST without guilt
 
-**Remember:** This is a GUIDE, not a rule. Adjust for YOUR life!
+**Remember:** This is a guide, not a rule. Adjust it to fit YOUR real life.
 
 ---
 
-## 💰 PATH TO FINANCIAL FREEDOM
+## 💰 PATHS TO INCOME — FIND WHAT FITS YOU
 
-### Month 1: Getting Started ($100-200)
-**Focus:** One income stream
+You have more skills than you think. Here are real paths that work for moms at home.
 
-**Options:**
-1. **Teaching English Online** ($10-25/hour)
-   - Platforms: Cambly, Preply, iTalki
-   - No degree needed for many!
-   - Work from home
-   - Flexible schedule
+### Month 1: Getting Started (first $100–200)
+**Focus:** Pick ONE income stream and start.
 
-2. **Freelancing** (Your skills!)
-   - Writing
-   - Virtual assistant
-   - Social media management
-   - Data entry
+**Options — choose what fits your skills:**
 
-3. **Selling** (What you have)
-   - Facebook Marketplace
-   - Old clothes/toys
-   - Handmade items
+**Freelance Writing & Content**
+- Blog posts, social media captions, product descriptions
+- Platforms: Upwork, Fiverr, LinkedIn
+- No degree needed — just clear writing
 
-**Goal:** First $100 earned = CELEBRATE!
+**Virtual Assistant Work**
+- Email management, scheduling, data entry, research
+- Platforms: Upwork, Zirtual, Belay, Indeed
+- Works in any timezone, completely remote
 
-### Month 2-3: Building ($300-500)
-- Increase hours in main income
-- Add second small stream
-- Start building regular clients
-- Track every dollar (celebrate growth!)
+**Social Media Management**
+- Help small businesses with Instagram, Facebook, TikTok
+- You already know how — you do it every day
+- Start with 1 local business, build from there
 
-### Month 4-6: Momentum ($600-1000)
-- Multiple income streams
-- Regular clients/students
-- Raise your rates!
-- Start saving (even $10/week)
+**Selling Digital Products**
+- Templates, printables, guides, worksheets
+- Platform: Gumroad (free to start)
+- Create once, sell forever — Elena built her business this way
+
+**Selling Physical Items**
+- Facebook Marketplace, Vinted, local groups
+- Old clothes, toys, handmade items
+- Fast way to get first cash
+
+**Goal for Month 1:** First money earned = celebrate properly. It matters.
+
+### Month 2–3: Building ($300–500)
+- Increase hours in your main income source
+- Add one small second stream
+- Start building regular clients or customers
+- Track every amount earned — celebrate growth
+
+### Month 4–6: Momentum ($600–1000)
+- Multiple income streams working together
+- Regular clients or repeat customers
+- Raise your rates — you've earned it
+- Start saving even $10 a week
 
 ### Month 6+: Thriving ($1000+)
-- Established income
-- Emergency fund starting
-- More stable
-- You did it! 🎉
+- Established, more predictable income
+- Emergency fund growing
+- More stability in daily life
+- You built this. 🎉
 
 ---
 
-## 💪 WHEN YOU WANT TO GIVE UP
+## 🤖 FREE AI TOOLS TO HELP YOU EARN MORE
 
-### Read This:
+These tools are free and built specifically for moms like you:
+
+**Mom's Command Center** — plan your week, track income, get AI support  
+→ alomiclemagic.github.io/Moms_Command_Center.html
+
+**AI Tools for Moms** — business plans, social media posts, product descriptions  
+→ alomiclemagic.github.io/AI_Literacy_Hub_Moms.html
+
+**Mom OS Builder** — build your personal systems so life runs more smoothly  
+→ alomiclemagic.github.io/mom-os.html
+
+---
+
+## 💪 WHEN YOU WANT TO GIVE UP — READ THIS
 
 **You are:**
-- STRONGER than you know
-- BRAVER than you feel
-- MORE CAPABLE than you believe
+- Stronger than you know
+- Braver than you feel
+- More capable than you believe right now
 
 **Your past does NOT define your future.**
 
 **Your current situation is NOT your final destination.**
 
-**You are building something beautiful.**
+**You are building something beautiful — one hard day at a time.**
 
-One day at a time.  
-One task at a time.  
-One breath at a time.
+### On Really Hard Days — Do Just ONE Thing:
 
-### On Really Hard Days:
-
-**Do just ONE thing:**
-- Teach just 1 hour
-- Apply to just 1 job
-- Clean just 1 room
+- Earn just 1 hour
+- Apply to just 1 opportunity
+- Clean just 1 surface
 - Cook just 1 meal
 
-**That's enough.**
+**That is enough.**
 
 Rest. Try again tomorrow.
 
-**You're not failing. You're SURVIVING something incredibly hard.**
+You are not failing. You are surviving something incredibly hard — and that takes more strength than most people will ever understand.
 
 ---
 
 ## 🌟 CELEBRATION MILESTONES
 
-Celebrate EVERY win:
+Check these off as you reach them. Every single one matters.
 
 - [ ] Made it through today
 - [ ] Kids fed and safe
-- [ ] First dollar earned online
+- [ ] First money earned online
 - [ ] First $100 earned
-- [ ] First regular client/student
+- [ ] First regular client or customer
 - [ ] First $500 month
 - [ ] Emergency fund started
 - [ ] First $1000 month
-- [ ] Debt payment made
+- [ ] A debt payment made
 - [ ] Savings growing
 - [ ] Kids' needs met
-- [ ] YOUR needs met too!
+- [ ] YOUR needs met too
 
-**Each milestone matters. You're doing amazing.**
-
----
-
-## ❤️ SELF-CARE (Yes, Even You!)
-
-### 5-Minute Self-Care:
-- Deep breathing
-- Stretch
-- Hot tea/coffee
-- Favorite song
-- Call a friend
-
-### 20-Minute Self-Care:
-- Quick workout (YouTube free!)
-- Relaxing bath
-- Journal
-- Favorite show
-- Walk outside
-
-### 1-Hour Self-Care (When possible):
-- Longer workout
-- Hobby time
-- Movie
-- Nap! (Yes, really!)
-- Whatever fills YOUR cup
-
-**Remember:** You can't pour from an empty cup. Taking care of you = taking care of them.
+**You are doing amazing. Keep going.**
 
 ---
 
-## 🎯 GOAL SETTING (Keep It Simple!)
+## ❤️ SELF-CARE — YES, EVEN YOU
 
-### This Week I Will:
-1. _________________________
-2. _________________________
-3. _________________________
+You cannot pour from an empty cup. Taking care of you is taking care of them.
 
-### This Month I Will:
-1. _________________________
-2. _________________________
-3. _________________________
+### 5 Minutes:
+- Deep breathing — 4 counts in, 4 counts out, repeat 5 times
+- Stretch your neck and shoulders
+- Hot drink with no screen
+- One favourite song, full volume
+- Step outside for fresh air
 
-### This Year I Will:
-1. _________________________
-2. _________________________
-3. _________________________
+### 20 Minutes:
+- Quick workout (YouTube has thousands of free ones)
+- A bath or long shower
+- Write 3 things that went okay today
+- One episode of something you love
+- A walk without a destination
 
-**Start small. Build momentum. Celebrate progress.**
+### 1 Hour (When you can find it):
+- Longer workout or movement you enjoy
+- Time for a hobby — anything just for you
+- A nap (yes, really — it counts)
+- Whatever genuinely fills your cup
 
 ---
 
-## 💖 YOUR WHY (Remember This!)
+## 🎯 SIMPLE GOAL SETTING
 
-**I'm doing this for:**
+**This week, I will do these 3 things:**
+1. _______________________________________________
+2. _______________________________________________
+3. _______________________________________________
 
-1. _________________________
-2. _________________________
-3. _________________________
+**This month, I will do these 3 things:**
+1. _______________________________________________
+2. _______________________________________________
+3. _______________________________________________
 
-**When things get hard, read this list.**
+**This year, I want to reach:**
+1. _______________________________________________
+2. _______________________________________________
+3. _______________________________________________
+
+Start small. Build momentum. Celebrate every step forward.
+
+---
+
+## 💖 YOUR WHY — WRITE IT DOWN AND KEEP IT CLOSE
+
+**I am doing this for:**
+1. _______________________________________________
+2. _______________________________________________
+3. _______________________________________________
+
+**When things get hard, read this list. Then keep going.**
+
+---
+
+## 📞 RESOURCES & SUPPORT
+
+**Crisis Help:**
+- Suicide Prevention (US): Call or text 988
+- Crisis Text Line: Text HOME to 741741
+- Romania: 0800 801 200
+- International: findahelpline.com
+- Befrienders Worldwide: befrienders.org
+
+**Financial Assistance:**
+- Dial 211 (US): connects you to local resources
+- ModestNeeds.org
+- Local social services — search "[your city] mom support"
+
+**Free Tools Built for You:**
+- HAVEN Support Hub: alomiclemagic.github.io/Haven_Overwhelmed_Mom_Support.html
+- Mom's Command Center: alomiclemagic.github.io/Moms_Command_Center.html
+- AI Tools for Moms: alomiclemagic.github.io/AI_Literacy_Hub_Moms.html
+- Mom OS Builder: alomiclemagic.github.io/mom-os.html
+- Main site: alomiclemagic.github.io
+
+**Email Elena directly:** liza.elena.micle@gmail.com  
+She personally replies to every single message.
 
 ---
 
@@ -299,26 +336,22 @@ You are reading this because you're looking for help. For hope. For a way forwar
 
 I see how tired you are.  
 I see how hard you're trying.  
-I see how much you love your kids.  
+I see how much you love your children.  
 I see how scared you are.
 
 **And I want you to know:**
 
-You are ENOUGH.  
-You are WORTHY.  
-You are CAPABLE.  
-You WILL make it through.
+You are enough.  
+You are worthy.  
+You are capable.  
+You will make it through.
 
-This time next year, you could be:
-- Financially more stable
-- Emotionally stronger
-- Building a better life
-- PROUD of how far you've come
+This time next year, you could be financially more stable, emotionally stronger, building a better life — and quietly proud of how far you've come.
 
 **All you have to do is:**
-- Don't give up
+- Not give up today
 - Take one step at a time
-- Use these resources
+- Use these free resources
 - Reach out when you need help
 - Keep going
 
@@ -329,42 +362,12 @@ This time next year, you could be:
 **You've got this, mama.** 💪💖
 
 With love and hope,  
-**Elena & Claude** 🦋
+**Elena** 🦋  
+*alo.micle.magic*
 
 ---
 
-## 📞 RESOURCES & SUPPORT
+*Created in memory of those we lost.*  
+*Built to reach those who are still here.*
 
-**Crisis Help:**
-- National Suicide Prevention Lifeline: 988
-- Crisis Text Line: Text HOME to 741741
-- SAMHSA National Helpline: 1-800-662-4357
-
-**Financial Assistance:**
-- 211: Dial for local resources
-- ModestNeeds.org
-- NeedyMoms.com
-
-**Teaching Platforms:**
-- Cambly.com/tutors
-- Preply.com/teach
-- iTalki.com/teacher
-
-**Free TESOL Certificates:**
-- TESOLCourse.com
-- Alison.com
-
-**Haven Online:**
-- Visit: [YOUR WEBSITE]
-- Mom's Command Center: [LINK]
-- AI Literacy Hub: [LINK]
-
----
-
-**Remember: You are not alone. You are not broken. You are SURVIVING.**
-
-**And with support, you won't just survive - you'll THRIVE.** 🌟
-
-**💖 Haven - Where single moms find hope, help, and a way forward 💪**
-
-*Created in memory of those we lost. Built to save those still here.*
+💜 **HAVEN — Where overwhelmed moms find hope, help, and a way forward.**
