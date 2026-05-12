@@ -31,15 +31,15 @@ There is HELP. There is HOPE.
 
 ## 💔 A Message From Elena
 
-My cousin jumped from her mother's balcony at 33, leaving behind her 3-year-old son.
+Someone I loved deeply didn`t make it.
 
-Everyone called her crazy, sick, put her in hospitals, judged her, mocked her.
+Everyone called her crazy, sick, put her in hospitals, judged her, mocked her when all she needed was help.
 
-**But she wasn't crazy. She was DROWNING. And no one threw her a rope.**
+**She wasn't crazy. She was DROWNING. And no one threw her a rope.**
 
-In many ways, I became her. I walked through that same fire.
+In many ways, I became her. I walked that same path.
 
-**But I found water. And now I'm throwing YOU a rope.**
+**But I found something tohold on to. And now, I'm throwing YOU a rope.**
 
 This guide contains everything that helped save my life:
 - Daily checklists to hold the basics together
@@ -57,7 +57,7 @@ This guide contains everything that helped save my life:
 ### Morning (Even if you're exhausted)
 - [ ] Wake up — you did it. Celebrate that.
 - [ ] Drink water before anything else
-- [ ] Get kids ready and out the door
+- [ ] Get your kid/kids ready and out the door
 - [ ] Take 3 deep breaths just for you
 - [ ] Say out loud: *"I can do today"*
 
@@ -69,7 +69,7 @@ This guide contains everything that helped save my life:
 - [ ] Notice and celebrate a small win
 
 ### Evening (You made it!)
-- [ ] Kids fed and settled
+- [ ] Kid/Kids fed and settled
 - [ ] 10 minutes of something just for you
 - [ ] Plan tomorrow — just the basics
 - [ ] Say out loud: *"I survived today"*
@@ -84,11 +84,11 @@ This guide contains everything that helped save my life:
 ### Monday–Friday
 
 **7:00–8:00 AM** — Morning routine (keep it simple!)
-- Wake up 30 minutes before kids if possible
+- Wake up 30 minutes before kid/kids if possible
 - Something warm to drink
-- Quick wash, get kids ready
+- Quick wash, get kid/kids ready
 
-**8:00 AM–12:00 PM** — WORK BLOCK (while kids are at school or occupied)
+**8:00 AM–12:00 PM** — WORK BLOCK (while your kid/kids is/are at school or occupied)
 - This is your MONEY TIME — protect it
 - Income-generating work only
 - Job applications, client work, your side hustle
@@ -97,9 +97,9 @@ This guide contains everything that helped save my life:
 - Errands, appointments, admin
 - Rest if you can — rest is not laziness
 
-**3:00–6:00 PM** — Kids time
+**3:00–6:00 PM** — Kid/Kids time
 - School pickup, activities, homework
-- **Pro tip:** Work during their activities if they're occupied
+- **Pro tip:** Work during his/her/their activities if he/she/they is/'re occupied
 
 **6:00–8:00 PM** — Dinner and bedtime routine
 - Simple meals are completely fine
@@ -235,7 +235,7 @@ Check these off as you reach them. Every single one matters.
 - [ ] First $1000 month
 - [ ] A debt payment made
 - [ ] Savings growing
-- [ ] Kids' needs met
+- [ ] Kid`s/Kids' needs met
 - [ ] YOUR needs met too
 
 **You are doing amazing. Keep going.**
@@ -336,7 +336,7 @@ You are reading this because you're looking for help. For hope. For a way forwar
 
 I see how tired you are.  
 I see how hard you're trying.  
-I see how much you love your children.  
+I see how much you love your child/children.  
 I see how scared you are.
 
 **And I want you to know:**
@@ -355,7 +355,7 @@ This time next year, you could be financially more stable, emotionally stronger,
 - Reach out when you need help
 - Keep going
 
-**You walked through fire. Now come back with water.**
+**You walked through fire. Now come back with water and save the others still inside.**
 
 **We're here. We believe in you.**
 
