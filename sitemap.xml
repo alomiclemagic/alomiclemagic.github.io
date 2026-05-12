@@ -1,108 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- HOMEPAGE -->
-  <url>
-    <loc>https://alomiclemagic.github.io/</loc>
-    <lastmod>2026-04-22</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <!-- MAIN -->
+  <url><loc>https://alomiclemagic.github.io/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
 
-  <!-- PRODUCT LANDING PAGES -->
-  <url>
-    <loc>https://alomiclemagic.github.io/ai-literacy.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <!-- FOR MOMS -->
+  <url><loc>https://alomiclemagic.github.io/Haven_Overwhelmed_Mom_Support.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alomiclemagic.github.io/haven.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alomiclemagic.github.io/Refugiu_Mame_Epuizate_RO_nou.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alomiclemagic.github.io/mom-os.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alomiclemagic.github.io/AI_Literacy_Hub_Moms.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/Moms_Command_Center.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/membership.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/parents-survival-guide-app.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alomiclemagic.github.io/fiction.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 
-  <url>
-    <loc>https://alomiclemagic.github.io/tesol.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <!-- FOR KIDS & FAMILIES -->
+  <url><loc>https://alomiclemagic.github.io/ai-literacy.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://alomiclemagic.github.io/russian-for-kids.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/life-skills.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/money-guide.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/kira-education-mascot.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alomiclemagic.github.io/ocean-explorer.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alomiclemagic.github.io/kids-garden-guide.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alomiclemagic.github.io/lexi-projects-page.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/soareci-stories-page.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 
-  <url>
-    <loc>https://alomiclemagic.github.io/esl-resources.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
+  <!-- FOR TEACHERS -->
+  <url><loc>https://alomiclemagic.github.io/AI_Literacy_Hub.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/tesol.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/esl-resources.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module1_Preview.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module1_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module2_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module3_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module4_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module5_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module6_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module7_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module8_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module9_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module10_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module11_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://alomiclemagic.github.io/TESOL_Module12_App.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 
-  <url>
-    <loc>https://alomiclemagic.github.io/russian-for-kids.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/life-skills.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/money-guide.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/fiction.html</loc>
-    <lastmod>2026-04-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/membership.html</loc>
-    <lastmod>2026-04-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/haven.html</loc>
-    <lastmod>2026-04-20</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/books.html</loc>
-    <lastmod>2026-04-21</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-
-  <!-- SUPPORTING PAGES -->
-  <url>
-    <loc>https://alomiclemagic.github.io/kira-links.html</loc>
-    <lastmod>2026-04-01</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/terms.html</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <url>
-    <loc>https://alomiclemagic.github.io/privacy.html</loc>
-    <lastmod>2026-03-01</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+  <!-- BOOKS & INFO -->
+  <url><loc>https://alomiclemagic.github.io/books.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alomiclemagic.github.io/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://alomiclemagic.github.io/terms.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
 
 </urlset>
