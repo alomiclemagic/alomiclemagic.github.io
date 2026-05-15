@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mom's Chore Championship 🏀 — HAVEN by Elena Micle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --purple:#7c5cbf;--purple3:#f0ebff;--gold:#f5c842;--gold2:#fde68a;
+  --mint:#34c98a;--mint2:#d1fae5;--navy:#1e1b4b;--cream:#fffdf5;--warm:#fff8e7;
+  --coral:#f97060;--white:#fff;--text:#374151;--muted:#6b7280;--border:#ede9fe;
+}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);font-size:16px;}
+
+.top-nav{background:rgba(255,253,245,.97);border-bottom:2px dashed var(--gold2);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-brand{font-family:'Fredoka One',cursive;font-size:18px;color:var(--purple);text-decoration:none;}
+.back-btn{font-size:13px;font-weight:700;color:var(--purple);text-decoration:none;padding:7px 14px;border-radius:30px;background:var(--purple3);transition:all .2s;}
+.back-btn:hover{transform:translateY(-2px);}
+
+/* SCOREBOARD */
+.scoreboard{background:linear-gradient(135deg,#1a1a35,#312e81);padding:32px 24px;text-align:center;color:white;}
+.score-title{font-family:'Fredoka One',cursive;font-size:16px;color:rgba(255,255,255,.5);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.score-num{font-family:'Fredoka One',cursive;font-size:72px;color:var(--gold);line-height:1;margin-bottom:4px;}
+.score-label{font-size:14px;color:rgba(255,255,255,.6);margin-bottom:16px;}
+.level-badge{display:inline-block;font-family:'Fredoka One',cursive;font-size:16px;padding:8px 24px;border-radius:30px;background:rgba(245,200,66,.15);color:var(--gold);border:1.5px solid rgba(245,200,66,.3);margin-bottom:20px;}
+.progress-row{display:flex;align-items:center;gap:10px;max-width:400px;margin:0 auto;}
+.progress-bar{flex:1;height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--mint));border-radius:5px;transition:width .5s;}
+.progress-txt{font-size:12px;color:rgba(255,255,255,.5);font-weight:700;white-space:nowrap;}
+.score-btns{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap;}
+.reset-btn{font-family:'Fredoka One',cursive;font-size:14px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.2);padding:8px 18px;border-radius:30px;cursor:pointer;transition:all .2s;}
+.reset-btn:hover{background:rgba(255,255,255,.2);}
+
+/* TOAST */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--navy);color:var(--gold);font-family:'Fredoka One',cursive;font-size:18px;padding:12px 28px;border-radius:50px;border:2px solid var(--gold);z-index:500;opacity:0;transition:all .35s;pointer-events:none;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* BASKETBALL ANIMATION */
+@keyframes basket{0%{transform:translateY(0) scale(1);}30%{transform:translateY(-30px) scale(1.3);}60%{transform:translateY(0) scale(.9);}80%{transform:translateY(-10px) scale(1.05);}100%{transform:translateY(0) scale(1);}}
+.bounce{animation:basket .6s ease forwards;}
+
+/* CATEGORIES */
+.categories-nav{display:flex;gap:8px;padding:16px 24px;overflow-x:auto;justify-content:center;flex-wrap:wrap;background:white;border-bottom:2px solid var(--border);}
+.cat-btn{font-size:13px;font-weight:800;padding:8px 16px;border-radius:30px;border:2px solid var(--border);background:transparent;cursor:pointer;transition:all .2s;color:var(--muted);}
+.cat-btn.active,.cat-btn:hover{background:var(--purple3);color:var(--purple);border-color:var(--purple);}
+
+/* HACKS GRID */
+.hacks-section{max-width:1000px;margin:0 auto;padding:32px 24px;}
+.cat-title{font-family:'Fredoka One',cursive;font-size:22px;color:var(--navy);margin-bottom:16px;margin-top:32px;display:flex;align-items:center;gap:10px;}
+.hacks-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+
+.hack-card{background:white;border:2px solid var(--border);border-radius:18px;padding:20px;transition:all .22s;position:relative;overflow:hidden;}
+.hack-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.hack-card.kitchen::before{background:linear-gradient(90deg,var(--coral),#fbbf24);}
+.hack-card.laundry::before{background:linear-gradient(90deg,#3b82f6,var(--purple));}
+.hack-card.morning::before{background:linear-gradient(90deg,#fbbf24,var(--mint));}
+.hack-card.bedtime::before{background:linear-gradient(90deg,var(--purple),#6366f1);}
+.hack-card.digital::before{background:linear-gradient(90deg,var(--mint),#3b82f6);}
+.hack-card.mental::before{background:linear-gradient(90deg,#f9a8d4,var(--purple));}
+
+.hack-card.done{opacity:.65;border-color:var(--mint);}
+.hack-card.done::after{content:'🏀 Scored!';position:absolute;top:12px;right:12px;font-size:12px;font-weight:800;background:var(--mint2);color:#065f46;padding:3px 10px;border-radius:10px;}
+.hack-icon{font-size:26px;display:block;margin-bottom:10px;}
+.hack-time{font-size:10px;font-weight:800;color:var(--mint);background:var(--mint2);padding:2px 10px;border-radius:20px;display:inline-block;margin-bottom:8px;}
+.hack-title{font-family:'Fredoka One',cursive;font-size:17px;color:var(--navy);margin-bottom:6px;}
+.hack-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px;}
+.done-btn{font-family:'Fredoka One',cursive;font-size:14px;background:var(--gold);color:var(--navy);border:none;padding:9px 18px;border-radius:30px;cursor:pointer;box-shadow:0 3px 0 #b8930a;transition:all .2s;width:100%;}
+.done-btn:hover{transform:translateY(-2px);}
+.done-btn:disabled{background:var(--mint);box-shadow:0 3px 0 #15803d;cursor:default;}
+.hack-card.done .done-btn{background:var(--mint2);color:#065f46;box-shadow:none;}
+
+/* ACHIEVEMENTS */
+.achievements{background:var(--warm);border-top:3px dashed var(--gold2);padding:40px 24px;text-align:center;}
+.ach-title{font-family:'Fredoka One',cursive;font-size:24px;color:var(--navy);margin-bottom:20px;}
+.ach-grid{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;max-width:700px;margin:0 auto;}
+.ach-badge{background:white;border:2px solid var(--border);border-radius:16px;padding:16px 20px;text-align:center;min-width:120px;transition:all .2s;}
+.ach-badge.unlocked{border-color:var(--gold);background:var(--warm);}
+.ach-emoji{font-size:28px;display:block;margin-bottom:6px;filter:grayscale(1);}
+.ach-badge.unlocked .ach-emoji{filter:none;}
+.ach-label{font-size:11px;font-weight:800;color:var(--muted);}
+.ach-badge.unlocked .ach-label{color:var(--navy);}
+.ach-req{font-size:10px;color:var(--muted);margin-top:3px;}
+
+footer{background:var(--navy);padding:24px;text-align:center;margin-top:60px;}
+.footer-link{color:rgba(255,255,255,.6);text-decoration:none;margin:0 8px;font-size:13px;}
+
+@media(max-width:600px){
+  .hacks-grid{grid-template-columns:1fr;}
+  .score-num{font-size:54px;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="Haven_Overwhelmed_Mom_Support.html" class="nav-brand">🏀 Chore Championship</a>
+  <a href="Haven_Overwhelmed_Mom_Support.html" class="back-btn">← Back to HAVEN</a>
+</div>
+
+<!-- SCOREBOARD -->
+<div class="scoreboard">
+  <div class="score-title">Today's Score</div>
+  <div class="score-num" id="score-num">0</div>
+  <div class="score-label">points scored</div>
+  <div class="level-badge" id="level-badge">🏠 Home Rookie</div>
+  <div class="progress-row">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="progress-txt" id="progress-txt">0 / 5 to next level</div>
+  </div>
+  <div class="score-btns">
+    <button class="reset-btn" onclick="resetAll()">🔄 Reset for tomorrow</button>
+    <button class="reset-btn" onclick="resetToday()">⚡ New game today</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🏀 SCORE! +1 Point!</div>
+
+<div class="categories-nav">
+  <button class="cat-btn active" onclick="filterCat('all',this)">🌟 All Missions</button>
+  <button class="cat-btn" onclick="filterCat('kitchen',this)">🍳 Kitchen</button>
+  <button class="cat-btn" onclick="filterCat('laundry',this)">👕 Laundry</button>
+  <button class="cat-btn" onclick="filterCat('morning',this)">🌅 Morning</button>
+  <button class="cat-btn" onclick="filterCat('bedtime',this)">🌙 Bedtime</button>
+  <button class="cat-btn" onclick="filterCat('digital',this)">📱 Digital Life</button>
+  <button class="cat-btn" onclick="filterCat('mental',this)">💜 Mental Load</button>
+</div>
+
+<div class="hacks-section">
+  <div id="hacks-container"></div>
+</div>
+
+<div class="achievements">
+  <div class="ach-title">🏆 Your Achievements</div>
+  <div class="ach-grid" id="ach-grid"></div>
+  <p style="font-size:13px;color:var(--muted);margin-top:20px;">Each achievement unlocks when you reach the score. You're doing AMAZING. 💙</p>
+</div>
+
+<footer>
+  <a href="Haven_Overwhelmed_Mom_Support.html" class="footer-link">← Back to HAVEN</a>·
+  <a href="Moms_Command_Center.html?tab=ai" class="footer-link">🤖 AI Assistant</a>·
+  <a href="index.html" class="footer-link">✨ alo.micle.magic</a>
+  <div style="font-size:12px;color:rgba(255,255,255,.25);margin-top:8px;">Every mission completed = one more win for Mama 💜</div>
+</footer>
+
+<script src="kira-widget.js"></script>
+
+<script>
+const HACKS = [
+  // KITCHEN
+  { id:1, cat:'kitchen', icon:'🍳', time:'5 min', title:'Prep while you wait', desc:'Chop tomorrow\'s veggies while dinner is on the stove tonight. One task, double impact.', pts:1 },
+  { id:2, cat:'kitchen', icon:'🧤', time:'10 min', title:'Kitchen "Reset" in 10', desc:'Set a 10-minute timer. Wipe one surface, empty the sink, clear one counter. Done. Timer off = stop.', pts:1 },
+  { id:3, cat:'kitchen', icon:'📦', time:'15 min', title:'Batch cook ONE thing', desc:'Make a big pot of rice, pasta, or lentils. Lasts 4 days and saves 20 min every day this week.', pts:2 },
+  { id:4, cat:'kitchen', icon:'🗓️', time:'10 min', title:'Plan 3 dinners in advance', desc:'Write 3 dinner ideas for the week. Shopping only for what you need. Stops the "what\'s for dinner?" panic.', pts:2 },
+  { id:5, cat:'kitchen', icon:'🫙', time:'5 min', title:'Organise one drawer', desc:'Just one. Not all of them. The one you use most. 5 minutes and it\'ll feel like a new kitchen.', pts:1 },
+
+  // LAUNDRY
+  { id:6, cat:'laundry', icon:'🌀', time:'2 min', title:'Start the machine NOW', desc:'2 minutes to load. Press start. The machine does the work — you just have to start it.', pts:1 },
+  { id:7, cat:'laundry', icon:'👕', time:'10 min', title:'Fold one basket', desc:'Put on your favourite podcast and fold ONE basket. Only one. That\'s the mission.', pts:1 },
+  { id:8, cat:'laundry', icon:'🧺', time:'5 min', title:'Sort while you watch TV', desc:'Bring the pile to the sofa. Sort during the show. Multitasking counts as a superpower.', pts:1 },
+  { id:9, cat:'laundry', icon:'📌', time:'5 min', title:'Assign a basket per person', desc:'Each family member has their own basket. They are responsible for putting clothes in. You just wash.', pts:2 },
+  { id:10, cat:'laundry', icon:'🎯', time:'10 min', title:'Kids put their own away', desc:'Even 5-year-olds can put folded clothes in their drawer. Show them once, let them do it forever.', pts:2 },
+
+  // MORNING
+  { id:11, cat:'morning', icon:'🎒', time:'10 min', title:'Pack bags the night before', desc:'School bags, work bag, gym bag. Pack them at 8pm so morning you doesn\'t panic.', pts:2 },
+  { id:12, cat:'morning', icon:'👗', time:'5 min', title:'Lay out clothes tonight', desc:'Tomorrow\'s outfits, yours and the kids. On the chair. Done. Morning runs smoother.', pts:1 },
+  { id:13, cat:'morning', icon:'☀️', time:'10 min', title:'15 minutes earlier tomorrow', desc:'Set the alarm 15 minutes early. Use them to sit quietly with coffee. YOU time before the chaos.', pts:2 },
+  { id:14, cat:'morning', icon:'📋', time:'5 min', title:'Write tomorrow\'s list tonight', desc:'3 things. That\'s it. Your brain can rest tonight knowing the list is done.', pts:1 },
+  { id:15, cat:'morning', icon:'🥤', time:'1 min', title:'Fill the water bottles NOW', desc:'Put them in the fridge tonight. One less thing to do at 7am with sleepy hands.', pts:1 },
+
+  // BEDTIME
+  { id:16, cat:'bedtime', icon:'🌙', time:'15 min', title:'Kitchen closed at 8pm', desc:'Declare the kitchen closed after dinner clean-up. No more midnight snack disasters to clean.', pts:1 },
+  { id:17, cat:'bedtime', icon:'📵', time:'30 min', title:'Phones off 30 min before bed', desc:'You know it. Try it for 7 days and notice the difference in sleep quality.', pts:2 },
+  { id:18, cat:'bedtime', icon:'🧹', time:'10 min', title:'10-minute tidy with kids', desc:'Set a timer. Everyone picks up for 10 minutes. No exceptions. Then everyone stops. It works.', pts:2 },
+  { id:19, cat:'bedtime', icon:'💊', time:'1 min', title:'Medications and vitamins ready', desc:'Lay them out for tomorrow. Takes 1 minute. Removes one brain cell of morning stress.', pts:1 },
+  { id:20, cat:'bedtime', icon:'📖', time:'10 min', title:'One page of a book for YOU', desc:'Not the kids\' book. YOUR book. Even one page counts as self-care tonight.', pts:2 },
+
+  // DIGITAL
+  { id:21, cat:'digital', icon:'📧', time:'15 min', title:'Email zero — one folder', desc:'Make 3 folders: Action, Waiting, Reference. Sort TODAY\'s emails only. Don\'t touch the old ones yet.', pts:2 },
+  { id:22, cat:'digital', icon:'🗑️', time:'10 min', title:'Delete 20 photos', desc:'Open your phone gallery. Delete 20 blurry, duplicate or unnecessary photos. Clean phone = clear mind.', pts:1 },
+  { id:23, cat:'digital', icon:'🔕', time:'5 min', title:'Silence 3 notifications', desc:'Which 3 apps are most annoying? Turn off their notifications. Peace. Right now.', pts:1 },
+  { id:24, cat:'digital', icon:'📱', time:'10 min', title:'Screen time check', desc:'Go to Settings → Screen Time. Look at your most-used apps this week. No judgment. Just awareness.', pts:1 },
+  { id:25, cat:'digital', icon:'🛒', time:'15 min', title:'Grocery list on your phone', desc:'Open your Notes app. Start a permanent grocery list. Add to it when things run out. Share with family.', pts:2 },
+
+  // MENTAL LOAD
+  { id:26, cat:'mental', icon:'📝', name:'write', time:'10 min', title:'Brain dump — write it ALL down', desc:'Set a timer for 10 minutes. Write every single thing in your head. ALL of it. Then breathe. It\'s out of your head now.', pts:2 },
+  { id:27, cat:'mental', icon:'🤲', time:'5 min', title:'Ask for ONE thing', desc:'One request. "Can you take out the trash?" "Can you give the kids a bath tonight?" One thing changes everything.', pts:2 },
+  { id:28, cat:'mental', icon:'❌', time:'2 min', title:'Say no to something today', desc:'One thing on your list that doesn\'t have to happen today. Cross it off. It can wait.', pts:2 },
+  { id:29, cat:'mental', icon:'💆‍♀️', time:'5 min', title:'5 minutes doing nothing', desc:'Sit. Do nothing. Not your phone. Not TV. Just sit. This is not lazy. This is recovery.', pts:2 },
+  { id:30, cat:'mental', icon:'🎉', time:'1 min', title:'Celebrate one win from today', desc:'Look back at today. Find ONE thing you did well. Say it out loud. "I fed my family." That counts.', pts:1 }
+];
+
+const LEVELS = [
+  { min:0, max:4, name:'🏠 Home Rookie', msg:'Every point counts! You\'ve got this.' },
+  { min:5, max:9, name:'⚡ Power Mom', msg:'You\'re warming up! Keep scoring!' },
+  { min:10, max:14, name:'🔥 Chore Champion', msg:'Absolutely crushing it!' },
+  { min:15, max:19, name:'🏆 Super Mom', msg:'You\'re basically a superhero.' },
+  { min:20, max:24, name:'🌟 HAVEN All-Star', msg:'You inspire every mom who sees this.' },
+  { min:25, max:999, name:'👑 Legend Mama', msg:'There are no words. You are extraordinary.' }
+];
+
+const ACHIEVEMENTS = [
+  { id:'first', pts:1, emoji:'🎯', label:'First Score!', req:'Score 1 point' },
+  { id:'five', pts:5, emoji:'🏀', label:'5 Points!', req:'Score 5 points' },
+  { id:'ten', pts:10, emoji:'🔥', label:'On Fire!', req:'Score 10 points' },
+  { id:'fifteen', pts:15, emoji:'🏆', label:'Champion!', req:'Score 15 points' },
+  { id:'twenty', pts:20, emoji:'🌟', label:'Superstar!', req:'Score 20 points' },
+  { id:'all', pts:30, emoji:'👑', label:'Legend!', req:'Score 30 points' }
+];
+
+// STATE
+const TODAY = new Date().toDateString();
+let score = parseInt(localStorage.getItem('hacks-score-' + TODAY) || '0');
+let doneMissions = new Set(JSON.parse(localStorage.getItem('hacks-done-' + TODAY) || '[]'));
+let currentCat = 'all';
+
+const CATEGORIES = [
+  { key:'kitchen', label:'🍳 Kitchen Missions' },
+  { key:'laundry', label:'👕 Laundry League' },
+  { key:'morning', label:'🌅 Morning Rush' },
+  { key:'bedtime', label:'🌙 Bedtime Wins' },
+  { key:'digital', label:'📱 Digital Life' },
+  { key:'mental', label:'💜 Mental Load Lifts' }
+];
+
+function renderHacks() {
+  const container = document.getElementById('hacks-container');
+  const filtered = currentCat === 'all' ? HACKS : HACKS.filter(h => h.cat === currentCat);
+
+  if (currentCat === 'all') {
+    container.innerHTML = CATEGORIES.map(cat => {
+      const hacks = HACKS.filter(h => h.cat === cat.key);
+      return `<div class="cat-title">${cat.label}</div>
+        <div class="hacks-grid">${hacks.map(renderCard).join('')}</div>`;
+    }).join('');
+  } else {
+    const cat = CATEGORIES.find(c => c.key === currentCat);
+    container.innerHTML = `<div class="cat-title">${cat.label}</div>
+      <div class="hacks-grid">${filtered.map(renderCard).join('')}</div>`;
+  }
+}
+
+function renderCard(h) {
+  const done = doneMissions.has(h.id);
+  return `<div class="hack-card ${h.cat} ${done ? 'done' : ''}" id="hack-${h.id}">
+    <span class="hack-icon">${h.icon}</span>
+    <span class="hack-time">⏱️ ${h.time}</span>
+    <div class="hack-title">${h.title}</div>
+    <div class="hack-desc">${h.desc}</div>
+    <button class="done-btn" onclick="scoreIt(${h.id},${h.pts})" ${done ? 'disabled' : ''}>
+      ${done ? '🏀 Done! +' + h.pts : '🏀 DONE! Score ' + h.pts + ' point' + (h.pts > 1 ? 's' : '') + '!'}
+    </button>
+  </div>`;
+}
+
+function scoreIt(id, pts) {
+  if (doneMissions.has(id)) return;
+  doneMissions.add(id);
+  score += pts;
+  localStorage.setItem('hacks-score-' + TODAY, score);
+  localStorage.setItem('hacks-done-' + TODAY, JSON.stringify([...doneMissions]));
+
+  // update card
+  const card = document.getElementById('hack-' + id);
+  if (card) {
+    card.classList.add('done');
+    const btn = card.querySelector('.done-btn');
+    if (btn) { btn.textContent = '🏀 Done! +' + pts; btn.disabled = true; }
+  }
+
+  updateScoreboard();
+  showToast(pts);
+  renderAchievements();
+}
+
+function updateScoreboard() {
+  document.getElementById('score-num').textContent = score;
+  const level = LEVELS.find(l => score >= l.min && score <= l.max) || LEVELS[LEVELS.length - 1];
+  document.getElementById('level-badge').textContent = level.name;
+  const next = LEVELS.find(l => l.min > score);
+  if (next) {
+    const pct = Math.min(100, ((score - (level.min)) / (next.min - level.min)) * 100);
+    document.getElementById('progress-fill').style.width = pct + '%';
+    document.getElementById('progress-txt').textContent = score + ' / ' + next.min + ' to next level';
+  } else {
+    document.getElementById('progress-fill').style.width = '100%';
+    document.getElementById('progress-txt').textContent = '👑 MAX LEVEL!';
+  }
+}
+
+function showToast(pts) {
+  const msgs = [
+    '🏀 SCORE! +' + pts + ' Point' + (pts > 1 ? 's' : '') + '!',
+    '🔥 Amazing! +' + pts + '!',
+    '⭐ Mama wins! +' + pts + '!',
+    '💪 GOAL! +' + pts + '!',
+    '🎯 Nailed it! +' + pts + '!'
+  ];
+  const toast = document.getElementById('toast');
+  toast.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+function renderAchievements() {
+  document.getElementById('ach-grid').innerHTML = ACHIEVEMENTS.map(a => {
+    const unlocked = score >= a.pts;
+    return `<div class="ach-badge ${unlocked ? 'unlocked' : ''}">
+      <span class="ach-emoji">${a.emoji}</span>
+      <div class="ach-label">${a.label}</div>
+      <div class="ach-req">${unlocked ? '✓ Unlocked!' : a.req}</div>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderHacks();
+}
+
+function resetAll() {
+  if (!confirm('Reset everything? Your score and missions will be cleared.')) return;
+  localStorage.removeItem('hacks-score-' + TODAY);
+  localStorage.removeItem('hacks-done-' + TODAY);
+  score = 0; doneMissions.clear();
+  updateScoreboard(); renderHacks(); renderAchievements();
+}
+
+function resetToday() {
+  if (!confirm('Start a new game? Progress resets.')) return;
+  score = 0; doneMissions.clear();
+  localStorage.setItem('hacks-score-' + TODAY, 0);
+  localStorage.setItem('hacks-done-' + TODAY, '[]');
+  updateScoreboard(); renderHacks(); renderAchievements();
+}
+
+// INIT
+renderHacks();
+updateScoreboard();
+renderAchievements();
+</script>
+</body>
+</html>
