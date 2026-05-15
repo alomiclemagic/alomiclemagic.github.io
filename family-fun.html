@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Free & Cheap Family Fun 🎉 — HAVEN by Elena Micle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --purple:#7c5cbf;--purple3:#f0ebff;--gold:#f5c842;--gold2:#fde68a;
+  --mint:#34c98a;--mint2:#d1fae5;--navy:#1e1b4b;--cream:#fffdf5;--warm:#fff8e7;
+  --white:#fff;--text:#374151;--muted:#6b7280;--border:#ede9fe;
+}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);font-size:16px;}
+
+.top-nav{background:rgba(255,253,245,.97);border-bottom:2px dashed var(--gold2);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.nav-brand{font-family:'Fredoka One',cursive;font-size:18px;color:var(--purple);text-decoration:none;}
+.back-btn{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:30px;background:var(--purple3);color:var(--purple);transition:all .2s;}
+.back-btn:hover{transform:translateY(-2px);}
+
+.hero{background:linear-gradient(135deg,#fff8e7,#f5f0ff);padding:50px 24px 36px;text-align:center;}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(28px,5vw,48px);color:var(--navy);margin-bottom:10px;}
+.hero p{font-size:17px;color:var(--muted);max-width:560px;margin:0 auto 24px;line-height:1.7;}
+
+/* CHOOSE 3 CHALLENGE */
+.challenge-bar{background:linear-gradient(135deg,var(--navy),#312e81);padding:28px 24px;text-align:center;color:white;}
+.challenge-bar h2{font-family:'Fredoka One',cursive;font-size:24px;margin-bottom:8px;}
+.challenge-bar p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:18px;}
+.challenge-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.ch-btn{font-family:'Fredoka One',cursive;font-size:15px;padding:10px 22px;border-radius:30px;border:none;cursor:pointer;transition:all .2s;}
+.ch-btn.primary{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #b8930a;}
+.ch-btn.primary:hover{transform:translateY(-2px);}
+.ch-btn.outline{background:rgba(255,255,255,.1);color:white;border:2px solid rgba(255,255,255,.3);}
+.ch-btn.outline:hover{background:rgba(255,255,255,.2);}
+.chosen-display{margin-top:18px;min-height:30px;font-size:16px;font-weight:700;color:var(--gold);}
+
+/* FILTER TABS */
+.filters{display:flex;gap:8px;padding:20px 24px;overflow-x:auto;justify-content:center;flex-wrap:wrap;background:white;border-bottom:2px solid var(--border);}
+.filter{font-size:13px;font-weight:800;padding:8px 16px;border-radius:30px;border:2px solid var(--border);background:transparent;cursor:pointer;transition:all .2s;color:var(--muted);}
+.filter.active,.filter:hover{background:var(--purple3);color:var(--purple);border-color:var(--purple);}
+
+/* ACTIVITIES GRID */
+.activities-section{max-width:1100px;margin:0 auto;padding:40px 24px;}
+.category-title{font-family:'Fredoka One',cursive;font-size:22px;color:var(--navy);margin-bottom:16px;margin-top:36px;display:flex;align-items:center;gap:10px;}
+.activity-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.activity-card{background:white;border:2px solid var(--border);border-radius:16px;padding:18px 16px;cursor:pointer;transition:all .22s;position:relative;}
+.activity-card:hover{transform:translateY(-3px);border-color:var(--purple);box-shadow:0 8px 24px rgba(124,92,191,.1);}
+.activity-card.selected{border-color:var(--gold);background:var(--warm);}
+.activity-card.selected::after{content:'✓ Chosen!';position:absolute;top:10px;right:10px;font-size:10px;font-weight:800;background:var(--gold);color:var(--navy);padding:2px 8px;border-radius:10px;}
+.act-icon{font-size:28px;display:block;margin-bottom:8px;}
+.act-name{font-size:14px;font-weight:800;color:var(--navy);margin-bottom:4px;}
+.act-tip{font-size:12px;color:var(--muted);line-height:1.5;}
+.act-cost{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:10px;margin-top:6px;}
+.free{background:var(--mint2);color:#065f46;}
+.cheap{background:#fef9c3;color:#854d0e;}
+
+/* FIND LOCAL */
+.find-local{background:linear-gradient(135deg,#f5f0ff,var(--cream));border:2px solid var(--border);border-radius:20px;padding:28px;margin:36px 0;}
+.find-local h3{font-family:'Fredoka One',cursive;font-size:20px;color:var(--navy);margin-bottom:12px;}
+.search-tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:16px;}
+.tip-chip{background:white;border:1.5px solid var(--border);border-radius:12px;padding:12px 14px;font-size:13px;font-weight:700;color:var(--purple);cursor:pointer;transition:all .2s;}
+.tip-chip:hover{border-color:var(--purple);transform:translateY(-2px);}
+.tip-chip span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:3px;}
+
+/* VOTE RESULT */
+.vote-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:20px;}
+.vote-modal.show{display:flex;}
+.vote-box{background:white;border-radius:24px;padding:36px;max-width:480px;width:100%;text-align:center;animation:popIn .3s;}
+@keyframes popIn{from{transform:scale(.8);opacity:0;}to{transform:scale(1);opacity:1;}}
+.vote-box h2{font-family:'Fredoka One',cursive;font-size:26px;color:var(--navy);margin-bottom:8px;}
+.vote-winner{font-size:48px;display:block;margin:16px 0;}
+.vote-name{font-family:'Fredoka One',cursive;font-size:22px;color:var(--purple);margin-bottom:8px;}
+.vote-tip{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px;}
+.close-btn{font-family:'Fredoka One',cursive;font-size:15px;background:var(--gold);color:var(--navy);border:none;padding:11px 24px;border-radius:30px;cursor:pointer;box-shadow:0 3px 0 #b8930a;}
+
+footer{background:var(--navy);padding:24px;text-align:center;margin-top:60px;}
+.footer-text{font-size:13px;color:rgba(255,255,255,.4);}
+.footer-link{color:rgba(255,255,255,.6);text-decoration:none;margin:0 8px;}
+
+@media(max-width:600px){
+  .activity-grid{grid-template-columns:repeat(2,1fr);}
+  .search-tips{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="Haven_Overwhelmed_Mom_Support.html" class="nav-brand">🎉 Family Fun</a>
+  <a href="Haven_Overwhelmed_Mom_Support.html" class="back-btn">← Back to HAVEN</a>
+</div>
+
+<div class="hero">
+  <h1>🎉 Free & Cheap Family Fun</h1>
+  <p>50+ ideas for unforgettable moments with your kids. No big budget. No complicated planning. Just you, your family, and a little magic.</p>
+  <p style="font-size:14px;color:var(--purple);font-weight:700;">💡 Tip: Click activities to select them, then use the "Choose for Us!" button below!</p>
+</div>
+
+<div class="challenge-bar">
+  <h2>🎯 The Family Vote Challenge</h2>
+  <p>Can't decide? Pick a few activities you all like, then let the universe choose! Great for Sunday planning. 💛</p>
+  <div class="challenge-btns">
+    <button class="ch-btn primary" onclick="familyVote()">🎲 Choose for Us!</button>
+    <button class="ch-btn outline" onclick="clearSelected()">Clear Selections</button>
+  </div>
+  <div class="chosen-display" id="chosen-display"></div>
+</div>
+
+<div class="filters">
+  <button class="filter active" onclick="filterActivities('all',this)">🌟 All Activities</button>
+  <button class="filter" onclick="filterActivities('outdoor',this)">🌳 Outdoor</button>
+  <button class="filter" onclick="filterActivities('indoor',this)">🏠 Indoor</button>
+  <button class="filter" onclick="filterActivities('creative',this)">🎨 Creative</button>
+  <button class="filter" onclick="filterActivities('learning',this)">📚 Learning</button>
+  <button class="filter" onclick="filterActivities('food',this)">🍕 Food & Kitchen</button>
+  <button class="filter" onclick="filterActivities('games',this)">🎲 Games</button>
+</div>
+
+<div class="activities-section">
+  <div id="activities-container"></div>
+
+  <!-- FIND LOCAL SECTION -->
+  <div class="find-local">
+    <h3>🗺️ How to Find Amazing Free Activities Near You</h3>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Copy these search phrases and paste them into Google Maps or your browser!</p>
+    <div class="search-tips">
+      <div class="tip-chip" onclick="copyTip(this)">
+        "free museum near me kids"
+        <span>Copy & search on Google Maps</span>
+      </div>
+      <div class="tip-chip" onclick="copyTip(this)">
+        "free events this weekend [your city]"
+        <span>Find local weekend fun</span>
+      </div>
+      <div class="tip-chip" onclick="copyTip(this)">
+        "nature trails family near me"
+        <span>Beautiful walks, completely free</span>
+      </div>
+      <div class="tip-chip" onclick="copyTip(this)">
+        "free outdoor pool near me"
+        <span>Summer fun without the cost</span>
+      </div>
+      <div class="tip-chip" onclick="copyTip(this)">
+        "public library events children"
+        <span>Free storytimes, workshops & more</span>
+      </div>
+      <div class="tip-chip" onclick="copyTip(this)">
+        "free playground park near me"
+        <span>Great for spontaneous adventures</span>
+      </div>
+      <div class="tip-chip" onclick="copyTip(this)">
+        "farmers market weekend near me"
+        <span>Fun, free, and something to discover</span>
+      </div>
+      <div class="tip-chip" onclick="copyTip(this)">
+        "free kids workshop this week"
+        <span>Many stores offer free kids' activities!</span>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);font-style:italic;">💡 Many IKEA, Leroy Merlin, and craft stores run free kids workshops on weekends. Always worth checking!</p>
+  </div>
+
+</div>
+
+<!-- VOTE MODAL -->
+<div class="vote-modal" id="vote-modal" onclick="closeModal(event)">
+  <div class="vote-box">
+    <h2>🎲 The Universe Has Decided!</h2>
+    <span class="vote-winner" id="winner-emoji">🎉</span>
+    <div class="vote-name" id="winner-name">Family Picnic!</div>
+    <div class="vote-tip" id="winner-tip">Pack some snacks, grab a blanket, and head to the nearest park. It's free, it's beautiful, and it's yours.</div>
+    <button class="close-btn" onclick="document.getElementById('vote-modal').classList.remove('show')">✨ Let's Do It!</button>
+    <div style="margin-top:10px;"><button onclick="familyVote()" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;">🎲 Pick again</button></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-text">
+    <a href="Haven_Overwhelmed_Mom_Support.html" class="footer-link">← Back to HAVEN</a>·
+    <a href="index.html" class="footer-link">✨ alo.micle.magic</a>·
+    <a href="Moms_Command_Center.html" class="footer-link">🎯 Command Center</a>
+  </div>
+  <div style="font-size:12px;color:rgba(255,255,255,.25);margin-top:8px;">Made with love by Elena Micle for every family that needs a little magic 💜</div>
+</footer>
+
+<script src="kira-widget.js"></script>
+
+<script>
+const ACTIVITIES = [
+  // OUTDOOR
+  { id:1, cat:'outdoor', icon:'🧺', name:'Family Picnic', tip:'Pack sandwiches and a blanket. Head to any park or garden. Phones away!', cost:'free' },
+  { id:2, cat:'outdoor', icon:'🚶‍♀️', name:'Nature Walk', tip:'Find a new path in your neighbourhood. Collect interesting leaves, rocks or feathers.', cost:'free' },
+  { id:3, cat:'outdoor', icon:'🚲', name:'Bike Ride', tip:'Plan a simple route and see where you end up. Stop for ice cream if you can!', cost:'free' },
+  { id:4, cat:'outdoor', icon:'🏖️', name:'Visit a Park', tip:'Let them run wild. Bring a ball, frisbee, or just yourselves.', cost:'free' },
+  { id:5, cat:'outdoor', icon:'🌊', name:'Splash at the Pool', tip:'Look up your local public pool — many have free or cheap family sessions.', cost:'cheap' },
+  { id:6, cat:'outdoor', icon:'⭐', name:'Stargazing Night', tip:'Lay blankets in the garden after dark. Name stars, tell stories, count shooting stars.', cost:'free' },
+  { id:7, cat:'outdoor', icon:'🌅', name:'Sunrise or Sunset Watch', tip:'A 20-minute family moment that costs nothing and stays forever in memory.', cost:'free' },
+  { id:8, cat:'outdoor', icon:'🦆', name:'Feed the Ducks', tip:'Bring some oats (healthier for ducks than bread!) and head to the nearest pond.', cost:'free' },
+  { id:9, cat:'outdoor', icon:'🌱', name:'Plant Something Together', tip:'Even a pot on the windowsill counts. Kids love watching things grow!', cost:'cheap' },
+  { id:10, cat:'outdoor', icon:'📸', name:'Photography Walk', tip:'Give each child a phone/camera and a theme: "Find something red" or "Find something tiny."', cost:'free' },
+
+  // INDOOR
+  { id:11, cat:'indoor', icon:'🏕️', name:'Build a Blanket Fort', tip:'Gather all the pillows and blankets. Make it the coziest spot in the house. Movie inside optional!', cost:'free' },
+  { id:12, cat:'indoor', icon:'💃', name:'Living Room Dance Party', tip:'Play their favourite songs. No rules. First one to stop dancing loses!', cost:'free' },
+  { id:13, cat:'indoor', icon:'🎭', name:'Put on a Show', tip:'Let the kids prepare a 5-minute play, magic show, or talent performance. Parents are the audience.', cost:'free' },
+  { id:14, cat:'indoor', icon:'🛁', name:'Spa Night', tip:'Face masks (yogurt + honey work!), cucumber eyes, foot soak. Pure luxury at home.', cost:'free' },
+  { id:15, cat:'indoor', icon:'📖', name:'Storytelling Circle', tip:'Everyone adds 3 sentences to a story. The stranger, the better! Great for giggles.', cost:'free' },
+  { id:16, cat:'indoor', icon:'🔦', name:'Flashlight Shadows', tip:'Turn off the lights and make shadow puppets on the wall. Invent characters and stories!', cost:'free' },
+  { id:17, cat:'indoor', icon:'🎶', name:'Guess the Song', tip:'Play the first 3 seconds of a song. First one to guess wins a point. Make a playlist!', cost:'free' },
+  { id:18, cat:'indoor', icon:'😂', name:'Joke Battle', tip:'Take turns telling the worst jokes you know. The groan-worthy ones win.', cost:'free' },
+  { id:19, cat:'indoor', icon:'🃏', name:'Card Game Marathon', tip:'Snap, Uno, Go Fish, Rummy — teach them what your parents taught you.', cost:'free' },
+  { id:20, cat:'indoor', icon:'🎪', name:'Indoor Olympics', tip:'Sock throwing, paper airplane distance, pillow relay. Make up the events, crown a champion.', cost:'free' },
+
+  // CREATIVE
+  { id:21, cat:'creative', icon:'🎨', name:'Paint Together', tip:'Watercolours, finger paints, even leftover makeup. No rules. Just create something.', cost:'cheap' },
+  { id:22, cat:'creative', icon:'🪨', name:'Paint Rocks', tip:'Find smooth rocks outside, paint animals or messages, leave them around the neighbourhood as gifts.', cost:'cheap' },
+  { id:23, cat:'creative', icon:'✂️', name:'Collage Making', tip:'Old magazines, scissors, glue. Theme: My dream house. My dream holiday. My hero.', cost:'free' },
+  { id:24, cat:'creative', icon:'📜', name:'Write Letters to Each Other', tip:'Seal them in envelopes. Open them in one year. One of the best things you can do.', cost:'free' },
+  { id:25, cat:'creative', icon:'🎤', name:'Make a Music Video', tip:'Pick a song, choreograph a dance, film it on your phone. Oscar-worthy content!', cost:'free' },
+  { id:26, cat:'creative', icon:'🏺', name:'Salt Dough Creations', tip:'Flour + salt + water = magic. Make shapes, bake them, paint them. They last forever.', cost:'free' },
+  { id:27, cat:'creative', icon:'📰', name:'Make a Family Newspaper', tip:'Write headlines, draw photos, print or draw by hand. Your family history in print!', cost:'free' },
+  { id:28, cat:'creative', icon:'🎁', name:'Homemade Gifts Workshop', tip:'Make birthday or holiday gifts for grandparents, neighbours, each other. Priceless.', cost:'free' },
+
+  // LEARNING
+  { id:29, cat:'learning', icon:'📚', name:'Library Trip', tip:'Get library cards if you don\'t have them. Free books, free events, free air conditioning.', cost:'free' },
+  { id:30, cat:'learning', icon:'🌍', name:'Country of the Week', tip:'Pick a country randomly. Watch a video, taste one food, learn 3 words. Mini adventure!', cost:'free' },
+  { id:31, cat:'learning', icon:'🔭', name:'Space Night', tip:'Free app: Sky Map or Star Walk. Lie outside and identify planets together.', cost:'free' },
+  { id:32, cat:'learning', icon:'🦋', name:'Nature Scavenger Hunt', tip:'Make a list: something blue, something that flies, something round. First to find all wins!', cost:'free' },
+  { id:33, cat:'learning', icon:'🎸', name:'Learn an Instrument', tip:'YouTube has free beginner lessons for everything. Start with something silly like the kazoo!', cost:'free' },
+  { id:34, cat:'learning', icon:'🌿', name:'Cook a New Recipe', tip:'Let the kids pick a recipe from a country they\'ve never eaten from. Cook it together.', cost:'cheap' },
+  { id:35, cat:'learning', icon:'🏛️', name:'Free Museum Day', tip:'Many museums have free days for children or free family entry on specific days. Check your local ones!', cost:'free' },
+  { id:36, cat:'learning', icon:'🧪', name:'Science Experiments', tip:'Vinegar + baking soda volcano. Celery in coloured water. Egg in a bottle. All free, all amazing.', cost:'free' },
+
+  // FOOD
+  { id:37, cat:'food', icon:'🍕', name:'Homemade Pizza Night', tip:'Let each person design their own. Laughter guaranteed when toppings get weird.', cost:'cheap' },
+  { id:38, cat:'food', icon:'🧁', name:'Bake Together', tip:'Simple muffins or cookies. They don\'t have to be perfect. They just have to be made together.', cost:'cheap' },
+  { id:39, cat:'food', icon:'🥪', name:'Sandwich Competition', tip:'Give everyone the same ingredients. Most creative sandwich wins. Judge seriously.', cost:'cheap' },
+  { id:40, cat:'food', icon:'🍿', name:'Movie & Popcorn Night', tip:'Homemade popcorn, blankets, everyone picks ONE film choice. Negotiate the order.', cost:'free' },
+  { id:41, cat:'food', icon:'🫙', name:'Make Jam or Pickles', tip:'Basic recipes with seasonal fruit. They\'ll be SO proud of their jar on the shelf.', cost:'cheap' },
+  { id:42, cat:'food', icon:'🧃', name:'Smoothie Chef Contest', tip:'Everyone invents a smoothie from what\'s in the fridge. Name it. Taste test.', cost:'free' },
+
+  // GAMES
+  { id:43, cat:'games', icon:'♟️', name:'Chess or Checkers', tip:'Teach them properly. A skill they\'ll keep for life. Free online tutorials for kids too.', cost:'free' },
+  { id:44, cat:'games', icon:'🎯', name:'DIY Bowling', tip:'Line up bottles of water. Roll a ball. Homemade bowling lane — championship serious.', cost:'free' },
+  { id:45, cat:'games', icon:'🧩', name:'Puzzle Race', tip:'Split a 500-piece puzzle into sections. Fastest team to finish their section wins.', cost:'free' },
+  { id:46, cat:'games', icon:'🤔', name:'Family Trivia Night', tip:'Take turns asking questions about each other. "What\'s my favourite colour?" "When did I start school?"', cost:'free' },
+  { id:47, cat:'games', icon:'🏃', name:'Hide and Seek Upgraded', tip:'Add a twist: the seeker has to find EVERYONE before time runs out. Timer adds panic!', cost:'free' },
+  { id:48, cat:'games', icon:'🎲', name:'Board Game Tournament', tip:'If you have Scrabble, Monopoly, Cluedo — play best of 3 rounds. Crown a Family Champion.', cost:'free' },
+  { id:49, cat:'games', icon:'📱', name:'Family Karaoke', tip:'YouTube has free karaoke versions of almost every song. Phones as microphones. Volume UP.', cost:'free' },
+  { id:50, cat:'games', icon:'🫂', name:'Hug Marathon', tip:'See who can go longest without smiling during a hug. Spoiler: nobody wins, everyone does.', cost:'free' }
+];
+
+let selectedIds = new Set();
+let currentFilter = 'all';
+
+const CATEGORIES = [
+  { key:'outdoor', label:'🌳 Outdoor Adventures' },
+  { key:'indoor', label:'🏠 Indoor Fun' },
+  { key:'creative', label:'🎨 Creative Activities' },
+  { key:'learning', label:'📚 Learning Together' },
+  { key:'food', label:'🍕 Food & Kitchen Fun' },
+  { key:'games', label:'🎲 Games & Play' }
+];
+
+function renderActivities() {
+  const container = document.getElementById('activities-container');
+  const filtered = currentFilter === 'all'
+    ? ACTIVITIES
+    : ACTIVITIES.filter(a => a.cat === currentFilter);
+
+  if (currentFilter === 'all') {
+    container.innerHTML = CATEGORIES.map(cat => {
+      const acts = ACTIVITIES.filter(a => a.cat === cat.key);
+      return `<div class="category-title">${cat.label}</div>
+        <div class="activity-grid">${acts.map(renderCard).join('')}</div>`;
+    }).join('');
+  } else {
+    const cat = CATEGORIES.find(c => c.key === currentFilter);
+    container.innerHTML = `<div class="category-title">${cat.label}</div>
+      <div class="activity-grid">${filtered.map(renderCard).join('')}</div>`;
+  }
+}
+
+function renderCard(a) {
+  const sel = selectedIds.has(a.id) ? 'selected' : '';
+  return `<div class="activity-card ${sel}" onclick="toggleSelect(${a.id})" id="act-${a.id}">
+    <span class="act-icon">${a.icon}</span>
+    <div class="act-name">${a.name}</div>
+    <div class="act-tip">${a.tip}</div>
+    <span class="act-cost ${a.cost}">${a.cost === 'free' ? '✓ 100% Free' : '💛 Low cost'}</span>
+  </div>`;
+}
+
+function toggleSelect(id) {
+  const el = document.getElementById('act-' + id);
+  if (selectedIds.has(id)) {
+    selectedIds.delete(id);
+    el.classList.remove('selected');
+  } else {
+    selectedIds.add(id);
+    el.classList.add('selected');
+  }
+  updateChosenDisplay();
+}
+
+function updateChosenDisplay() {
+  const sel = ACTIVITIES.filter(a => selectedIds.has(a.id));
+  const el = document.getElementById('chosen-display');
+  if (sel.length === 0) { el.textContent = ''; return; }
+  el.textContent = sel.map(a => a.icon + ' ' + a.name).join(' · ');
+}
+
+function familyVote() {
+  const pool = selectedIds.size > 0
+    ? ACTIVITIES.filter(a => selectedIds.has(a.id))
+    : ACTIVITIES;
+  const winner = pool[Math.floor(Math.random() * pool.length)];
+  document.getElementById('winner-emoji').textContent = winner.icon;
+  document.getElementById('winner-name').textContent = winner.name;
+  document.getElementById('winner-tip').textContent = winner.tip;
+  document.getElementById('vote-modal').classList.add('show');
+}
+
+function closeModal(e) {
+  if (e.target.id === 'vote-modal') document.getElementById('vote-modal').classList.remove('show');
+}
+
+function clearSelected() {
+  selectedIds.clear();
+  document.querySelectorAll('.activity-card').forEach(el => el.classList.remove('selected'));
+  document.getElementById('chosen-display').textContent = '';
+}
+
+function filterActivities(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter').forEach(f => f.classList.remove('active'));
+  btn.classList.add('active');
+  renderActivities();
+}
+
+function copyTip(el) {
+  const text = el.firstChild.textContent.trim().replace(/"/g, '');
+  navigator.clipboard?.writeText(text).catch(() => {});
+  const orig = el.querySelector('span').textContent;
+  el.querySelector('span').textContent = '✓ Copied! Paste into Google';
+  setTimeout(() => { el.querySelector('span').textContent = orig; }, 2000);
+}
+
+renderActivities();
+</script>
+</body>
+</html>
