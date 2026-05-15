@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="REFUGIU — Sprijin gratuit, resurse și comunitate pentru mamele copleșite. Nu ești singură. Nu ești ruptă. Supraviețuiești."/>
+<title>REFUGIU 💜 Sprijin pentru Mame Copleșite — Elena Micle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --purple:#7c5cbf;--purple2:#9b7dd4;--purple3:#f0ebff;--purple4:#ede8fb;
+  --gold:#f5c842;--gold2:#fde68a;
+  --mint:#34c98a;--mint2:#d1fae5;
+  --coral:#f97060;--coral2:#fff0ec;
+  --navy:#1e1b4b;--cream:#fffdf5;--warm:#fff8e7;
+  --white:#ffffff;--text:#374151;--muted:#6b7280;--border:#ede9fe;
+}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);font-size:16px;line-height:1.6;}
+
+.crisis-bar{background:#7f1d1d;color:#fecaca;padding:12px 20px;text-align:center;font-size:14px;font-weight:700;line-height:1.7;}
+.crisis-bar a{color:#fecaca;margin:0 6px;text-decoration:underline;}
+
+.site-nav{background:rgba(255,253,245,.97);backdrop-filter:blur(12px);border-bottom:2px dashed var(--gold2);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;}
+.nav-brand{font-family:'Fredoka One',cursive;font-size:20px;color:var(--purple);text-decoration:none;}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px;}
+.nav-links a{font-size:14px;font-weight:700;padding:7px 14px;border-radius:30px;text-decoration:none;color:var(--muted);transition:all .2s;}
+.nav-links a:hover{background:var(--purple3);color:var(--purple);}
+.nav-links a.lang{background:var(--purple3);color:var(--purple);}
+
+.hero{background:linear-gradient(160deg,#4a1942 0%,#7c3aed 50%,#6d28d9 100%);padding:60px 24px 50px;text-align:center;color:white;position:relative;overflow:hidden;}
+.hero::before{content:'💜';position:absolute;font-size:280px;opacity:.05;top:-40px;left:50%;transform:translateX(-50%);pointer-events:none;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);font-size:13px;font-weight:800;padding:7px 20px;border-radius:30px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;border:1.5px solid rgba(255,255,255,.2);}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(36px,6vw,58px);color:white;margin-bottom:12px;line-height:1.1;}
+.hero p{font-size:18px;color:rgba(255,255,255,.8);max-width:560px;margin:0 auto 30px;line-height:1.7;}
+.hero-cta{display:inline-block;font-family:'Fredoka One',cursive;font-size:18px;background:var(--gold);color:var(--navy);padding:15px 36px;border-radius:50px;text-decoration:none;box-shadow:0 5px 0 #b8930a;transition:all .2s;}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 8px 0 #b8930a;}
+.hero-note{font-size:13px;color:rgba(255,255,255,.5);margin-top:14px;}
+
+.memory{background:linear-gradient(135deg,#2d1b69,#4a1942);padding:44px 24px;text-align:center;color:white;}
+.memory h2{font-family:'Fredoka One',cursive;font-size:clamp(22px,4vw,30px);color:rgba(255,255,255,.9);margin-bottom:14px;}
+.memory p{font-size:15px;color:rgba(255,255,255,.65);max-width:560px;margin:0 auto;line-height:1.8;}
+.memory p strong{color:rgba(255,255,255,.9);}
+
+.quick-links{background:var(--white);border-bottom:2px solid var(--border);padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.qlink{font-size:13px;font-weight:700;padding:8px 16px;border-radius:30px;text-decoration:none;background:var(--purple3);color:var(--purple);transition:all .2s;border:1.5px solid transparent;}
+.qlink:hover{border-color:var(--purple);transform:translateY(-2px);}
+
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:10px;}
+.section-label::before{content:'';width:24px;height:3px;background:var(--gold);border-radius:2px;}
+.section-title{font-family:'Fredoka One',cursive;font-size:clamp(26px,4vw,38px);color:var(--navy);margin-bottom:10px;}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:600px;margin-bottom:36px;}
+
+.support-bg{background:var(--cream);padding:60px 0;}
+.support-inner{max-width:1100px;margin:0 auto;padding:0 24px;}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.support-card{background:white;border:2px solid var(--border);border-radius:22px;padding:26px;transition:all .22s;display:flex;flex-direction:column;}
+.support-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(124,92,191,.12);border-color:var(--purple2);}
+.card-icon{font-size:36px;display:block;margin-bottom:12px;}
+.card-color{display:inline-block;font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;margin-bottom:10px;}
+.card-title{font-family:'Fredoka One',cursive;font-size:21px;color:var(--navy);margin-bottom:8px;}
+.card-list{list-style:none;margin-bottom:18px;flex:1;}
+.card-list li{font-size:14px;color:var(--muted);padding:4px 0;display:flex;align-items:flex-start;gap:7px;line-height:1.5;}
+.card-list li::before{content:'✓';color:var(--mint);font-weight:900;margin-top:1px;flex-shrink:0;}
+.card-btn{display:inline-block;font-family:'Fredoka One',cursive;font-size:15px;padding:11px 22px;border-radius:30px;text-decoration:none;text-align:center;transition:all .2s;background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #b8930a;margin-top:auto;}
+.card-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #b8930a;}
+.card-btn.outline{background:var(--purple3);color:var(--purple);box-shadow:none;border:2px solid transparent;}
+.card-btn.outline:hover{border-color:var(--purple);box-shadow:none;}
+
+.motivation-bg{background:linear-gradient(180deg,#fdf4ff,var(--cream));padding:60px 0;border-top:3px dashed var(--gold2);border-bottom:3px dashed var(--gold2);}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:36px;}
+.note-card{background:white;border:2px solid var(--border);border-radius:18px;padding:22px 18px;text-align:center;cursor:pointer;transition:all .25s;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.note-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:16px 16px 0 0;}
+.note-card:hover{transform:translateY(-4px);border-color:var(--purple);box-shadow:0 12px 30px rgba(124,92,191,.12);}
+.note-front{font-size:32px;display:block;margin-bottom:10px;}
+.note-hint{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.note-message{display:none;font-size:14px;font-weight:700;color:var(--purple);font-style:italic;line-height:1.6;}
+.note-card.opened .note-front{display:none;}
+.note-card.opened .note-hint{display:none;}
+.note-card.opened .note-message{display:block;}
+.note-card.opened{background:linear-gradient(135deg,#f5f0ff,white);border-color:var(--purple);}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px;}
+.sc-item{background:white;border:2px solid var(--border);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:all .22s;}
+.sc-item:hover{transform:translateY(-3px);border-color:var(--mint);}
+.sc-item.done{border-color:var(--mint);background:var(--mint2);}
+.sc-emoji{font-size:26px;display:block;margin-bottom:8px;}
+.sc-label{font-size:13px;font-weight:700;color:var(--text);}
+.sc-item.done .sc-label::after{content:' ✓';color:var(--mint);}
+
+.income-bg{background:var(--warm);padding:60px 0;}
+.income-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.path-card{background:white;border:2px solid var(--border);border-radius:20px;overflow:hidden;transition:all .2s;}
+.path-card:hover{border-color:var(--purple2);}
+.path-header{padding:20px 22px;cursor:pointer;display:flex;align-items:center;gap:14px;}
+.path-icon{font-size:30px;flex-shrink:0;}
+.path-info{flex:1;}
+.path-title{font-family:'Fredoka One',cursive;font-size:18px;color:var(--navy);margin-bottom:2px;}
+.path-earn{font-size:13px;font-weight:800;color:var(--mint);}
+.path-toggle{font-size:20px;color:var(--muted);transition:transform .25s;}
+.path-card.open .path-toggle{transform:rotate(180deg);}
+.path-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.path-card.open .path-body{max-height:600px;}
+.path-content{padding:0 22px 22px;}
+.path-desc{font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+.steps-label{font-size:11px;font-weight:800;color:var(--purple);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.steps-list{list-style:none;margin-bottom:18px;}
+.steps-list li{font-size:14px;color:var(--text);padding:6px 0;display:flex;gap:10px;border-bottom:1px solid var(--border);}
+.steps-list li:last-child{border:none;}
+.step-num{font-family:'Fredoka One',cursive;font-size:16px;color:var(--gold);flex-shrink:0;width:22px;}
+.platforms-label{font-size:11px;font-weight:800;color:var(--purple);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.platforms-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.platform-link{font-size:13px;font-weight:700;background:var(--purple3);color:var(--purple);padding:6px 14px;border-radius:20px;text-decoration:none;transition:all .2s;border:1.5px solid transparent;}
+.platform-link:hover{border-color:var(--purple);transform:translateY(-1px);}
+.ai-help-btn{display:inline-block;font-family:'Fredoka One',cursive;font-size:14px;background:var(--navy);color:white;padding:10px 20px;border-radius:30px;text-decoration:none;transition:all .2s;}
+.ai-help-btn:hover{background:var(--purple);transform:translateY(-2px);}
+
+.practical-bg{background:var(--cream);padding:60px 0;}
+.practical-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.practical-card{background:white;border:2px solid var(--border);border-radius:18px;padding:22px;transition:all .22s;}
+.practical-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(124,92,191,.1);}
+.practical-icon{font-size:28px;margin-bottom:10px;display:block;}
+.practical-title{font-family:'Fredoka One',cursive;font-size:17px;color:var(--navy);margin-bottom:6px;}
+.practical-desc{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+
+.community-bg{background:linear-gradient(135deg,#f5f0ff,var(--cream));padding:60px 0;border-top:3px dashed var(--border);}
+.community-inner{max-width:700px;margin:0 auto;padding:0 24px;text-align:center;}
+.coming-soon{display:inline-block;background:var(--gold2);color:#854d0e;font-size:11px;font-weight:800;padding:4px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.community-card{background:white;border:2px solid var(--border);border-radius:22px;padding:30px;margin-top:20px;text-align:left;}
+.community-card h3{font-family:'Fredoka One',cursive;font-size:20px;color:var(--navy);margin-bottom:6px;}
+.community-card p{font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+.email-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka One',cursive;font-size:15px;background:var(--purple3);color:var(--purple);padding:12px 24px;border-radius:30px;text-decoration:none;transition:all .2s;border:2px solid transparent;}
+.email-btn:hover{border-color:var(--purple);transform:translateY(-2px);}
+
+.story-bg{background:linear-gradient(135deg,#4a1942,#7c3aed);padding:60px 24px;color:white;text-align:center;}
+.story-inner{max-width:680px;margin:0 auto;}
+.story-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--purple2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto 18px;border:4px solid rgba(255,255,255,.2);}
+.story-name{font-family:'Fredoka One',cursive;font-size:26px;color:white;margin-bottom:6px;}
+.story-quote{font-size:20px;color:var(--gold);font-style:italic;margin-bottom:20px;line-height:1.5;}
+.story-text{font-size:15px;color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:20px;}
+.story-text strong{color:white;}
+
+.cta-bg{background:var(--cream);padding:60px 24px;text-align:center;border-top:3px dashed var(--gold2);}
+.cta-title{font-family:'Fredoka One',cursive;font-size:clamp(26px,4vw,36px);color:var(--navy);margin-bottom:12px;}
+.cta-sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.cta-btn{font-family:'Fredoka One',cursive;font-size:16px;padding:14px 28px;border-radius:50px;text-decoration:none;transition:all .2s;}
+.cta-btn.primary{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #b8930a;}
+.cta-btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b8930a;}
+.cta-btn.secondary{background:var(--purple3);color:var(--purple);border:2px solid transparent;}
+.cta-btn.secondary:hover{border-color:var(--purple);}
+
+footer{background:var(--navy);padding:28px 24px;text-align:center;}
+.footer-crisis{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:10px;line-height:1.8;}
+.footer-crisis a{color:rgba(255,255,255,.7);}
+.footer-brand{font-family:'Fredoka One',cursive;font-size:16px;color:var(--gold);}
+.footer-note{font-size:12px;color:rgba(255,255,255,.3);margin-top:6px;}
+
+@media(max-width:640px){
+  .cards-grid,.income-grid,.practical-grid{grid-template-columns:1fr;}
+  .notes-grid,.sc-grid{grid-template-columns:repeat(2,1fr);}
+  .site-nav{padding:12px 16px;}
+  .hero{padding:44px 16px 36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- BARA DE CRIZĂ -->
+<div class="crisis-bar">
+  🚨 Ești în criză acum? <a href="tel:0800801200">Romania: 0800 801 200</a> · <a href="tel:116123">116 123 (Lifeline)</a> · <a href="tel:0800500333">Violență domestică: 0800 500 333</a> · <a href="tel:112">Urgențe: 112</a> · <a href="tel:988">USA: 988</a> · <a href="https://findahelpline.com" target="_blank">findahelpline.com</a> — Nu ești singură. Te rugăm să rămâi. 💙
+</div>
+
+<!-- NAV -->
+<div class="site-nav">
+  <a href="index.html" class="nav-brand">💜 REFUGIU</a>
+  <nav class="nav-links">
+    <a href="#support">💙 Sprijin</a>
+    <a href="#motivation">🧡 Motivație</a>
+    <a href="#income">💛 Venituri</a>
+    <a href="#story">💜 Povestea Elenei</a>
+    <a href="Haven_Overwhelmed_Mom_Support.html" class="lang">🇬🇧 English</a>
+    <a href="index.html" class="nav-links" style="font-size:13px;font-weight:700;padding:7px 14px;border-radius:30px;text-decoration:none;color:var(--muted);">← Site</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">💜 100% Gratuit · Mereu · Fără Judecată</div>
+  <h1>💪 REFUGIU 💖</h1>
+  <p>Nu ești singură. Nu ești ruptă. Poți face față — și suntem aici cu tine la fiecare pas.</p>
+  <a href="#support" class="hero-cta">💜 Intră în REFUGIU — Este Gratuit</a>
+  <p class="hero-note">Fără înregistrare · Fără card de credit · Fără judecată · Niciodată</p>
+</section>
+
+<!-- IN MEMORIAM -->
+<section class="memory">
+  <div style="font-size:40px;margin-bottom:16px;">🦋</div>
+  <h2>💔 În Memoria Celor Pe Care I-Am Pierdut 💔</h2>
+  <p>Acest program este dedicat fiecărei mame copleșite care nu a mai ajuns până la noi. Celor care s-au simțit prea singure, prea copleșite, prea frânte.<br/><br/>
+  <strong>Copiii lor rămân. Le onorăm memoria asigurând că NICIO MAMĂ nu va mai cădea prin fisuri.</strong><br/><br/>
+  Nu ești nebună. Nu ești bolnavă. SUPRAVIEȚUIEȘTI.<br/>Și suntem aici să te ajutăm să PROSPEREZI. 🦋</p>
+</section>
+
+<!-- LINKURI RAPIDE -->
+<div class="quick-links">
+  <a href="Moms_Command_Center.html" class="qlink">🎯 Centrul de Comandă</a>
+  <a href="parents-survival-guide-app.html" class="qlink">📚 Ghidul Supraviețuirii</a>
+  <a href="mom-os.html" class="qlink">🏠 Mom OS</a>
+  <a href="https://findahelpline.com" class="qlink" target="_blank">🆘 Găsește Ajutor</a>
+  <a href="Haven_Overwhelmed_Mom_Support.html" class="qlink">🇬🇧 HAVEN (English)</a>
+</div>
+
+<!-- ── CARDURI DE SPRIJIN ── -->
+<section id="support" class="support-bg">
+  <div class="support-inner">
+    <div class="section-label">Tot Ce Ai Nevoie</div>
+    <h2 class="section-title">💜 Cercul Tău de Sprijin</h2>
+    <p class="section-sub">Instrumente reale pentru viața reală. Fără vorbe goale. Fără vânzări. Doar sprijin — 100% gratuit, mereu.</p>
+    <div class="cards-grid">
+
+      <!-- 1. INSTRUMENTE ZILNICE -->
+      <div class="support-card">
+        <span class="card-icon">📋</span>
+        <span class="card-color" style="background:#dbeafe;color:#1e40af;">💙 Instrumente Zilnice</span>
+        <div class="card-title">Instrumente de Sprijin Zilnic</div>
+        <ul class="card-list">
+          <li>Liste de verificare zilnică — tot dintr-o privire</li>
+          <li>Planificatoare săptămânale — stăpânește-ți săptămâna</li>
+          <li>Urmărire buget — fiecare leu contează</li>
+          <li>Șabloane pentru planificarea meselor</li>
+          <li>Programme de activități pentru copii</li>
+          <li>Ajutor pentru teme</li>
+        </ul>
+        <a href="Moms_Command_Center.html" class="card-btn">📋 Deschide Centrul de Comandă</a>
+      </div>
+
+      <!-- 2. MOTIVAȚIE -->
+      <div class="support-card">
+        <span class="card-icon">💪</span>
+        <span class="card-color" style="background:#fff7ed;color:#c2410c;">🧡 Motivație</span>
+        <div class="card-title">Motivație și Mentalitate</div>
+        <ul class="card-list">
+          <li>Încurajare zilnică — doar pentru tine</li>
+          <li>Afirmații pentru zilele grele</li>
+          <li>Amintiri despre MOTIVUL tău</li>
+          <li>Celebrarea reperelor importante</li>
+          <li>Verificare de auto-îngrijire</li>
+          <li>Bilete secrete — deschide-le când ai nevoie</li>
+        </ul>
+        <a href="#motivation" class="card-btn">💪 Deschide Cutia Ta de Motivație</a>
+      </div>
+
+      <!-- 3. VENITURI -->
+      <div class="support-card">
+        <span class="card-icon">💰</span>
+        <span class="card-color" style="background:#fef9c3;color:#854d0e;">💛 Venituri</span>
+        <div class="card-title">Căi de Venit</div>
+        <ul class="card-list">
+          <li>Muncă online de acasă — platforme reale</li>
+          <li>Scriere și editare freelance</li>
+          <li>Asistent virtual</li>
+          <li>Manager rețele de socializare</li>
+          <li>Vânzare produse digitale</li>
+          <li>Afacere cu AI — Elena îți arată cum!</li>
+        </ul>
+        <a href="#income" class="card-btn">💰 Explorează Căile de Venit</a>
+      </div>
+
+      <!-- 4. AJUTOR PRACTIC -->
+      <div class="support-card">
+        <span class="card-icon">🏠</span>
+        <span class="card-color" style="background:#dcfce7;color:#166534;">💚 Ajutor în Viață</span>
+        <div class="card-title">Ajutor Practic în Viața de Zi cu Zi</div>
+        <ul class="card-list">
+          <li>Idei de distracție gratuită pentru familie</li>
+          <li>Sfaturi care economisesc timp</li>
+          <li>Liste de cumpărături și mese</li>
+          <li>Auto-îngrijire în 5 minute</li>
+          <li>Contacte de urgență pe țări</li>
+          <li>Găsitor de resurse locale</li>
+        </ul>
+        <a href="parents-survival-guide-app.html" class="card-btn">🏠 Deschide Ghidul Supraviețuirii</a>
+        <a href="https://www.amazon.com/dp/B0GJ3ZP7ZK" class="card-btn outline" style="margin-top:10px;" target="_blank">📖 Cumpără Cartea</a>
+      </div>
+
+      <!-- 5. COMUNITATE -->
+      <div class="support-card">
+        <span class="card-icon">👥</span>
+        <span class="card-color" style="background:#e0f2fe;color:#0369a1;">💙 Comunitate</span>
+        <div class="card-title">Comunitate și Conexiune</div>
+        <ul class="card-list">
+          <li>Spațiu sigur pentru a împărtăși — fără judecată</li>
+          <li>Mame care înțeleg cu adevărat</li>
+          <li>Partenere de responsabilitate</li>
+          <li>Celebrăm fiecare victorie</li>
+          <li>Sprijin în momente grele</li>
+          <li>Elena răspunde personal la fiecare email</li>
+        </ul>
+        <a href="mailto:liza.elena.micle@gmail.com?subject=REFUGIU - Am nevoie de sprijin" class="card-btn">💌 Scrie-i Elenei</a>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;font-weight:700;">📣 Grup Facebook — în curând!</div>
+      </div>
+
+      <!-- 6. ASISTENT AI -->
+      <div class="support-card">
+        <span class="card-icon">🤖</span>
+        <span class="card-color" style="background:var(--purple3);color:var(--purple);">🤖 Ajutor AI</span>
+        <div class="card-title">Asistent AI — 24/7</div>
+        <ul class="card-list">
+          <li>Ajutor pentru planificare și programare</li>
+          <li>Urmărire venituri și idei</li>
+          <li>Creare conținut și rețele sociale</li>
+          <li>Scriere emailuri și biografie</li>
+          <li>Partener în rezolvarea problemelor</li>
+          <li>Disponibil zi și noapte — fără judecată</li>
+        </ul>
+        <a href="Moms_Command_Center.html?tab=ai" class="card-btn">🤖 Lansează Asistentul AI</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── MOTIVAȚIE & MENTALITATE ── -->
+<section id="motivation" class="motivation-bg">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+    <div class="section-label">Motivație și Mentalitate</div>
+    <h2 class="section-title">🧡 Deschide un Bilet — Doar pentru Tine</h2>
+    <p class="section-sub">Apasă pe orice plic. Mesajul tău secret este înăuntru. Ca un bilet în cutia de prânz — dar pentru mame. 💛</p>
+    <div class="notes-grid" id="notes-grid"></div>
+    <div style="text-align:center;margin-bottom:44px;">
+      <button onclick="shuffleNotes()" style="font-family:'Fredoka One',cursive;font-size:16px;background:var(--purple);color:white;border:none;padding:12px 28px;border-radius:30px;cursor:pointer;box-shadow:0 4px 0 #5b21b6;transition:all .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">✨ Amestecă Biletele</button>
+    </div>
+    <div class="section-label">Auto-Îngrijire de Azi</div>
+    <h2 class="section-title" style="margin-bottom:10px;">💜 Verificare Zilnică</h2>
+    <p class="section-sub">Apasă fiecare element când îl faci. Meriti și tu îngrijire, mamă. 💙</p>
+    <div class="sc-grid" id="sc-grid"></div>
+    <div style="text-align:right;margin-bottom:10px;">
+      <button onclick="resetSelfCare()" style="font-size:13px;font-weight:700;background:none;border:1.5px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:20px;cursor:pointer;">Resetează pentru mâine</button>
+    </div>
+    <div style="background:white;border:2px solid var(--border);border-radius:16px;padding:20px;margin-top:10px;">
+      <div style="font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">💭 Jurnal — Privat pentru tine</div>
+      <textarea id="refugiu-journal" placeholder="Cum te simți acum? Poți scrie orice aici. Nimeni nu vede asta." style="width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:14px;font-family:'Nunito',sans-serif;font-size:15px;color:var(--text);min-height:100px;resize:vertical;outline:none;line-height:1.7;" oninput="localStorage.setItem('refugiu-journal',this.value)"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ── CĂI DE VENIT ── -->
+<section id="income" class="income-bg">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+    <div class="section-label">Căi de Venit</div>
+    <h2 class="section-title">💛 Modalități de a Câștiga — Găsește Ce Ți Se Potrivește</h2>
+    <p class="section-sub">Ai mai multe abilități decât crezi. Apasă orice cale pentru a vedea pași reali, platforme reale și câștiguri reale — începând de azi.</p>
+    <div class="income-grid" id="income-grid"></div>
+    <div style="margin-top:24px;background:linear-gradient(135deg,var(--navy),#312e81);border-radius:20px;padding:28px;text-align:center;color:white;">
+      <div style="font-size:28px;margin-bottom:10px;">🤖</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:22px;margin-bottom:8px;">Nu știi ce cale ți se potrivește?</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,.7);margin-bottom:18px;line-height:1.6;">Vorbește cu Asistentul AI din Centrul de Comandă. Descrie situația ta și te va ajuta să găsești cel mai bun prim pas.</p>
+      <a href="Moms_Command_Center.html?tab=ai" style="font-family:'Fredoka One',cursive;font-size:16px;background:var(--gold);color:var(--navy);padding:13px 28px;border-radius:50px;text-decoration:none;box-shadow:0 4px 0 #b8930a;display:inline-block;">🤖 Întreabă Asistentul AI</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── AJUTOR PRACTIC ── -->
+<section id="practical" class="practical-bg">
+  <div style="max-width:1100px;margin:0 auto;padding:0 24px;">
+    <div class="section-label">Ajutor Practic</div>
+    <h2 class="section-title">🏠 Ajutor Real pentru Viața Reală</h2>
+    <p class="section-sub">Lucruri mici care fac o mare diferență. Pentru că meriți sprijin practic, nu doar inspirație.</p>
+    <div class="practical-grid">
+      <div class="practical-card">
+        <span class="practical-icon">🎉</span>
+        <div class="practical-title">Distracție Gratuită în Familie</div>
+        <p class="practical-desc">50+ idei pentru momente de neuitat cu copiii — fără buget necesar. Picnicuri, jocuri, aventuri creative și multe altele!</p>
+        <a href="family-fun.html" class="card-btn" style="display:inline-block;">🎉 Vezi Toate Activitățile →</a>
+      </div>
+      <div class="practical-card">
+        <span class="practical-icon">🏀</span>
+        <div class="practical-title">Trucuri care Economisesc Timp</div>
+        <p class="practical-desc">Transformă treburile casei într-un joc! Fă puncte, bate-ți recordul și fă lucrurile plictisitoare cu adevărat distractive! 🏆</p>
+        <a href="time-hacks.html" class="card-btn" style="display:inline-block;">🏀 Joacă Jocul Corvezilor →</a>
+      </div>
+      <div class="practical-card">
+        <span class="practical-icon">🆘</span>
+        <div class="practical-title">Contacte de Urgență</div>
+        <p class="practical-desc">Linii de criză, sprijin pentru violența domestică și contacte de urgență organizate pe țări.</p>
+        <a href="https://findahelpline.com" class="card-btn" style="display:inline-block;" target="_blank">Găsește Ajutor →</a>
+      </div>
+      <div class="practical-card">
+        <span class="practical-icon">📚</span>
+        <div class="practical-title">Ghidul Supraviețuirii pentru Părinți</div>
+        <p class="practical-desc">Sfaturi reale de la o mamă care înțelege. Disponibil și ca carte!</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="parents-survival-guide-app.html" class="card-btn" style="display:inline-block;">Deschide Aplicația →</a>
+          <a href="https://www.amazon.com/dp/B0GJ3ZP7ZK" class="card-btn outline" style="display:inline-block;" target="_blank">📖 Carte</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMUNITATE ── -->
+<section id="community" class="community-bg">
+  <div class="community-inner">
+    <div class="section-label">Comunitate și Conexiune</div>
+    <h2 class="section-title">👥 Nu Ești Singură</h2>
+    <p class="section-sub">Un spațiu sigur. Zero judecată. Mame care înțeleg cu adevărat.</p>
+    <div class="community-card">
+      <h3>💌 Scrie-i Elenei — Ea răspunde personal</h3>
+      <p>Fie că ai nevoie de sprijin, vrei să împărtășești o victorie sau ai nevoie de cineva cu care să vorbești — Elena este aici. Fiecare email primește un răspuns real. Sau găsește-o pe rețelele sociale! 💙</p>
+      <a href="mailto:liza.elena.micle@gmail.com?subject=REFUGIU - Am nevoie de sprijin" class="email-btn">💌 Email Elena</a>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://www.instagram.com/elena_miclebusiness" target="_blank" class="email-btn" style="background:#fce7f3;color:#9d174d;border-color:#fce7f3;">📸 Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61587057805989" target="_blank" class="email-btn" style="background:#dbeafe;color:#1e40af;border-color:#dbeafe;">📘 Facebook</a>
+        <a href="https://www.tiktok.com/@kiraclaude_alomiclemagic" target="_blank" class="email-btn" style="background:#f3f4f6;color:#374151;border-color:#f3f4f6;">🎵 TikTok</a>
+      </div>
+    </div>
+    <div class="community-card" style="margin-top:14px;border-color:var(--gold2);background:var(--warm);">
+      <span class="coming-soon">În Curând</span>
+      <h3>📣 Grup Facebook Comunitate REFUGIU</h3>
+      <p>Un grup privat și sigur pentru mamele din REFUGIU. Urmărește pagina de Facebook a Elenei pentru a fi prima care află când se deschide grupul!</p>
+      <a href="https://www.facebook.com/profile.php?id=61587057805989" target="_blank" class="email-btn">📘 Urmărește pe Facebook → Fii Prima Notificată</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── POVESTEA ELENEI ── -->
+<section id="story" class="story-bg">
+  <div class="story-inner">
+    <div class="story-avatar">👩‍🏫</div>
+    <div class="story-name">Elena Micle</div>
+    <div class="story-quote">„Am creat REFUGIU pentru că cineva drag mie nu a mai ajuns până la noi."</div>
+    <p class="story-text">
+      „Cu câțiva ani în urmă, mâncam alimente alterate ca să supraviețuiesc, eram bolnavă, singură și îmi pierdeam speranța. Astăzi? Sunt autoare publicată, creatoare de cursuri și construiesc ceva care ajută alte mame. Dacă eu pot, POȚI ȘI TU. Îți promit."
+      <br/><br/>
+      Am creat REFUGIU pentru că cineva drag mie nu a mai ajuns până la noi. O tânără mamă care s-a simțit prea singură, prea copleșită, prea frântă. Care a lăsat în urmă un copil mic care poartă și astăzi această pierdere.
+      <br/><br/>
+      <strong>Toți o numeau nebună, bolnavă, o puneau în spitale, o judecau, o batjocoreau. Dar nu era nebună. SE ÎNECA. Și nimeni nu i-a aruncat o frânghie.</strong>
+      <br/><br/>
+      În multe privințe, am mers pe același drum. Știu acel prag. Știu acel întuneric. Dar am găsit ajutor. Am găsit speranță. Și acum mă întorc să ÎȚI arunc o frânghie.
+      <br/><br/>
+      Nu ești singură. Nu ești ruptă. SUPRAVIEȚUIEȘTI ceva incredibil de greu. Și cu sprijin, nu vei supraviețui doar — vei PROSPERA.
+    </p>
+    <p style="font-size:15px;color:rgba(255,255,255,.6);font-style:italic;">Cu dragoste și speranță, Elena 💙</p>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-bg">
+  <h2 class="cta-title">Ești gata să începi? 💜</h2>
+  <p class="cta-sub">Totul în REFUGIU este 100% gratuit. Fără card de credit. Fără judecată. Doar sprijin de la o mamă care a trecut exact prin ce treci tu.</p>
+  <div class="cta-btns">
+    <a href="Moms_Command_Center.html" class="cta-btn primary">🎯 Deschide Centrul de Comandă</a>
+    <a href="Haven_Overwhelmed_Mom_Support.html" class="cta-btn secondary">🇬🇧 HAVEN in English</a>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:18px;">Construit de o mamă care a supraviețuit — pentru mame care supraviețuiesc. 💖</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-crisis">🚨 Linii de criză: <a href="tel:0800801200">0800 801 200</a> · <a href="tel:116123">116 123</a> · <a href="tel:0800500333">Violență: 0800 500 333</a> · <a href="tel:112">Urgențe: 112</a> · <a href="https://findahelpline.com" target="_blank">findahelpline.com</a></div>
+  <div class="footer-brand">💜 REFUGIU — Parte din ✨ alo.micle.magic</div>
+  <div class="footer-note">Creat cu dragoste de Elena Micle · Pentru cei pierduți și pentru cei care încă luptă 💜 · © 2026</div>
+</footer>
+
+<script src="kira-widget.js"></script>
+
+<script>
+// ── BILETE SECRETE ────────────────────────────────────────────────────────────
+const NOTES = [
+  { emoji: '💌', msg: '"Ești mai puternică decât știi. Fiecare zi contează." 🌟' },
+  { emoji: '🌸', msg: '"Nu dai greș. Supraviețuiești ceva incredibil de greu." 💙' },
+  { emoji: '🦋', msg: '"Faptul că ești încă aici înseamnă că nu ai renunțat. Nu începe acum." ✨' },
+  { emoji: '💛', msg: '"Fiecare zi în care ești prezentă pentru copilul tău este o victorie." 🔥' },
+  { emoji: '🌙', msg: '"Odihna nu înseamnă să renunți. Odihna înseamnă să continui." 🌙' },
+  { emoji: '🌈', msg: '"Ai voie să ceri ajutor. Asta este putere, nu slăbiciune." 🌱' },
+  { emoji: '💜', msg: '"Într-o zi povestea ta va da altei mame curajul să meargă mai departe." 💜' },
+  { emoji: '🌺', msg: '"Meriți bunătate — mai ales din partea ta însuți, mamă." 🌸' },
+  { emoji: '⭐', msg: '"Pașii mici sunt tot pași înainte. Te miști." 🦋' },
+  { emoji: '🍀', msg: '"Copiii tăi sunt norocoși că au pe cineva care îi iubește atât de mult." 💝' },
+  { emoji: '🌻', msg: '"Haosul și dragostea pot coexista. Tu ești dovada asta." 🌈' },
+  { emoji: '💝', msg: '"Nu trebuie să fii perfectă pentru a fi o mamă minunată. Trebuie doar să fii aici." 💜' }
+];
+
+let noteOrder = [...NOTES];
+function buildNotes() {
+  document.getElementById('notes-grid').innerHTML = noteOrder.map((n, i) => `
+    <div class="note-card" onclick="this.classList.toggle('opened')" title="Apasă pentru a deschide">
+      <span class="note-front">${n.emoji}</span>
+      <div class="note-hint">Apasă pentru a deschide 💌</div>
+      <div class="note-message">${n.msg}</div>
+    </div>`).join('');
+}
+function shuffleNotes() {
+  noteOrder = [...NOTES].sort(() => Math.random() - 0.5);
+  buildNotes();
+}
+
+// ── AUTO-ÎNGRIJIRE ────────────────────────────────────────────────────────────
+const SC_ITEMS = [
+  { e: '💧', l: 'Am băut apă azi' },
+  { e: '🌬️', l: 'Am respirat adânc de 5 ori' },
+  { e: '🍎', l: 'Am mâncat ceva azi' },
+  { e: '🚶‍♀️', l: 'Mi-am mișcat corpul' },
+  { e: '😴', l: 'Am dormit puțin' },
+  { e: '🤗', l: 'Mi-am îmbrățișat copilul' },
+  { e: '📵', l: 'Timp fără ecran' },
+  { e: '🙏', l: 'Am găsit ceva pentru care să fiu recunoscătoare' },
+  { e: '💌', l: 'Mi-am spus ceva bun despre mine' }
+];
+function buildSelfCare() {
+  const today = new Date().toDateString();
+  const done = JSON.parse(localStorage.getItem('refugiu-sc-' + today) || '[]');
+  document.getElementById('sc-grid').innerHTML = SC_ITEMS.map((it, i) => `
+    <div class="sc-item ${done.includes(i) ? 'done' : ''}" onclick="toggleSC(${i})" id="rsc-${i}">
+      <span class="sc-emoji">${it.e}</span>
+      <div class="sc-label">${it.l}</div>
+    </div>`).join('');
+}
+function toggleSC(i) {
+  const today = new Date().toDateString();
+  const key = 'refugiu-sc-' + today;
+  let done = JSON.parse(localStorage.getItem(key) || '[]');
+  const el = document.getElementById('rsc-' + i);
+  if (done.includes(i)) { done = done.filter(x => x !== i); el.classList.remove('done'); }
+  else { done.push(i); el.classList.add('done'); }
+  localStorage.setItem(key, JSON.stringify(done));
+}
+function resetSelfCare() {
+  localStorage.removeItem('refugiu-sc-' + new Date().toDateString());
+  buildSelfCare();
+}
+
+// ── CĂI DE VENIT ─────────────────────────────────────────────────────────────
+const PATHS = [
+  {
+    icon: '🎓', title: 'Muncă Online de Acasă', earn: '$10 – $80 / oră',
+    desc: 'Predă engleza sau orice alt subiect studenților din întreaga lume. Pe multe platforme nu ai nevoie de experiență anterioară — doar entuziasm și o conexiune stabilă la internet.',
+    steps: ['Înregistrează-te pe Cambly (durează 15 minute, fără experiență necesară)', 'Filmează un videoclip de 2 minute de prezentare de pe telefon', 'Setează primele tale sloturi de disponibilitate săptămâna aceasta'],
+    platforms: [
+      { n: '🟢 Cambly', u: 'https://www.cambly.com/en/tutor-home' },
+      { n: '📘 Preply', u: 'https://preply.com/en/teach' },
+      { n: '🗣️ Italki', u: 'https://teach.italki.com' }
+    ]
+  },
+  {
+    icon: '✍️', title: 'Scriere Freelance', earn: '$20 – $100 / articol',
+    desc: 'Scrie postări de blog, descrieri de produse sau conținut pentru rețele sociale pentru companii. Dacă poți scrie un email clar, ai deja elementele de bază.',
+    steps: ['Creează un profil gratuit pe Fiverr și listează un gig "voi scrie un articol de 500 de cuvinte" astăzi', 'Scrie 2-3 articole model pe subiecte pe care le cunoști', 'Aplică la 5 joburi de scriere pe Upwork săptămâna aceasta'],
+    platforms: [
+      { n: '💼 Upwork', u: 'https://www.upwork.com' },
+      { n: '⭐ Fiverr', u: 'https://www.fiverr.com' },
+      { n: '📝 Freelancer', u: 'https://www.freelancer.ro' }
+    ]
+  },
+  {
+    icon: '🖥️', title: 'Asistent Virtual', earn: '$12 – $35 / oră',
+    desc: 'Ajută proprietarii de afaceri cu email, programare, introducere de date — totul de acasă. Program flexibil, fără navetă, și abilități pe care le folosești deja ca mamă.',
+    steps: ['Listează-ți abilitățile: email, calendar, cercetare, introducere date, rețele sociale', 'Creează un gig pe Fiverr: "Voi fi asistentul tău virtual pentru 5 ore"', 'Contactează 3 afaceri locale mici oferindu-ți ajutorul'],
+    platforms: [
+      { n: '💼 Upwork', u: 'https://www.upwork.com' },
+      { n: '⭐ Fiverr', u: 'https://www.fiverr.com' },
+      { n: '💼 LinkedIn', u: 'https://linkedin.com' }
+    ]
+  },
+  {
+    icon: '📱', title: 'Manager Rețele Sociale', earn: '$300 – $1500 / lună per client',
+    desc: 'Ajută afacerile mici cu Instagram, Facebook și TikTok. Știi deja cum — o faci în fiecare zi! Majoritatea afacerilor mici au nevoie desperată de asta.',
+    steps: ['Alege o afacere locală pe care o iubești și oferă să le gestionezi Instagram-ul gratuit 2 săptămâni', 'Arată-le rezultatele — apoi cere $300-500/lună', 'Construiește până la 3 clienți = $900-1500/lună de acasă'],
+    platforms: [
+      { n: '⭐ Fiverr', u: 'https://www.fiverr.com' },
+      { n: '📊 Metricool', u: 'https://metricool.com' },
+      { n: '📱 Instagram', u: 'https://instagram.com' }
+    ]
+  },
+  {
+    icon: '🎨', title: 'Vinde Produse Digitale', earn: 'Venit pasiv — nelimitat',
+    desc: 'Creează fișe de lucru, șabloane sau mini-cursuri o singură dată — și vinde-le pentru totdeauna. Elena și-a construit întreaga afacere în acest mod!',
+    steps: ['Alege UN subiect pe care îl cunoști bine (planificarea meselor, fișe de teme, materiale de predare)', 'Creează primul tău produs folosind Canva (gratuit) — chiar și un PDF simplu de 5 pagini', 'Deschide un magazin gratuit pe Gumroad și listează-l astăzi — magazinul Elenei este acolo!'],
+    platforms: [
+      { n: '🟡 Gumroad', u: 'https://gumroad.com' },
+      { n: '🏪 Etsy', u: 'https://etsy.com' },
+      { n: '🎨 Canva', u: 'https://canva.com' }
+    ]
+  },
+  {
+    icon: '🤖', title: 'Afacere cu AI', earn: 'Imaginația ta este limita',
+    desc: 'Folosește instrumente AI pentru a crea produse, conținut și servicii de 10 ori mai rapid. Elena a construit 34 de produse și 7 cărți folosind AI. Aceasta este cea mai mare oportunitate pentru mame acum.',
+    steps: ['Deschide Centrul de Comandă și întreabă AI-ul: "Ajută-mă să creez un produs digital pe care să-l vând săptămâna aceasta"', 'Folosește AI-ul pentru a scrie prima ta postare pe rețelele sociale, descriere de produs sau newsletter', 'Alege o cale de venit de mai sus și folosește AI-ul să o faci mai rapid decât oricine altcineva'],
+    platforms: [
+      { n: '✨ alo.micle.magic', u: 'https://alomiclemagic.github.io' },
+      { n: '🟡 Gumroad', u: 'https://gumroad.com' },
+      { n: '🎨 Canva AI', u: 'https://canva.com' }
+    ]
+  }
+];
+
+function buildIncome() {
+  document.getElementById('income-grid').innerHTML = PATHS.map((p, i) => `
+    <div class="path-card" id="path-${i}">
+      <div class="path-header" onclick="togglePath(${i})">
+        <span class="path-icon">${p.icon}</span>
+        <div class="path-info">
+          <div class="path-title">${p.title}</div>
+          <div class="path-earn">💰 ${p.earn}</div>
+        </div>
+        <span class="path-toggle">▼</span>
+      </div>
+      <div class="path-body">
+        <div class="path-content">
+          <p class="path-desc">${p.desc}</p>
+          <div class="steps-label">3 Pași pentru a Începe AZI</div>
+          <ol class="steps-list">${p.steps.map((s, si) => `<li><span class="step-num">${si+1}</span>${s}</li>`).join('')}</ol>
+          <div class="platforms-label">Cele Mai Bune Platforme</div>
+          <div class="platforms-row">${p.platforms.map(pl => `<a href="${pl.u}" target="_blank" class="platform-link">${pl.n}</a>`).join('')}</div>
+          <a href="Moms_Command_Center.html?tab=ai" class="ai-help-btn">🤖 Obține ajutor AI personalizat pentru această cale →</a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function togglePath(i) {
+  document.getElementById('path-' + i).classList.toggle('open');
+}
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+buildNotes();
+buildSelfCare();
+buildIncome();
+const j = document.getElementById('refugiu-journal');
+if (j) j.value = localStorage.getItem('refugiu-journal') || '';
+</script>
+</body>
+</html>
