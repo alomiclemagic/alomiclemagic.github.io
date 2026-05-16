@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="AI Tools for Moms — Build your business with AI. Business plans, social media content, product descriptions and marketing ideas. Free, fast, made for moms."/>
+<title>AI Tools for Moms 🤖 — alo.micle.magic | Elena Micle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --purple:#7c5cbf;--purple2:#9b7dd4;--purple3:#f0ebff;--purple4:#ede8fb;
+  --gold:#f5c842;--gold2:#fde68a;--mint:#34c98a;--mint2:#d1fae5;
+  --coral:#f97060;--navy:#1e1b4b;--cream:#fffdf5;--warm:#fff8e7;
+  --white:#fff;--text:#374151;--muted:#6b7280;--border:#ede9fe;
+}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);font-size:16px;line-height:1.6;}
+
+/* NAV */
+.top-nav{background:rgba(255,253,245,.97);backdrop-filter:blur(12px);border-bottom:2px dashed var(--gold2);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;}
+.nav-brand{font-family:'Fredoka One',cursive;font-size:18px;color:var(--purple);text-decoration:none;}
+.nav-links{display:flex;gap:6px;flex-wrap:wrap;}
+.nav-link{font-size:13px;font-weight:700;padding:7px 14px;border-radius:30px;text-decoration:none;color:var(--muted);transition:all .2s;background:var(--purple3);color:var(--purple);}
+.nav-link:hover{transform:translateY(-1px);}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#4a1942,#7c3aed);padding:52px 24px 44px;text-align:center;color:white;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);font-size:11px;font-weight:800;padding:6px 18px;border-radius:20px;letter-spacing:2px;text-transform:uppercase;margin-bottom:16px;border:1px solid rgba(255,255,255,.2);}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(28px,5vw,48px);color:white;margin-bottom:12px;line-height:1.1;}
+.hero p{font-size:16px;color:rgba(255,255,255,.78);max-width:560px;margin:0 auto 24px;line-height:1.7;}
+.hero-tools{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.hero-tool{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:30px;padding:7px 16px;font-size:13px;font-weight:700;color:rgba(255,255,255,.85);cursor:pointer;transition:all .2s;text-decoration:none;}
+.hero-tool:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);}
+
+/* INTRO STRIP */
+.intro-strip{background:white;border-bottom:2px solid var(--border);padding:18px 24px;text-align:center;}
+.intro-strip p{font-size:14px;color:var(--muted);max-width:640px;margin:0 auto;}
+.intro-strip strong{color:var(--purple);}
+
+/* TOOLS GRID */
+.tools-section{max-width:900px;margin:0 auto;padding:44px 24px;}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:10px;}
+.section-label::before{content:'';width:24px;height:3px;background:var(--gold);border-radius:2px;}
+.section-title{font-family:'Fredoka One',cursive;font-size:clamp(24px,4vw,32px);color:var(--navy);margin-bottom:8px;}
+.section-sub{font-size:15px;color:var(--muted);margin-bottom:32px;line-height:1.6;}
+
+/* TOOL CARD */
+.tool-card{background:white;border:2px solid var(--border);border-radius:22px;overflow:hidden;margin-bottom:24px;transition:all .22s;}
+.tool-card:hover{box-shadow:0 8px 32px rgba(124,92,191,.1);}
+.tool-header{padding:22px 24px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;border-bottom:1.5px solid var(--border);}
+.tool-icon{font-size:32px;flex-shrink:0;}
+.tool-info{flex:1;}
+.tool-title{font-family:'Fredoka One',cursive;font-size:20px;color:var(--navy);margin-bottom:2px;}
+.tool-subtitle{font-size:13px;color:var(--muted);}
+.tool-toggle{font-size:20px;color:var(--muted);transition:transform .25s;}
+.tool-card.open .tool-toggle{transform:rotate(180deg);}
+.tool-body{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+.tool-card.open .tool-body{max-height:800px;}
+.tool-content{padding:24px;}
+
+/* FORM */
+.form-group{margin-bottom:16px;}
+.form-group label{display:block;font-size:12px;font-weight:800;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.form-group input, .form-group textarea, .form-group select{width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:12px;padding:11px 14px;font-family:'Nunito',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .2s;}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus{border-color:var(--purple);}
+.form-group textarea{min-height:80px;resize:vertical;}
+.form-group select option{background:white;}
+
+.generate-btn{font-family:'Fredoka One',cursive;font-size:16px;background:var(--purple);color:white;border:none;padding:13px 28px;border-radius:30px;cursor:pointer;box-shadow:0 4px 0 #5b21b6;transition:all .2s;width:100%;margin-top:4px;}
+.generate-btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #5b21b6;}
+.generate-btn:disabled{background:var(--muted);box-shadow:none;cursor:not-allowed;transform:none;}
+
+/* RESULT */
+.result-box{background:var(--purple3);border:1.5px solid var(--border);border-radius:14px;padding:18px;margin-top:16px;font-size:14px;line-height:1.8;color:var(--navy);white-space:pre-wrap;display:none;}
+.result-box.show{display:block;}
+.result-actions{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.copy-btn{font-family:'Fredoka One',cursive;font-size:13px;background:var(--mint);color:white;border:none;padding:8px 18px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.copy-btn:hover{transform:translateY(-1px);}
+.new-btn{font-family:'Fredoka One',cursive;font-size:13px;background:var(--purple3);color:var(--purple);border:2px solid var(--border);padding:8px 18px;border-radius:20px;cursor:pointer;transition:all .2s;}
+.new-btn:hover{border-color:var(--purple);}
+.loading-msg{font-size:14px;color:var(--purple);font-weight:700;margin-top:12px;display:none;}
+.loading-msg.show{display:block;}
+
+/* TIPS */
+.tips-box{background:var(--mint2);border:1.5px solid #86efac;border-radius:14px;padding:18px 20px;margin-top:20px;}
+.tips-title{font-size:12px;font-weight:800;color:#065f46;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.tips-list{list-style:none;}
+.tips-list li{font-size:13px;color:#065f46;padding:4px 0;display:flex;gap:8px;line-height:1.5;}
+.tips-list li::before{content:'✅';flex-shrink:0;}
+
+/* CTA STRIP */
+.cta-strip{background:linear-gradient(135deg,#f5f0ff,var(--warm));border-top:3px dashed var(--gold2);border-bottom:3px dashed var(--gold2);padding:44px 24px;text-align:center;}
+.cta-strip h2{font-family:'Fredoka One',cursive;font-size:clamp(22px,4vw,30px);color:var(--navy);margin-bottom:10px;}
+.cta-strip p{font-size:15px;color:var(--muted);margin-bottom:22px;max-width:500px;margin-left:auto;margin-right:auto;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.cta-btn{font-family:'Fredoka One',cursive;font-size:15px;padding:12px 24px;border-radius:40px;text-decoration:none;transition:all .2s;}
+.cta-primary{background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #b8930a;}
+.cta-primary:hover{transform:translateY(-2px);box-shadow:0 5px 0 #b8930a;}
+.cta-secondary{background:var(--purple3);color:var(--purple);border:2px solid transparent;}
+.cta-secondary:hover{border-color:var(--purple);}
+
+/* FOOTER */
+footer{background:var(--navy);padding:28px 24px;text-align:center;}
+.footer-brand{font-family:'Fredoka One',cursive;font-size:16px;color:var(--gold);margin-bottom:8px;}
+.footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.footer-link{font-size:13px;font-weight:700;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;}
+.footer-link:hover{color:var(--gold);}
+.footer-note{font-size:12px;color:rgba(255,255,255,.25);}
+
+@media(max-width:640px){
+  .hero{padding:36px 16px 30px;}
+  .tools-section{padding:32px 16px;}
+  .tool-content{padding:16px;}
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <a href="index.html" class="nav-brand">✨ alo.micle.magic</a>
+  <div class="nav-links">
+    <a href="Haven_Overwhelmed_Mom_Support.html" class="nav-link">💜 HAVEN</a>
+    <a href="Moms_Command_Center.html?tab=ai" class="nav-link">🤖 AI Assistant</a>
+    <a href="shop.html" class="nav-link">🛒 Shop</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-badge">🤖 AI Tools · 100% Free · Just for Moms</div>
+  <h1>👑 Build Your Business<br>with AI — Starting Now</h1>
+  <p>You're building something AMAZING while raising humans. AI is your secret weapon — 24/7, never sleeps, never judges. Let's build your empire together.</p>
+  <div class="hero-tools">
+    <a href="#business" class="hero-tool">💼 Business Plan</a>
+    <a href="#content" class="hero-tool">📱 Social Media</a>
+    <a href="#products" class="hero-tool">📝 Product Copy</a>
+    <a href="#marketing" class="hero-tool">📢 Marketing Ideas</a>
+  </div>
+</div>
+
+<div class="intro-strip">
+  <p>These tools use <strong>real AI</strong> — type your details, hit generate, and get personalised results in seconds. <strong>No login. No credit card. Always free.</strong> For moms building businesses one nap time at a time. 💙</p>
+</div>
+
+<div class="tools-section">
+  <div class="section-label">AI Tools for Mompreneurs</div>
+  <h2 class="section-title">🚀 Your AI Business Toolkit</h2>
+  <p class="section-sub">Click any tool to open it. Fill in a few details and AI does the heavy lifting — so you can spend more time with your kids.</p>
+
+  <!-- ── TOOL 1: BUSINESS PLAN ── -->
+  <div class="tool-card" id="business">
+    <div class="tool-header" onclick="toggleTool('t1')">
+      <span class="tool-icon">💼</span>
+      <div class="tool-info">
+        <div class="tool-title">Business Plan Generator</div>
+        <div class="tool-subtitle">Get your personalised roadmap in 60 seconds</div>
+      </div>
+      <span class="tool-toggle" id="t1-toggle">▼</span>
+    </div>
+    <div class="tool-body" id="t1-body">
+      <div class="tool-content">
+        <div class="form-group">
+          <label>What is your business idea?</label>
+          <textarea id="bp-idea" placeholder="e.g. I want to sell printable planners for moms on Etsy..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Who are your ideal customers?</label>
+          <input type="text" id="bp-customer" placeholder="e.g. Working moms aged 28-45 who love organisation..."/>
+        </div>
+        <div class="form-group">
+          <label>How much time can you invest per week?</label>
+          <select id="bp-time">
+            <option>Less than 5 hours</option>
+            <option>5-10 hours</option>
+            <option>10-20 hours</option>
+            <option>More than 20 hours</option>
+          </select>
+        </div>
+        <button class="generate-btn" onclick="generate('business')">🗺️ Build My Roadmap!</button>
+        <div class="loading-msg" id="business-loading">✨ Building your personalised roadmap...</div>
+        <div class="result-box" id="business-result"></div>
+        <div class="result-actions" id="business-actions" style="display:none;">
+          <button class="copy-btn" onclick="copyResult('business')">📋 Copy</button>
+          <button class="new-btn" onclick="clearResult('business')">🔄 New Plan</button>
+        </div>
+        <div class="tips-box" style="margin-top:20px;">
+          <div class="tips-title">💡 How to use your roadmap</div>
+          <ul class="tips-list">
+            <li>Start with just ONE step from the plan this week</li>
+            <li>Use the AI Assistant in Mom's Command Center for more help</li>
+            <li>Add YOUR personality — that's what makes it sell!</li>
+            <li>Elena built 34 products using exactly this approach 💙</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOOL 2: SOCIAL MEDIA ── -->
+  <div class="tool-card" id="content">
+    <div class="tool-header" onclick="toggleTool('t2')">
+      <span class="tool-icon">📱</span>
+      <div class="tool-info">
+        <div class="tool-title">Social Media Content Creator</div>
+        <div class="tool-subtitle">Engaging posts for YOUR business in seconds</div>
+      </div>
+      <span class="tool-toggle" id="t2-toggle">▼</span>
+    </div>
+    <div class="tool-body" id="t2-body">
+      <div class="tool-content">
+        <div class="form-group">
+          <label>What are you selling or offering?</label>
+          <input type="text" id="sc-product" placeholder="e.g. Handmade jewellery, online tutoring, digital planners..."/>
+        </div>
+        <div class="form-group">
+          <label>Who is your audience?</label>
+          <input type="text" id="sc-audience" placeholder="e.g. Young moms who love handmade things..."/>
+        </div>
+        <div class="form-group">
+          <label>Platform</label>
+          <select id="sc-platform">
+            <option>Instagram</option>
+            <option>Facebook</option>
+            <option>TikTok</option>
+            <option>LinkedIn</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>What's the goal of this post?</label>
+          <select id="sc-goal">
+            <option>Build trust and connection</option>
+            <option>Show my product or service</option>
+            <option>Share a tip or value</option>
+            <option>Promote a sale or offer</option>
+            <option>Tell my story</option>
+          </select>
+        </div>
+        <button class="generate-btn" onclick="generate('social')">✨ Create My Post!</button>
+        <div class="loading-msg" id="social-loading">✨ Writing your post...</div>
+        <div class="result-box" id="social-result"></div>
+        <div class="result-actions" id="social-actions" style="display:none;">
+          <button class="copy-btn" onclick="copyResult('social')">📋 Copy</button>
+          <button class="new-btn" onclick="clearResult('social')">🔄 New Post</button>
+        </div>
+        <div class="tips-box" style="margin-top:20px;">
+          <div class="tips-title">💡 Post like a pro</div>
+          <ul class="tips-list">
+            <li>Add your own story and photo — personal posts get 3x more engagement</li>
+            <li>Post at the same time every day — consistency beats perfection</li>
+            <li>Always add 3-5 relevant hashtags</li>
+            <li>Respond to every comment, especially in the first hour</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOOL 3: PRODUCT DESCRIPTION ── -->
+  <div class="tool-card" id="products">
+    <div class="tool-header" onclick="toggleTool('t3')">
+      <span class="tool-icon">📝</span>
+      <div class="tool-info">
+        <div class="tool-title">Product Description Writer</div>
+        <div class="tool-subtitle">Compelling copy that makes people want to buy</div>
+      </div>
+      <span class="tool-toggle" id="t3-toggle">▼</span>
+    </div>
+    <div class="tool-body" id="t3-body">
+      <div class="tool-content">
+        <div class="form-group">
+          <label>Product name</label>
+          <input type="text" id="pd-name" placeholder="e.g. Weekly Family Planner Printable..."/>
+        </div>
+        <div class="form-group">
+          <label>What does it do / what's included?</label>
+          <textarea id="pd-features" placeholder="e.g. 52-week undated planner, meal planning section, weekly goals, habit tracker, 7 pages..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Price</label>
+          <input type="text" id="pd-price" placeholder="e.g. $9.99"/>
+        </div>
+        <div class="form-group">
+          <label>Where will this be sold?</label>
+          <select id="pd-platform">
+            <option>Gumroad</option>
+            <option>Etsy</option>
+            <option>Amazon</option>
+            <option>My own website</option>
+            <option>Teachers Pay Teachers</option>
+          </select>
+        </div>
+        <button class="generate-btn" onclick="generate('product')">✍️ Write My Description!</button>
+        <div class="loading-msg" id="product-loading">✨ Writing compelling copy...</div>
+        <div class="result-box" id="product-result"></div>
+        <div class="result-actions" id="product-actions" style="display:none;">
+          <button class="copy-btn" onclick="copyResult('product')">📋 Copy</button>
+          <button class="new-btn" onclick="clearResult('product')">🔄 New Description</button>
+        </div>
+        <div class="tips-box" style="margin-top:20px;">
+          <div class="tips-title">💡 Description tips</div>
+          <ul class="tips-list">
+            <li>Lead with the transformation — what changes for the buyer?</li>
+            <li>List specific features with bullet points</li>
+            <li>Add your story — why did YOU create this?</li>
+            <li>End with a clear call to action</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOOL 4: MARKETING IDEAS ── -->
+  <div class="tool-card" id="marketing">
+    <div class="tool-header" onclick="toggleTool('t4')">
+      <span class="tool-icon">📢</span>
+      <div class="tool-info">
+        <div class="tool-title">Marketing Ideas Generator</div>
+        <div class="tool-subtitle">A week of creative strategies, instantly</div>
+      </div>
+      <span class="tool-toggle" id="t4-toggle">▼</span>
+    </div>
+    <div class="tool-body" id="t4-body">
+      <div class="tool-content">
+        <div class="form-group">
+          <label>What are you marketing?</label>
+          <input type="text" id="mi-product" placeholder="e.g. Online English lessons for kids..."/>
+        </div>
+        <div class="form-group">
+          <label>Where is your audience?</label>
+          <input type="text" id="mi-where" placeholder="e.g. Romanian moms on Facebook and Instagram..."/>
+        </div>
+        <div class="form-group">
+          <label>Your budget</label>
+          <select id="mi-budget">
+            <option>Zero budget — organic only</option>
+            <option>Small budget ($10-50/month)</option>
+            <option>Medium budget ($50-200/month)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your goal this week</label>
+          <select id="mi-goal">
+            <option>Get my first customer</option>
+            <option>Grow my audience</option>
+            <option>Make more sales</option>
+            <option>Build brand awareness</option>
+          </select>
+        </div>
+        <button class="generate-btn" onclick="generate('marketing')">💡 Give Me Ideas!</button>
+        <div class="loading-msg" id="marketing-loading">✨ Creating your marketing plan...</div>
+        <div class="result-box" id="marketing-result"></div>
+        <div class="result-actions" id="marketing-actions" style="display:none;">
+          <button class="copy-btn" onclick="copyResult('marketing')">📋 Copy</button>
+          <button class="new-btn" onclick="clearResult('marketing')">🔄 New Ideas</button>
+        </div>
+        <div class="tips-box" style="margin-top:20px;">
+          <div class="tips-title">💡 Mama's secret weapon</div>
+          <ul class="tips-list">
+            <li>While your kids sleep, AI works — batch a week of content in one hour</li>
+            <li>Always add YOUR voice — that's what makes it real and makes it sell</li>
+            <li>Consistency beats perfection — show up even when it's not perfect</li>
+            <li>Your story is your biggest marketing asset. Share it. 💙</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2>Need more personalised help? 🤖</h2>
+  <p>The AI Assistant in Mom's Command Center is available 24/7 — ask it anything. Business ideas, social media, emails, overwhelming days — it's all there.</p>
+  <div class="cta-btns">
+    <a href="Moms_Command_Center.html?tab=ai" class="cta-btn cta-primary">🤖 Open AI Assistant</a>
+    <a href="Haven_Overwhelmed_Mom_Support.html" class="cta-btn cta-secondary">💜 Back to HAVEN</a>
+    <a href="shop.html" class="cta-btn cta-secondary">🛒 Shop All Products</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-brand">✨ alo.micle.magic</div>
+  <div class="footer-links">
+    <a href="index.html" class="footer-link">Home</a>
+    <a href="Haven_Overwhelmed_Mom_Support.html" class="footer-link">HAVEN</a>
+    <a href="Moms_Command_Center.html" class="footer-link">Command Center</a>
+    <a href="shop.html" class="footer-link">Shop</a>
+    <a href="mailto:liza.elena.micle@gmail.com" class="footer-link">Contact Elena</a>
+  </div>
+  <div class="footer-note">Created with love by Elena Micle · AI Tools for Real Moms · © 2026</div>
+</footer>
+
+<script src="kira-widget.js"></script>
+<script>
+const WORKER = 'https://kira-api.liza-elena-micle.workers.dev';
+const MODEL = 'llama-3.1-8b-instant';
+
+const PROMPTS = {
+  business: () => {
+    const idea = document.getElementById('bp-idea').value.trim();
+    const customer = document.getElementById('bp-customer').value.trim();
+    const time = document.getElementById('bp-time').value;
+    if (!idea || !customer) return null;
+    return `You are a warm, practical business coach for moms building businesses from home. Create a personalised business roadmap for this mom:
+
+Business idea: ${idea}
+Ideal customers: ${customer}
+Time available per week: ${time}
+
+Structure your response exactly like this:
+
+💌 [One warm sentence acknowledging her idea and seeing her vision]
+
+🎯 Her Business in One Sentence:
+[Clear, powerful one-sentence description of her business]
+
+📍 Her 5-Step Roadmap:
+[5 numbered, specific, actionable steps to launch — starting with what she can do TODAY]
+
+💰 How She'll Make Her First Sale:
+[2-3 concrete ideas specific to her business and customers]
+
+⚡ Her Focus for This Week:
+[The ONE thing she should do in the next 7 days]
+
+🌿 Her Realistic Timeline:
+[Honest, encouraging timeline for first sale / first $100 / first $1000]
+
+Be warm, specific to HER answers, practical, and make her feel capable. Max 350 words.`;
+  },
+  social: () => {
+    const product = document.getElementById('sc-product').value.trim();
+    const audience = document.getElementById('sc-audience').value.trim();
+    const platform = document.getElementById('sc-platform').value;
+    const goal = document.getElementById('sc-goal').value;
+    if (!product || !audience) return null;
+    return `You are a social media expert for mompreneurs. Write a ${platform} post for this mom:
+
+What she's selling: ${product}
+Her audience: ${audience}
+Post goal: ${goal}
+Platform: ${platform}
+
+Write ONE complete, ready-to-post ${platform} caption. Include:
+- A scroll-stopping first line (hook)
+- The main message (2-4 sentences)
+- A clear call to action
+- ${platform === 'Instagram' || platform === 'TikTok' ? '5-8 relevant hashtags' : 'an engagement question'}
+
+Make it sound HUMAN, warm and authentic — not like a robot wrote it. Keep the tone conversational and real. Max 200 words for the caption itself.`;
+  },
+  product: () => {
+    const name = document.getElementById('pd-name').value.trim();
+    const features = document.getElementById('pd-features').value.trim();
+    const price = document.getElementById('pd-price').value.trim();
+    const platform = document.getElementById('pd-platform').value;
+    if (!name || !features) return null;
+    return `You are a copywriter specialising in digital products for moms. Write a compelling product description for ${platform}:
+
+Product: ${name}
+Features/What's included: ${features}
+Price: ${price}
+Platform: ${platform}
+
+Write the description with this structure:
+
+🌟 [Headline — transformation, not just product name]
+
+[2-sentence opening that speaks directly to the customer's problem]
+
+✨ What's inside:
+[Bullet list of specific features/inclusions]
+
+💙 This is for you if:
+[2-3 bullet points describing the ideal customer]
+
+[Closing sentence with call to action]
+
+Price: ${price || '[price]'}
+
+Make it warm, specific and compelling. Sound like a real person, not a salesperson. Max 250 words.`;
+  },
+  marketing: () => {
+    const product = document.getElementById('mi-product').value.trim();
+    const where = document.getElementById('mi-where').value.trim();
+    const budget = document.getElementById('mi-budget').value;
+    const goal = document.getElementById('mi-goal').value;
+    if (!product || !where) return null;
+    return `You are a marketing strategist for mompreneurs. Create a practical 7-day marketing plan:
+
+What she's marketing: ${product}
+Where her audience is: ${where}
+Budget: ${budget}
+Goal this week: ${goal}
+
+Provide:
+
+💌 [One encouraging sentence about her goal]
+
+📅 Her 7-Day Marketing Plan:
+[Day 1 through Day 7 — each with ONE specific, actionable task she can do in under 30 minutes]
+
+🚀 Her Quick Wins (do these first):
+[3 things she can do TODAY that cost zero money and take under 15 minutes each]
+
+💡 Her Secret Weapon:
+[One underused marketing tactic that's perfect for her specific situation]
+
+Be specific to HER product and audience. Everything must be doable by a busy mom. Max 300 words.`;
+  }
+};
+
+async function generate(type) {
+  const prompt = PROMPTS[type]();
+  if (!prompt) { alert('Please fill in all fields! 💙'); return; }
+
+  const btn = document.querySelector(`#${type === 'business' ? 'business' : type === 'social' ? 'content' : type === 'product' ? 'products' : 'marketing'} .generate-btn`);
+  const loading = document.getElementById(type + '-loading');
+  const result = document.getElementById(type + '-result');
+  const actions = document.getElementById(type + '-actions');
+
+  btn.disabled = true;
+  loading.classList.add('show');
+  result.classList.remove('show');
+  actions.style.display = 'none';
+
+  try {
+    const res = await fetch(WORKER, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: MODEL,
+        messages: [{ role: 'user', content: prompt }],
+        max_tokens: 600,
+        temperature: 0.7
+      })
+    });
+    const data = await res.json();
+    const text = data.content?.[0]?.text || data.choices?.[0]?.message?.content || 'Something went wrong — please try again! 💙';
+    result.textContent = text;
+    result.classList.add('show');
+    actions.style.display = 'flex';
+  } catch {
+    result.textContent = 'Network error — please check your connection and try again. 💙';
+    result.classList.add('show');
+  }
+
+  btn.disabled = false;
+  loading.classList.remove('show');
+}
+
+function copyResult(type) {
+  const text = document.getElementById(type + '-result').textContent;
+  navigator.clipboard?.writeText(text);
+  const btn = document.querySelector(`#${type}-actions .copy-btn`);
+  const orig = btn.textContent;
+  btn.textContent = '✓ Copied!';
+  setTimeout(() => btn.textContent = orig, 2000);
+}
+
+function clearResult(type) {
+  document.getElementById(type + '-result').classList.remove('show');
+  document.getElementById(type + '-actions').style.display = 'none';
+}
+
+function toggleTool(id) {
+  const body = document.getElementById(id + '-body');
+  const toggle = document.getElementById(id + '-toggle');
+  const isOpen = body.style.maxHeight && body.style.maxHeight !== '0px';
+  body.style.maxHeight = isOpen ? '0px' : '800px';
+  toggle.style.transform = isOpen ? 'rotate(0deg)' : 'rotate(180deg)';
+}
+
+// Open first tool by default
+toggleTool('t1');
+</script>
+</body>
+</html>
