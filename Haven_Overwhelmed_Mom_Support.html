@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="HAVEN — Free support, resources and community for overwhelmed moms. You are not alone. You are not broken. You are SURVIVING."/>
+<title>HAVEN 💜 Overwhelmed Mom Support — Elena Micle</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --purple:#7c5cbf;--purple2:#9b7dd4;--purple3:#f0ebff;--purple4:#ede8fb;
+  --gold:#f5c842;--gold2:#fde68a;
+  --mint:#34c98a;--mint2:#d1fae5;
+  --coral:#f97060;--coral2:#fff0ec;
+  --navy:#1e1b4b;--cream:#fffdf5;--warm:#fff8e7;
+  --white:#ffffff;--text:#374151;--muted:#6b7280;--border:#ede9fe;
+}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--text);font-size:16px;line-height:1.6;}
+
+/* CRISIS BAR */
+.crisis-bar{background:#7f1d1d;color:#fecaca;padding:12px 20px;text-align:center;font-size:14px;font-weight:700;line-height:1.7;}
+.crisis-bar a{color:#fecaca;margin:0 6px;text-decoration:underline;}
+
+/* NAV */
+.site-nav{background:rgba(255,253,245,.97);backdrop-filter:blur(12px);border-bottom:2px dashed var(--gold2);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;position:sticky;top:0;z-index:100;}
+.nav-brand{font-family:'Fredoka One',cursive;font-size:20px;color:var(--purple);text-decoration:none;}
+.nav-links{display:flex;flex-wrap:wrap;gap:6px;}
+.nav-links a{font-size:14px;font-weight:700;padding:7px 14px;border-radius:30px;text-decoration:none;color:var(--muted);transition:all .2s;}
+.nav-links a:hover{background:var(--purple3);color:var(--purple);}
+.nav-links a.lang{background:var(--purple3);color:var(--purple);}
+.nav-links a.back{font-size:13px;}
+
+/* HERO */
+.hero{background:linear-gradient(160deg,#4a1942 0%,#7c3aed 50%,#6d28d9 100%);padding:60px 24px 50px;text-align:center;color:white;position:relative;overflow:hidden;}
+.hero::before{content:'💜';position:absolute;font-size:280px;opacity:.05;top:-40px;left:50%;transform:translateX(-50%);pointer-events:none;}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.12);color:rgba(255,255,255,.9);font-size:13px;font-weight:800;padding:7px 20px;border-radius:30px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:18px;border:1.5px solid rgba(255,255,255,.2);}
+.hero h1{font-family:'Fredoka One',cursive;font-size:clamp(36px,6vw,58px);color:white;margin-bottom:12px;line-height:1.1;}
+.hero p{font-size:18px;color:rgba(255,255,255,.8);max-width:560px;margin:0 auto 30px;line-height:1.7;}
+.hero-cta{display:inline-block;font-family:'Fredoka One',cursive;font-size:18px;background:var(--gold);color:var(--navy);padding:15px 36px;border-radius:50px;text-decoration:none;box-shadow:0 5px 0 #b8930a;transition:all .2s;}
+.hero-cta:hover{transform:translateY(-3px);box-shadow:0 8px 0 #b8930a;}
+.hero-note{font-size:13px;color:rgba(255,255,255,.5);margin-top:14px;}
+
+/* IN MEMORY */
+.memory{background:linear-gradient(135deg,#2d1b69,#4a1942);padding:44px 24px;text-align:center;color:white;}
+.memory h2{font-family:'Fredoka One',cursive;font-size:clamp(22px,4vw,30px);color:rgba(255,255,255,.9);margin-bottom:14px;}
+.memory p{font-size:15px;color:rgba(255,255,255,.65);max-width:560px;margin:0 auto;line-height:1.8;}
+.memory p strong{color:rgba(255,255,255,.9);}
+
+/* QUICK LINKS */
+.quick-links{background:var(--white);border-bottom:2px solid var(--border);padding:14px 24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+.qlink{font-size:13px;font-weight:700;padding:8px 16px;border-radius:30px;text-decoration:none;background:var(--purple3);color:var(--purple);transition:all .2s;border:1.5px solid transparent;}
+.qlink:hover{border-color:var(--purple);transform:translateY(-2px);}
+
+/* SECTION WRAPPER */
+.section{padding:60px 24px;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--purple);margin-bottom:10px;}
+.section-label::before{content:'';width:24px;height:3px;background:var(--gold);border-radius:2px;}
+.section-title{font-family:'Fredoka One',cursive;font-size:clamp(26px,4vw,38px);color:var(--navy);margin-bottom:10px;}
+.section-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:600px;margin-bottom:36px;}
+
+/* SUPPORT CARDS */
+.support-bg{background:var(--cream);padding:60px 0;}
+.support-inner{max-width:1100px;margin:0 auto;padding:0 24px;}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;}
+.support-card{background:white;border:2px solid var(--border);border-radius:22px;padding:26px;transition:all .22s;display:flex;flex-direction:column;}
+.support-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(124,92,191,.12);border-color:var(--purple2);}
+.card-icon{font-size:36px;display:block;margin-bottom:12px;}
+.card-color{display:inline-block;font-size:11px;font-weight:800;padding:4px 12px;border-radius:20px;margin-bottom:10px;}
+.card-title{font-family:'Fredoka One',cursive;font-size:21px;color:var(--navy);margin-bottom:8px;}
+.card-list{list-style:none;margin-bottom:18px;flex:1;}
+.card-list li{font-size:14px;color:var(--muted);padding:4px 0;display:flex;align-items:flex-start;gap:7px;line-height:1.5;}
+.card-list li::before{content:'✓';color:var(--mint);font-weight:900;margin-top:1px;flex-shrink:0;}
+.card-btn{display:inline-block;font-family:'Fredoka One',cursive;font-size:15px;padding:11px 22px;border-radius:30px;text-decoration:none;text-align:center;transition:all .2s;background:var(--gold);color:var(--navy);box-shadow:0 3px 0 #b8930a;margin-top:auto;}
+.card-btn:hover{transform:translateY(-2px);box-shadow:0 5px 0 #b8930a;}
+.card-btn.outline{background:var(--purple3);color:var(--purple);box-shadow:none;border:2px solid transparent;}
+.card-btn.outline:hover{border-color:var(--purple);box-shadow:none;}
+
+/* MOTIVATION - LUNCH BOX REVEAL */
+.motivation-bg{background:linear-gradient(180deg,#fdf4ff,var(--cream));padding:60px 0;border-top:3px dashed var(--gold2);border-bottom:3px dashed var(--gold2);}
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:36px;}
+.note-card{background:white;border:2px solid var(--border);border-radius:18px;padding:22px 18px;text-align:center;cursor:pointer;transition:all .25s;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.note-card::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:16px 16px 0 0;}
+.note-card:hover{transform:translateY(-4px);border-color:var(--purple);box-shadow:0 12px 30px rgba(124,92,191,.12);}
+.note-front{font-size:32px;display:block;margin-bottom:10px;}
+.note-hint{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.note-message{display:none;font-size:14px;font-weight:700;color:var(--purple);font-style:italic;line-height:1.6;}
+.note-card.opened .note-front{display:none;}
+.note-card.opened .note-hint{display:none;}
+.note-card.opened .note-message{display:block;}
+.note-card.opened{background:linear-gradient(135deg,#f5f0ff,white);border-color:var(--purple);}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:24px;}
+.sc-item{background:white;border:2px solid var(--border);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:all .22s;}
+.sc-item:hover{transform:translateY(-3px);border-color:var(--mint);}
+.sc-item.done{border-color:var(--mint);background:var(--mint2);}
+.sc-emoji{font-size:26px;display:block;margin-bottom:8px;}
+.sc-label{font-size:13px;font-weight:700;color:var(--text);}
+.sc-item.done .sc-label::after{content:' ✓';color:var(--mint);}
+
+/* INCOME PATHS */
+.income-bg{background:var(--warm);padding:60px 0;}
+.income-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+.path-card{background:white;border:2px solid var(--border);border-radius:20px;overflow:hidden;transition:all .2s;}
+.path-card:hover{border-color:var(--purple2);}
+.path-header{padding:20px 22px;cursor:pointer;display:flex;align-items:center;gap:14px;}
+.path-icon{font-size:30px;flex-shrink:0;}
+.path-info{flex:1;}
+.path-title{font-family:'Fredoka One',cursive;font-size:18px;color:var(--navy);margin-bottom:2px;}
+.path-earn{font-size:13px;font-weight:800;color:var(--mint);}
+.path-toggle{font-size:20px;color:var(--muted);transition:transform .25s;}
+.path-card.open .path-toggle{transform:rotate(180deg);}
+.path-body{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.path-card.open .path-body{max-height:600px;}
+.path-content{padding:0 22px 22px;}
+.path-desc{font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+.steps-label{font-size:11px;font-weight:800;color:var(--purple);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.steps-list{list-style:none;margin-bottom:18px;}
+.steps-list li{font-size:14px;color:var(--text);padding:6px 0;display:flex;gap:10px;border-bottom:1px solid var(--border);}
+.steps-list li:last-child{border:none;}
+.step-num{font-family:'Fredoka One',cursive;font-size:16px;color:var(--gold);flex-shrink:0;width:22px;}
+.platforms-label{font-size:11px;font-weight:800;color:var(--purple);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.platforms-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
+.platform-link{font-size:13px;font-weight:700;background:var(--purple3);color:var(--purple);padding:6px 14px;border-radius:20px;text-decoration:none;transition:all .2s;border:1.5px solid transparent;}
+.platform-link:hover{border-color:var(--purple);transform:translateY(-1px);}
+.ai-help-btn{display:inline-block;font-family:'Fredoka One',cursive;font-size:14px;background:var(--navy);color:white;padding:10px 20px;border-radius:30px;text-decoration:none;transition:all .2s;}
+.ai-help-btn:hover{background:var(--purple);transform:translateY(-2px);}
+
+/* PRACTICAL LIFE */
+.practical-bg{background:var(--cream);padding:60px 0;}
+.practical-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.practical-card{background:white;border:2px solid var(--border);border-radius:18px;padding:22px;transition:all .22s;}
+.practical-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(124,92,191,.1);}
+.practical-icon{font-size:28px;margin-bottom:10px;display:block;}
+.practical-title{font-family:'Fredoka One',cursive;font-size:17px;color:var(--navy);margin-bottom:6px;}
+.practical-desc{font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.6;}
+
+/* COMMUNITY */
+.community-bg{background:linear-gradient(135deg,#f5f0ff,var(--cream));padding:60px 0;border-top:3px dashed var(--border);}
+.community-inner{max-width:700px;margin:0 auto;padding:0 24px;text-align:center;}
+.coming-soon{display:inline-block;background:var(--gold2);color:#854d0e;font-size:11px;font-weight:800;padding:4px 14px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;}
+.community-card{background:white;border:2px solid var(--border);border-radius:22px;padding:30px;margin-top:20px;text-align:left;}
+.community-card h3{font-family:'Fredoka One',cursive;font-size:20px;color:var(--navy);margin-bottom:6px;}
+.community-card p{font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.6;}
+.email-btn{display:inline-flex;align-items:center;gap:8px;font-family:'Fredoka One',cursive;font-size:15px;background:var(--purple3);color:var(--purple);padding:12px 24px;border-radius:30px;text-decoration:none;transition:all .2s;border:2px solid transparent;}
+.email-btn:hover{border-color:var(--purple);transform:translateY(-2px);}
+
+/* ELENA STORY */
+.story-bg{background:linear-gradient(135deg,#4a1942,#7c3aed);padding:60px 24px;color:white;text-align:center;}
+.story-inner{max-width:680px;margin:0 auto;}
+.story-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--purple2),var(--gold));display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto 18px;border:4px solid rgba(255,255,255,.2);}
+.story-name{font-family:'Fredoka One',cursive;font-size:26px;color:white;margin-bottom:6px;}
+.story-quote{font-size:20px;color:var(--gold);font-style:italic;margin-bottom:20px;line-height:1.5;}
+.story-text{font-size:15px;color:rgba(255,255,255,.72);line-height:1.8;margin-bottom:20px;}
+.story-text strong{color:white;}
+
+/* CTA SECTION */
+.cta-bg{background:var(--cream);padding:60px 24px;text-align:center;border-top:3px dashed var(--gold2);}
+.cta-title{font-family:'Fredoka One',cursive;font-size:clamp(26px,4vw,36px);color:var(--navy);margin-bottom:12px;}
+.cta-sub{font-size:16px;color:var(--muted);margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.7;}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.cta-btn{font-family:'Fredoka One',cursive;font-size:16px;padding:14px 28px;border-radius:50px;text-decoration:none;transition:all .2s;}
+.cta-btn.primary{background:var(--gold);color:var(--navy);box-shadow:0 4px 0 #b8930a;}
+.cta-btn.primary:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b8930a;}
+.cta-btn.secondary{background:var(--purple3);color:var(--purple);border:2px solid transparent;}
+.cta-btn.secondary:hover{border-color:var(--purple);}
+
+/* FOOTER */
+footer{background:var(--navy);padding:28px 24px;text-align:center;}
+.footer-crisis{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:10px;line-height:1.8;}
+.footer-crisis a{color:rgba(255,255,255,.7);}
+.footer-brand{font-family:'Fredoka One',cursive;font-size:16px;color:var(--gold);}
+.footer-note{font-size:12px;color:rgba(255,255,255,.3);margin-top:6px;}
+
+/* RESPONSIVE */
+@media(max-width:640px){
+  .section{padding:44px 16px;}
+  .support-inner,.income-inner,.practical-inner{padding:0 16px;}
+  .site-nav{padding:12px 16px;}
+  .hero{padding:44px 16px 36px;}
+  .cards-grid{grid-template-columns:1fr;}
+  .income-grid{grid-template-columns:1fr;}
+  .notes-grid{grid-template-columns:repeat(2,1fr);}
+  .sc-grid{grid-template-columns:repeat(2,1fr);}
+  .practical-grid{grid-template-columns:1fr;}
+  .nav-links a.back{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- CRISIS BAR -->
+<div class="crisis-bar">
+  🚨 In crisis right now? <a href="tel:988">US: 988</a> · <a href="sms:741741">Text HOME to 741741</a> · <a href="tel:0800801200">Romania: 0800 801 200</a> · <a href="tel:116123">116 123</a> · <a href="tel:0800500333">Violență domestică: 0800 500 333</a> · <a href="https://findahelpline.com" target="_blank">findahelpline.com</a> — You are NOT alone. Please stay. 💙
+</div>
+
+<!-- NAV -->
+<div class="site-nav">
+  <a href="index.html" class="nav-brand">💜 HAVEN</a>
+  <nav class="nav-links">
+    <a href="#support">💙 Support</a>
+    <a href="#motivation">🧡 Motivation</a>
+    <a href="#income">💛 Income</a>
+    <a href="#story">💜 Elena's Story</a>
+    <a href="Refugiu_Mame_Epuizate_RO_nou.html" class="lang">🇷🇴 Română</a>
+    <a href="index.html" class="back">← Site</a>
+  </nav>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">💜 100% Free · Always · No Judgment</div>
+  <h1>💪 HAVEN 💖</h1>
+  <p>You're not alone. You're not broken. You've got this — and we're here every step of the way.</p>
+  <a href="#support" class="hero-cta">💜 Enter HAVEN — It's Free</a>
+  <p class="hero-note">No sign-up · No credit card · No judgment · Ever</p>
+</section>
+
+<!-- IN MEMORY -->
+<section class="memory">
+  <div style="font-size:40px;margin-bottom:16px;">🦋</div>
+  <h2>💔 In Memory of Those We Lost 💔</h2>
+  <p>This program is dedicated to every overwhelmed mom who didn't make it. The ones who felt too alone, too overwhelmed, too broken.<br/><br/>
+  <strong>Their children remain. We honor them by making sure NO MORE MOMS slip through the cracks.</strong><br/><br/>
+  You are not crazy. You are not sick. You are SURVIVING.<br/>And we're here to help you THRIVE. 🦋</p>
+</section>
+
+<!-- QUICK LINKS -->
+<div class="quick-links">
+  <a href="Moms_Command_Center.html" class="qlink">🎯 Mom's Command Center</a>
+  <a href="parents-survival-guide-app.html" class="qlink">📚 Survival Guide</a>
+  <a href="mom-os.html" class="qlink">🏠 Mom OS Builder</a>
+  <a href="https://findahelpline.com" class="qlink" target="_blank">🆘 Find a Helpline</a>
+  <a href="Refugiu_Mame_Epuizate_RO_nou.html" class="qlink">🇷🇴 Refugiu</a>
+</div>
+
+<!-- ── SUPPORT CARDS ── -->
+<section id="support" class="support-bg">
+  <div class="support-inner">
+    <div class="section-label">Everything You Need</div>
+    <h2 class="section-title">💜 Your Support Circle</h2>
+    <p class="section-sub">Real tools for real life. No fluff. No sales pitches. Just support — 100% free, always.</p>
+    <div class="cards-grid">
+
+      <!-- 1. DAILY TOOLS -->
+      <div class="support-card">
+        <span class="card-icon">📋</span>
+        <span class="card-color" style="background:#dbeafe;color:#1e40af;">💙 Daily Tools</span>
+        <div class="card-title">Daily Support Tools</div>
+        <ul class="card-list">
+          <li>Daily checklists — see it all at a glance</li>
+          <li>Weekly planners — own your week</li>
+          <li>Budget trackers — every dollar counts</li>
+          <li>Meal planning templates</li>
+          <li>Kids activity schedules</li>
+          <li>Homework helpers</li>
+        </ul>
+        <a href="Moms_Command_Center.html" class="card-btn">📋 Open Your Command Center</a>
+      </div>
+
+      <!-- 2. MOTIVATION -->
+      <div class="support-card">
+        <span class="card-icon">💪</span>
+        <span class="card-color" style="background:#fff7ed;color:#c2410c;">🧡 Motivation</span>
+        <div class="card-title">Motivation & Mindset</div>
+        <ul class="card-list">
+          <li>Daily encouragement — just for you</li>
+          <li>Affirmations for the hard days</li>
+          <li>Reminders of your WHY</li>
+          <li>Milestone celebrations</li>
+          <li>Self-care check-in</li>
+          <li>Secret notes — open when you need them</li>
+        </ul>
+        <a href="#motivation" class="card-btn">💪 Open Your Motivation Box</a>
+      </div>
+
+      <!-- 3. INCOME -->
+      <div class="support-card">
+        <span class="card-icon">💰</span>
+        <span class="card-color" style="background:#fef9c3;color:#854d0e;">💛 Income</span>
+        <div class="card-title">Income Paths</div>
+        <ul class="card-list">
+          <li>Work online from home — real platforms</li>
+          <li>Freelance writing & editing</li>
+          <li>Virtual assistant work</li>
+          <li>Social media management</li>
+          <li>Sell digital products</li>
+          <li>AI-powered business — Elena shows you how!</li>
+        </ul>
+        <a href="#income" class="card-btn">💰 Explore Income Paths</a>
+      </div>
+
+      <!-- 4. PRACTICAL LIFE -->
+      <div class="support-card">
+        <span class="card-icon">🏠</span>
+        <span class="card-color" style="background:#dcfce7;color:#166534;">💚 Life Help</span>
+        <div class="card-title">Practical Life Help</div>
+        <ul class="card-list">
+          <li>Free & cheap family fun ideas</li>
+          <li>Time-saving hacks</li>
+          <li>Grocery & meal lists</li>
+          <li>Self-care in 5 minutes</li>
+          <li>Emergency contacts by country</li>
+          <li>Local resource finders</li>
+        </ul>
+        <a href="parents-survival-guide-app.html" class="card-btn">🏠 Open Survival Guide</a>
+        <a href="https://www.amazon.com/dp/B0GJ3ZP7ZK" class="card-btn outline" style="margin-top:10px;" target="_blank">📖 Also: Buy the Book</a>
+      </div>
+
+      <!-- 5. COMMUNITY -->
+      <div class="support-card">
+        <span class="card-icon">👥</span>
+        <span class="card-color" style="background:#e0f2fe;color:#0369a1;">💙 Community</span>
+        <div class="card-title">Community & Connection</div>
+        <ul class="card-list">
+          <li>Safe space to share — zero judgment</li>
+          <li>Moms who truly get it</li>
+          <li>Accountability partners</li>
+          <li>Celebrate every single win</li>
+          <li>Support in the struggles</li>
+          <li>Elena personally replies to every email</li>
+        </ul>
+        <a href="mailto:liza.elena.micle@gmail.com?subject=HAVEN - I need support" class="card-btn">💌 Write to Elena</a>
+        <div style="font-size:12px;color:var(--muted);margin-top:10px;font-weight:700;">📣 Facebook Community Group — coming soon!</div>
+      </div>
+
+      <!-- 6. AI ASSISTANT -->
+      <div class="support-card">
+        <span class="card-icon">🤖</span>
+        <span class="card-color" style="background:var(--purple3);color:var(--purple);">🤖 AI Help</span>
+        <div class="card-title">AI Assistant — 24/7</div>
+        <ul class="card-list">
+          <li>Planning & scheduling help</li>
+          <li>Income tracking & ideas</li>
+          <li>Content & social media creation</li>
+          <li>Email & bio writing</li>
+          <li>Problem-solving partner</li>
+          <li>Available day and night — no judgment</li>
+        </ul>
+        <a href="AI_Literacy_Hub_Moms.html" class="card-btn">🤖 Open AI Tools for Moms</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── MOTIVATION & MINDSET ── -->
+<section id="motivation" class="motivation-bg">
+  <div class="section-inner" style="padding:0 24px;">
+    <div class="section-label">Motivation & Mindset</div>
+    <h2 class="section-title">🧡 Open a Note — Just for You</h2>
+    <p class="section-sub">Click any envelope. Your secret message is inside. Like a lunch box note — but for moms. 💛</p>
+
+    <div class="notes-grid" id="notes-grid">
+      <!-- filled by JS -->
+    </div>
+
+    <div style="text-align:center;margin-bottom:44px;">
+      <button onclick="shuffleNotes()" style="font-family:'Fredoka One',cursive;font-size:16px;background:var(--purple);color:white;border:none;padding:12px 28px;border-radius:30px;cursor:pointer;box-shadow:0 4px 0 #5b21b6;transition:all .2s;" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='none'">✨ Shuffle Notes</button>
+    </div>
+
+    <div class="section-label">Self-Care Check-In</div>
+    <h2 class="section-title" style="margin-bottom:10px;">💜 Today's Self-Care</h2>
+    <p class="section-sub">Tap each one when you do it. You deserve care too, mama.</p>
+    <div class="sc-grid" id="sc-grid"><!-- filled by JS --></div>
+    <div style="text-align:right;margin-bottom:10px;">
+      <button onclick="resetSelfCare()" style="font-size:13px;font-weight:700;background:none;border:1.5px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:20px;cursor:pointer;transition:all .2s;" onmouseover="this.style.borderColor=getComputedStyle(document.documentElement).getPropertyValue('--purple')" onmouseout="this.style.borderColor=getComputedStyle(document.documentElement).getPropertyValue('--border')">Reset for tomorrow</button>
+    </div>
+    <div style="background:white;border:2px solid var(--border);border-radius:16px;padding:20px;margin-top:10px;">
+      <div style="font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;">💭 Journal — Private to you</div>
+      <textarea id="haven-journal" placeholder="How are you feeling right now? You can write anything here. No one can see this." style="width:100%;background:var(--cream);border:1.5px solid var(--border);border-radius:10px;padding:14px;font-family:'Nunito',sans-serif;font-size:15px;color:var(--text);min-height:100px;resize:vertical;outline:none;line-height:1.7;" oninput="localStorage.setItem('haven-journal',this.value)"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ── INCOME PATHS ── -->
+<section id="income" class="income-bg">
+  <div class="section-inner" style="padding:0 24px;">
+    <div class="section-label">Income Paths</div>
+    <h2 class="section-title">💛 Ways to Earn — Find What Fits YOU</h2>
+    <p class="section-sub">You have more skills than you think. Click any path to see real steps, real platforms, and real earnings — starting today.</p>
+    <div class="income-grid" id="income-grid"><!-- filled by JS --></div>
+    <div style="margin-top:24px;background:linear-gradient(135deg,var(--navy),#312e81);border-radius:20px;padding:28px;text-align:center;color:white;">
+      <div style="font-size:28px;margin-bottom:10px;">🤖</div>
+      <h3 style="font-family:'Fredoka One',cursive;font-size:22px;margin-bottom:8px;">Not sure which path is right for you?</h3>
+      <p style="font-size:14px;color:rgba(255,255,255,.7);margin-bottom:18px;line-height:1.6;">Talk to the AI Assistant inside Mom's Command Center. Describe your situation and it will help you figure out the best first step.</p>
+      <a href="Moms_Command_Center.html?tab=ai" style="font-family:'Fredoka One',cursive;font-size:16px;background:var(--gold);color:var(--navy);padding:13px 28px;border-radius:50px;text-decoration:none;box-shadow:0 4px 0 #b8930a;display:inline-block;transition:all .2s;">🤖 Ask the AI Assistant</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRACTICAL LIFE HELP ── -->
+<section id="practical" class="practical-bg">
+  <div class="section-inner" style="padding:0 24px;">
+    <div class="section-label">Practical Life Help</div>
+    <h2 class="section-title">🏠 Real Help for Real Life</h2>
+    <p class="section-sub">Small things that make a big difference. Because you deserve practical support, not just inspiration.</p>
+    <div class="practical-grid">
+      <div class="practical-card">
+        <span class="practical-icon">🎉</span>
+        <div class="practical-title">Free & Cheap Family Fun</div>
+        <p class="practical-desc">50+ ideas for unforgettable moments with your kids — zero budget needed. Picnics, games, creative adventures and more!</p>
+        <a href="family-fun.html" class="card-btn" style="display:inline-block;margin-top:auto;">🎉 See All Activities →</a>
+      </div>
+      <div class="practical-card">
+        <span class="practical-icon">🏀</span>
+        <div class="practical-title">Time-Saving Hacks</div>
+        <p class="practical-desc">Turn your chores into a game! Score points, beat your record, and make the boring stuff actually fun. Mama deserves a win! 🏆</p>
+        <a href="time-hacks.html" class="card-btn" style="display:inline-block;margin-top:auto;">🏀 Play the Chore Game →</a>
+      </div>
+      <div class="practical-card">
+        <span class="practical-icon">🆘</span>
+        <div class="practical-title">Emergency Contacts</div>
+        <p class="practical-desc">Crisis lines, domestic violence support, and emergency contacts organized by country.</p>
+        <a href="https://findahelpline.com" class="card-btn" style="display:inline-block;margin-top:auto;" target="_blank">Find a Helpline →</a>
+      </div>
+      <div class="practical-card">
+        <span class="practical-icon">📚</span>
+        <div class="practical-title">The Parent's Survival Guide</div>
+        <p class="practical-desc">Real advice from a mom who gets it. Also available as a book!</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;">
+          <a href="parents-survival-guide-app.html" class="card-btn" style="display:inline-block;">Open App →</a>
+          <a href="https://www.amazon.com/dp/B0GJ3ZP7ZK" class="card-btn outline" style="display:inline-block;" target="_blank">📖 Book</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── COMMUNITY ── -->
+<section id="community" class="community-bg">
+  <div class="community-inner">
+    <div class="section-label">Community & Connection</div>
+    <h2 class="section-title">👥 You Are Not Alone</h2>
+    <p class="section-sub">A safe space. Zero judgment. Moms who truly get it.</p>
+    <div class="community-card">
+      <h3>💌 Write to Elena — She personally replies</h3>
+      <p>Whether you need support, want to share a win, or just need someone to talk to — Elena is here. Every single email gets a real reply. Or find her on social media below! 💙</p>
+      <a href="mailto:liza.elena.micle@gmail.com?subject=HAVEN - I need support" class="email-btn">💌 Email Elena</a>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://www.instagram.com/elena_miclebusiness" target="_blank" class="email-btn" style="background:#fce7f3;color:#9d174d;border-color:#fce7f3;">📸 Instagram</a>
+        <a href="https://www.facebook.com/profile.php?id=61587057805989" target="_blank" class="email-btn" style="background:#dbeafe;color:#1e40af;border-color:#dbeafe;">📘 Facebook</a>
+        <a href="https://www.tiktok.com/@kiraclaude_alomiclemagic" target="_blank" class="email-btn" style="background:#f3f4f6;color:#374151;border-color:#f3f4f6;">🎵 TikTok</a>
+      </div>
+    </div>
+    <div class="community-card" style="margin-top:14px;border-color:var(--gold2);background:var(--warm);">
+      <span class="coming-soon">Coming Soon</span>
+      <h3>📣 HAVEN Facebook Community Group</h3>
+      <p>A private, safe group for HAVEN moms. Accountability, celebrations, support, and real connection. Follow Elena's Facebook page now to be the first to know when it opens!</p>
+      <a href="https://www.facebook.com/profile.php?id=61587057805989" target="_blank" class="email-btn">📘 Follow on Facebook → Get Notified</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ELENA'S STORY ── -->
+<section id="story" class="story-bg">
+  <div class="story-inner">
+    <div class="story-avatar">👩‍🏫</div>
+    <div class="story-name">Elena Micle</div>
+    <div class="story-quote">"I created HAVEN because someone I loved deeply, didn't make it."</div>
+    <p class="story-text">
+      "Some years ago, I was eating altered food to survive, sick, alone, and losing hope. Today? I'm a published author, a course creator, and building something that helps other moms. If I can do it, YOU can do it, too. I promise."
+      <br/><br/>
+      I created HAVEN because someone I loved deeply, didn't make it. A young mother who felt too alone, too overwhelmed, too broken. Who left behind a small child who still carries that loss.
+      <br/><br/>
+      <strong>Everyone called her crazy, sick, put her in hospitals, judged her, mocked her. But she wasn't crazy. She was DROWNING. And no one threw her a rope.</strong>
+      <br/><br/>
+      In many ways, I walked that same path. I know that edge. I know that darkness. But I found help. I found hope. And now I'm coming back to throw YOU a rope.
+      <br/><br/>
+      You are not alone. You are not broken. You are SURVIVING something incredibly hard. And with support, you won't just survive — you'll THRIVE.
+    </p>
+    <p style="font-size:15px;color:rgba(255,255,255,.6);font-style:italic;">With love and hope, Elena 💙</p>
+  </div>
+</section>
+
+<!-- ── CTA ── -->
+<section class="cta-bg">
+  <h2 class="cta-title">Ready to Start? 💜</h2>
+  <p class="cta-sub">Everything in HAVEN is 100% free. No credit card. No judgment. Just support from a mom who has been exactly where you are.</p>
+  <div class="cta-btns">
+    <a href="Moms_Command_Center.html" class="cta-btn primary">🎯 Open Mom's Command Center</a>
+    <a href="Refugiu_Mame_Epuizate_RO_nou.html" class="cta-btn secondary">🇷🇴 Versiunea în Română</a>
+  </div>
+  <p style="font-size:13px;color:var(--muted);margin-top:18px;">Built by a mom who survived — for moms who are surviving. 💖</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-crisis">🚨 Crisis lines: <a href="tel:988">US 988</a> · <a href="sms:741741">Text HOME to 741741</a> · <a href="tel:0800801200">Romania 0800 801 200</a> · <a href="tel:116123">116 123</a> · <a href="tel:0800500333">Violență: 0800 500 333</a> · <a href="https://findahelpline.com" target="_blank">findahelpline.com</a></div>
+  <div class="footer-brand">💜 HAVEN — Part of ✨ alo.micle.magic</div>
+  <div class="footer-note">Created with love by Elena Micle · For those we lost, and for those still fighting 💜 · © 2026</div>
+</footer>
+
+<script src="kira-widget.js"></script>
+
+<script>
+// ── LUNCH BOX NOTES ──────────────────────────────────────────────────────────
+const NOTES = [
+  { emoji: '💌', msg: '"You are stronger than you know. Every single day counts." 🌟' },
+  { emoji: '🌸', msg: '"You are not failing. You are surviving something incredibly hard." 💙' },
+  { emoji: '🦋', msg: '"The fact that you\'re still here means you haven\'t given up. Don\'t start now." ✨' },
+  { emoji: '💛', msg: '"Every day you show up for your child is a victory worth celebrating." 🔥' },
+  { emoji: '🌙', msg: '"Rest is not giving up. Rest is how you keep going." 🌙' },
+  { emoji: '🌈', msg: '"You are allowed to ask for help. That is strength, not weakness." 🌱' },
+  { emoji: '💜', msg: '"One day your story will give another mom the courage to keep going." 💜' },
+  { emoji: '🌺', msg: '"You deserve kindness — especially from yourself, mama." 🌸' },
+  { emoji: '⭐', msg: '"Small steps are still steps forward. You are moving." 🦋' },
+  { emoji: '🍀', msg: '"Your children are lucky to have someone who loves them as much as you do." 💝' },
+  { emoji: '🌻', msg: '"Chaos and love can coexist. You\'re beautiful proof of that." 🌈' },
+  { emoji: '💝', msg: '"You don\'t have to be perfect to be a wonderful mother. You just have to be here." 💜' }
+];
+
+let noteOrder = [...NOTES];
+
+function buildNotes() {
+  const grid = document.getElementById('notes-grid');
+  grid.innerHTML = noteOrder.map((n, i) => `
+    <div class="note-card" onclick="openNote(this,${i})" title="Click to reveal your message">
+      <span class="note-front">${n.emoji}</span>
+      <div class="note-hint">Tap to open 💌</div>
+      <div class="note-message">${n.msg}</div>
+    </div>`).join('');
+}
+
+function openNote(el) {
+  el.classList.toggle('opened');
+}
+
+function shuffleNotes() {
+  noteOrder = [...NOTES].sort(() => Math.random() - 0.5);
+  buildNotes();
+}
+
+// ── SELF CARE ────────────────────────────────────────────────────────────────
+const SC_ITEMS = [
+  { e: '💧', l: 'Drank water today' },
+  { e: '🌬️', l: 'Took 5 deep breaths' },
+  { e: '🍎', l: 'Ate something today' },
+  { e: '🚶‍♀️', l: 'Moved my body' },
+  { e: '😴', l: 'Got some sleep' },
+  { e: '🤗', l: 'Hugged my child' },
+  { e: '📵', l: 'Screen-free time' },
+  { e: '🙏', l: 'Found something to be grateful for' },
+  { e: '💌', l: 'Said something kind to myself' }
+];
+
+function buildSelfCare() {
+  const today = new Date().toDateString();
+  const done = JSON.parse(localStorage.getItem('haven-sc-' + today) || '[]');
+  document.getElementById('sc-grid').innerHTML = SC_ITEMS.map((it, i) => `
+    <div class="sc-item ${done.includes(i) ? 'done' : ''}" onclick="toggleSC(${i})" id="hsc-${i}">
+      <span class="sc-emoji">${it.e}</span>
+      <div class="sc-label">${it.l}</div>
+    </div>`).join('');
+}
+
+function toggleSC(i) {
+  const today = new Date().toDateString();
+  const key = 'haven-sc-' + today;
+  let done = JSON.parse(localStorage.getItem(key) || '[]');
+  const el = document.getElementById('hsc-' + i);
+  if (done.includes(i)) { done = done.filter(x => x !== i); el.classList.remove('done'); }
+  else { done.push(i); el.classList.add('done'); }
+  localStorage.setItem(key, JSON.stringify(done));
+}
+
+function resetSelfCare() {
+  localStorage.removeItem('haven-sc-' + new Date().toDateString());
+  buildSelfCare();
+}
+
+// ── INCOME PATHS ─────────────────────────────────────────────────────────────
+const PATHS = [
+  {
+    icon: '🎓', title: 'Work Online from Home', earn: '$10 – $80 / hour',
+    desc: 'Teach English or any subject you know to students around the world. No prior teaching experience required on many platforms — just enthusiasm and a stable internet connection.',
+    steps: ['Sign up on Cambly (takes 15 minutes, no experience needed)', 'Record a 2-minute intro video from your phone', 'Set your first availability slots this week and take your first call'],
+    platforms: [
+      { n: '🟢 Cambly', u: 'https://www.cambly.com/en/tutor-home' },
+      { n: '📘 Preply', u: 'https://preply.com/en/teach' },
+      { n: '🗣️ Italki', u: 'https://teach.italki.com' },
+      { n: '📹 Zoom', u: 'https://zoom.us' }
+    ]
+  },
+  {
+    icon: '✍️', title: 'Freelance Writing', earn: '$20 – $100 / article',
+    desc: 'Write blog posts, social media captions, product descriptions, or website content for businesses. If you can write a clear email, you already have the basics.',
+    steps: ['Create a free Fiverr profile and list a "I will write a 500-word blog post" gig today', 'Write 2–3 sample articles on topics you know (parenting, cooking, education)', 'Apply to 5 writing jobs on Upwork this week'],
+    platforms: [
+      { n: '💼 Upwork', u: 'https://www.upwork.com' },
+      { n: '⭐ Fiverr', u: 'https://www.fiverr.com' },
+      { n: '📝 ProBlogger', u: 'https://problogger.com/jobs' },
+      { n: '💼 LinkedIn', u: 'https://linkedin.com' }
+    ]
+  },
+  {
+    icon: '🖥️', title: 'Virtual Assistant', earn: '$12 – $35 / hour',
+    desc: 'Help business owners with email, scheduling, data entry, social media, and research — all from home. Flexible hours, no commute, and skills you already use as a mom every single day.',
+    steps: ['List your skills: email management, calendar, research, data entry, social media', 'Create a Fiverr gig: "I will be your virtual assistant for 5 hours"', 'Message 3 small local businesses on Instagram offering your help'],
+    platforms: [
+      { n: '💼 Upwork', u: 'https://www.upwork.com' },
+      { n: '⭐ Fiverr', u: 'https://www.fiverr.com' },
+      { n: '🏢 Belay', u: 'https://belaysolutions.com' },
+      { n: '⏱️ Time Etc', u: 'https://web.timeetc.com' }
+    ]
+  },
+  {
+    icon: '📱', title: 'Social Media Manager', earn: '$300 – $1500 / month per client',
+    desc: 'Help small businesses with their Instagram, Facebook, and TikTok. You already know how — you do it every day! Most small businesses desperately need this and don\'t know where to start.',
+    steps: ['Pick one local business you love (bakery, salon, clinic) and offer to manage their Instagram for free for 2 weeks', 'Show them the results — then charge $300–500/month for 1 client', 'Build to 3 clients = $900–1500/month working from home'],
+    platforms: [
+      { n: '⭐ Fiverr', u: 'https://www.fiverr.com' },
+      { n: '📊 Metricool', u: 'https://metricool.com' },
+      { n: '💼 LinkedIn', u: 'https://linkedin.com' },
+      { n: '📱 Instagram', u: 'https://instagram.com' }
+    ]
+  },
+  {
+    icon: '🎨', title: 'Sell Digital Products', earn: 'Passive income — unlimited',
+    desc: 'Create worksheets, templates, printables, or mini-courses once — and sell them forever. Elena built her entire business this way! You don\'t need to be a designer. You need to be helpful.',
+    steps: ['Pick ONE topic you know well (meal planning, homework schedules, budget sheets, teaching materials)', 'Create your first product using Canva (free) — even a simple 5-page PDF counts', 'Open a free Gumroad store and list it today — Elena\'s own store is there!'],
+    platforms: [
+      { n: '🟡 Gumroad', u: 'https://gumroad.com' },
+      { n: '🏪 Etsy', u: 'https://etsy.com' },
+      { n: '🍎 Teachers Pay Teachers', u: 'https://teacherspayteachers.com' },
+      { n: '🎨 Canva', u: 'https://canva.com' }
+    ]
+  },
+  {
+    icon: '🤖', title: 'AI-Powered Business', earn: 'Your imagination is the limit',
+    desc: 'Use AI tools to create products, content, and services 10x faster. Elena built 34 products and 7 books using AI. This is the biggest opportunity for moms right now — and you\'re already in the right place to learn.',
+    steps: ['Open Mom\'s Command Center and ask the AI: "Help me create a digital product I can sell this week"', 'Use the AI to write your first social media post, product description, or email newsletter', 'Choose one income path above and use AI to help you do it faster than anyone else'],
+    platforms: [
+      { n: '✨ alo.micle.magic', u: 'https://alomiclemagic.github.io' },
+      { n: '🟡 Gumroad', u: 'https://gumroad.com' },
+      { n: '🤖 Claude AI', u: 'https://claude.ai' },
+      { n: '🎨 Canva AI', u: 'https://canva.com' }
+    ]
+  }
+];
+
+function buildIncome() {
+  document.getElementById('income-grid').innerHTML = PATHS.map((p, i) => `
+    <div class="path-card" id="path-${i}">
+      <div class="path-header" onclick="togglePath(${i})">
+        <span class="path-icon">${p.icon}</span>
+        <div class="path-info">
+          <div class="path-title">${p.title}</div>
+          <div class="path-earn">💰 ${p.earn}</div>
+        </div>
+        <span class="path-toggle">▼</span>
+      </div>
+      <div class="path-body">
+        <div class="path-content">
+          <p class="path-desc">${p.desc}</p>
+          <div class="steps-label">3 Steps to Start TODAY</div>
+          <ol class="steps-list">${p.steps.map((s, si) => `<li><span class="step-num">${si + 1}</span>${s}</li>`).join('')}</ol>
+          <div class="platforms-label">Best Platforms</div>
+          <div class="platforms-row">${p.platforms.map(pl => `<a href="${pl.u}" target="_blank" class="platform-link">${pl.n}</a>`).join('')}</div>
+          <a href="Moms_Command_Center.html?tab=ai" class="ai-help-btn">🤖 Get personalized AI help for this path →</a>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function togglePath(i) {
+  const card = document.getElementById('path-' + i);
+  card.classList.toggle('open');
+}
+
+// ── JOURNAL ──────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  const j = document.getElementById('haven-journal');
+  if (j) j.value = localStorage.getItem('haven-journal') || '';
+});
+
+// ── INIT ─────────────────────────────────────────────────────────────────────
+buildNotes();
+buildSelfCare();
+buildIncome();
+</script>
+</body>
+</html>
