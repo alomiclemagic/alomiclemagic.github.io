@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Am dormit în portbagajul unei mașini | Elena Micle</title>
+  <meta name="description" content="O poveste despre supraviețuire, maternitate și alegerea de a trăi pe propriii termeni. A story about survival, motherhood and choosing to live on your own terms.">
+  <meta name="author" content="Elena Micle">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1a1208;
+      --paper: #faf6ef;
+      --gold: #c9973a;
+      --rose: #c17b6f;
+      --muted: #8a7968;
+      --light: #f0e9db;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 20px;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* Grain texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 100;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 128px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 80px 40px 20px;
+      position: relative;
+    }
+
+    .site-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.2s;
+    }
+
+    .site-name a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .site-name a:hover {
+      color: var(--gold);
+    }
+
+    /* Decorative line */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.4s;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      height: 1px;
+      width: 80px;
+      background: linear-gradient(to right, transparent, var(--gold));
+    }
+
+    .ornament::after {
+      background: linear-gradient(to left, transparent, var(--gold));
+    }
+
+    .ornament-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* Category tag */
+    .category {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 24px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.5s;
+    }
+
+    /* Main title */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 7vw, 72px);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeUp 1.2s ease forwards 0.6s;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .subtitle {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(18px, 3vw, 26px);
+      color: var(--muted);
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.8s;
+    }
+
+    /* Meta info */
+    .meta {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 60px;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 1s;
+    }
+
+    /* Hero image area - decorative */
+    .hero-decoration {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto 80px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), var(--rose), var(--gold), transparent);
+      opacity: 0;
+      animation: fadeIn 1.5s ease forwards 1.2s;
+    }
+
+    /* Article */
+    article {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 40px 120px;
+    }
+
+    /* Language sections */
+    .language-section {
+      margin-bottom: 80px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .language-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .language-label {
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .language-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      opacity: 0.4;
+    }
+
+    /* Opening line - special treatment */
+    .opening {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(22px, 4vw, 32px);
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 8px;
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .opening::before {
+      content: '"';
+      position: absolute;
+      left: -8px;
+      top: -16px;
+      font-size: 80px;
+      color: var(--rose);
+      opacity: 0.3;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    .opening-second {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(16px, 2.5vw, 22px);
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 48px;
+      padding-left: 32px;
+    }
+
+    /* Body paragraphs */
+    p {
+      margin-bottom: 28px;
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: 3px solid var(--rose);
+      padding: 24px 32px;
+      margin: 48px 0;
+      background: linear-gradient(to right, rgba(193, 123, 111, 0.06), transparent);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(18px, 3vw, 24px);
+      color: var(--rose);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* Closing line */
+    .closing {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 26px);
+      font-style: italic;
+      color: var(--ink);
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(201, 151, 58, 0.2);
+    }
+
+    /* Divider between languages */
+    .language-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 64px 0;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .language-divider::before,
+    .language-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--light), transparent);
+    }
+
+    /* Author section */
+    .author-section {
+      margin-top: 80px;
+      padding-top: 48px;
+      border-top: 1px solid rgba(201, 151, 58, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .author-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .author-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .author-bio {
+      font-size: 15px;
+      color: var(--muted);
+      max-width: 400px;
+      line-height: 1.7;
+    }
+
+    .author-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 32px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .author-link:hover {
+      background: var(--gold);
+      color: var(--paper);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      border-top: 1px solid var(--light);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      header {
+        padding: 60px 24px 20px;
+      }
+
+      article {
+        padding: 0 24px 80px;
+      }
+
+      .opening {
+        padding-left: 16px;
+      }
+
+      .opening-second {
+        padding-left: 16px;
+      }
+
+      .pull-quote {
+        padding: 20px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="site-name">
+      <a href="https://alomiclemagic.github.io">alo.micle.magic</a> &nbsp;·&nbsp; Jurnal / Journal
+    </div>
+
+    <div class="ornament">
+      <div class="ornament-diamond"></div>
+    </div>
+
+    <div class="category">Povești adevărate · True Stories</div>
+
+    <h1>Am dormit în portbagajul<br>unei <em>mașini</em></h1>
+    <div class="subtitle">I Slept in the Trunk of a Car</div>
+
+    <div class="meta">Elena Micle &nbsp;·&nbsp; Mai 2026</div>
+  </header>
+
+  <div class="hero-decoration"></div>
+
+  <article>
+
+    <!-- ROMANIAN -->
+    <section class="language-section">
+      <div class="language-label">Română</div>
+
+      <div class="opening">Am dormit în portbagajul unei mașini.</div>
+      <div class="opening-second">Dar mi-am luat ghiozdanul cu mine.</div>
+
+      <p>În fiecare noapte, indiferent unde dormeam, cărțile erau acolo. Pentru că știam, undeva adânc în mine, că ele sunt biletul meu de ieșire.</p>
+
+      <p>Și într-o zi, am urcat într-un tren.</p>
+
+      <p>Nu aveam mult. Aveam însă ceva ce nimeni nu-mi putuse lua: hotărârea că de azi, viața mea este responsabilitatea mea. Trecutul meu nu era vina mea. Dar prezentul — da. Și viitorul — cu siguranță.</p>
+
+      <p>Asta nu mi-a spus-o nimeni. Am învățat-o singură.</p>
+
+      <div class="pull-quote">
+        <p>Ți-o spun eu ție acum.</p>
+      </div>
+
+      <p>Am construit totul de la zero. De multe ori am căzut. De fiecare dată m-am ridicat, nu pentru că eram puternică, ci pentru că nu aveam altă opțiune.</p>
+
+      <p>Apoi a venit Lexi.</p>
+
+      <p>Și dintr-odată totul a căpătat sens. Nu mai construiam pentru mine. Construiam pentru ea. Ca să vadă că se poate. Ca să știe că banii sunt ca un permis de conducere — nu ca să conduci mereu, ci ca să poți pleca când trebuie.</p>
+
+      <div class="closing">
+        Dacă ești femeia care mănâncă ce rămâne după ce servește pe toți ceilalți — acest loc este pentru tine.<br><br>
+        Eu sunt Elena. Și abia am început.
+      </div>
+    </section>
+
+    <div class="language-divider">✦</div>
+
+    <!-- ENGLISH -->
+    <section class="language-section">
+      <div class="language-label">English</div>
+
+      <div class="opening">I slept in the trunk of a car.</div>
+      <div class="opening-second">But I always brought my schoolbag.</div>
+
+      <p>Every night, wherever I slept, the books were there. Because somewhere deep inside I knew — they were my way out.</p>
+
+      <p>And one day, I boarded a train.</p>
+
+      <p>I didn't have much. But I had something nobody could take from me: the decision that from that day forward, my life was my responsibility. My past was not my fault. But my present — yes. And my future — absolutely.</p>
+
+      <p>Nobody told me this. I learned it alone.</p>
+
+      <div class="pull-quote">
+        <p>I'm telling you now.</p>
+      </div>
+
+      <p>I built everything from zero. I fell many times. Each time I got up — not because I was strong, but because I had no other choice.</p>
+
+      <p>Then Lexi came.</p>
+
+      <p>And suddenly everything made sense. I wasn't building for myself anymore. I was building for her. So she could see it's possible. So she would know that money is like a driving licence — not to always be driving, but to be able to leave when you must.</p>
+
+      <div class="closing">
+        If you are the woman eating the leftovers after serving everyone else — this place is for you.<br><br>
+        I am Elena. And I'm just getting started.
+      </div>
+    </section>
+
+    <!-- Author -->
+    <div class="author-section">
+      <div class="author-name">Elena Micle</div>
+      <div class="author-bio">Educator TESOL · Autor · Mamă · Fondatoarea alo.micle.magic<br>TESOL Educator · Author · Mother · Founder of alo.micle.magic</div>
+      <a href="https://alomiclemagic.github.io" class="author-link">Explorează · Explore</a>
+    </div>
+
+  </article>
+
+  <footer>
+    © 2026 Elena Micle · alo.micle.magic · Toate drepturile rezervate
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.language-section, .author-section').forEach(el => {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
