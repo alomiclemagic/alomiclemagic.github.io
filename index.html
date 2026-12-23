@@ -360,19 +360,28 @@ footer{background:var(--navy);padding:40px;display:flex;flex-wrap:wrap;gap:20px;
 <!-- FREE LEAD MAGNET -->
 <section class="lead-magnet">
   <div class="lead-badge">🎁 100% Free — Instant Download</div>
-  <h2>Give your child a head start.<br>3 free Russian lessons, today.</h2>
-  <p>No credit card. No commitment. Just beautiful, expertly crafted lessons — on us.</p>
+  <h2>Give your child a head start.<br>Start free, today.</h2>
+  <p>No credit card. No commitment. Get our free Russia Map activity instantly — a joyful first taste of Russian for Kids, on us.</p>
   <div class="lead-items">
-    <div class="lead-item"><span class="lead-item-icon">🔤</span><span class="lead-item-title">Lesson 1: The Alphabet</span><span class="lead-item-sub">Learn the first 11 Cyrillic letters with pronunciation guides</span></div>
-    <div class="lead-item"><span class="lead-item-icon">🔢</span><span class="lead-item-title">Lesson 3: Numbers 1–20</span><span class="lead-item-sub">Count to 20 in Russian with fun activities included</span></div>
-    <div class="lead-item"><span class="lead-item-icon">👋</span><span class="lead-item-title">Lesson 5: Greetings</span><span class="lead-item-sub">Say hello, goodbye and introduce yourself in Russian</span></div>
-    <div class="lead-item"><span class="lead-item-icon">🗺️</span><span class="lead-item-title">BONUS: Russia Map</span><span class="lead-item-sub">Beautiful printable map with 8 fun activities for kids</span></div>
+    <div class="lead-item"><span class="lead-item-icon">🗺️</span><span class="lead-item-title">FREE: Russia Map Activity</span><span class="lead-item-sub">Beautiful printable map with 8 fun activities for kids — yours instantly</span></div>
+    <div class="lead-item"><span class="lead-item-icon">🔤</span><span class="lead-item-title">Inside the course: The Alphabet</span><span class="lead-item-sub">Learn the first 11 Cyrillic letters with pronunciation guides</span></div>
+    <div class="lead-item"><span class="lead-item-icon">🔢</span><span class="lead-item-title">Inside the course: Numbers 1–20</span><span class="lead-item-sub">Count to 20 in Russian with fun activities included</span></div>
+    <div class="lead-item"><span class="lead-item-icon">👋</span><span class="lead-item-title">Inside the course: Greetings</span><span class="lead-item-sub">Say hello, goodbye and introduce yourself in Russian</span></div>
   </div>
-  <div class="lead-form">
-    <input class="lead-input" type="email" placeholder="Your email address"/>
-    <button class="lead-btn">📩 Send My Free Lessons</button>
-  </div>
-  <p class="lead-note">No spam. Ever. Unsubscribe anytime. Elena personally writes every newsletter. 💛</p>
+  <form class="lead-form" id="lead-form">
+    <input class="lead-input" id="lead-email" type="email" required placeholder="Your email address" aria-label="Your email address"/>
+    <button class="lead-btn" type="submit">📩 Send My Free Map Activity</button>
+  </form>
+  <p class="lead-note">Free via Gumroad — enter your email, confirm at checkout (price $0), and the download is yours. No spam. Ever. Unsubscribe anytime. 💛</p>
+  <script>
+  document.getElementById('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = document.getElementById('lead-email').value.trim();
+    var url = 'https://alomiclemagic.gumroad.com/l/mokpnm?price=0&wanted=true';
+    if (email) url += '&email=' + encodeURIComponent(email);
+    window.open(url, '_blank');
+  });
+  </script>
 </section>
 
 <!-- TESTIMONIALS -->
