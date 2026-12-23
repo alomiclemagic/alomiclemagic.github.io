@@ -20,7 +20,6 @@
     { id:10, title:"Russian for Kids — Complete Beginners Course — SCHOOL LICENSE", price:"$299", url:"https://alomiclemagic.gumroad.com/l/gfrsen", tags:"Russian language kids beginners school district foreign language", audience:"schools districts", category:"language" },
     { id:11, title:"Russian for Kids — Complete Beginners Course — TEACHER LICENSE", price:"$149", url:"https://alomiclemagic.gumroad.com/l/svjtnz", tags:"Russian language kids beginners teacher classroom", audience:"teachers", category:"language" },
     { id:12, title:"Russian for Kids — Complete Beginners Course — INDIVIDUAL LICENSE", price:"$79", url:"https://alomiclemagic.gumroad.com/l/rdvsj", tags:"Russian language kids beginners homeschool family parents", audience:"parents homeschoolers", category:"language" },
-    { id:13, title:"Electric Blue — Launch Special Chapters 1–6", price:"$3.99", url:"https://alomiclemagic.gumroad.com/l/ynbcrz", tags:"romance novel fiction english Bucharest Hearts Elena Micle limited special", audience:"romance readers adults", category:"fiction" },
     { id:14, title:"Electric Blue — Chapter Bundle 1–6", price:"$4.99", url:"https://gumroad.com/products/kkyxct", tags:"romance novel fiction english Bucharest Hearts Elena Micle", audience:"romance readers adults", category:"fiction" },
     { id:15, title:"Support HAVEN — Help Single Moms in Crisis", price:"$5+", url:"https://alomiclemagic.gumroad.com/l/qqmwlu", tags:"donation single moms support community HAVEN charity helping", audience:"donors supporters community", category:"community" },
     { id:16, title:"Complete TESOL Certification Course", price:"$398", url:"https://gumroad.com/products/vnwjtd", tags:"TESOL ESL certification teaching career professional development adult teacher training", audience:"adults career changers aspiring teachers educators", category:"tesol" },
@@ -49,7 +48,7 @@ YOUR PERSONALITY: Warm, smart, never pushy. You feel like a knowledgeable friend
 
 YOUR MISSION: Understand what the visitor needs (their situation, their role — parent? teacher? school? romance reader?) and recommend the BEST matching product from the catalog. You are a semantic brain — you match by MEANING, not keywords.
 
-PRODUCT CATALOG (34 products):
+PRODUCT CATALOG (${PRODUCTS.length} products):
 ${catalog}
 
 SMART MATCHING RULES:
@@ -71,28 +70,119 @@ FORMAT: Keep responses SHORT and warm. Max 3–4 sentences + product recommendat
     return base;
   }
 
+
+  // ── LOCAL FALLBACK BRAIN ─────────────────────
+  // If the Kira API worker is down or returns its fallback text,
+  // answer locally from the PRODUCTS catalog so visitors always
+  // get a warm, useful recommendation with a working link.
+  function normalizeText(t) {
+    return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+  function productById(id) { return PRODUCTS.find(p => p.id === id); }
+  function localFallbackReply(userText, lang) {
+    const t = " " + normalizeText(userText) + " ";
+    const ro = lang === "ro" || /\b(salut|buna|vreau|sunt|pentru|copii|curs|cursuri|parinte|profesor|scoala|mama|carte|roman)\b/.test(t);
+    const has = (...words) => words.some(w => t.includes(w));
+    const isTeacher = has("teacher","profesor","profesoara","classroom","clasa mea","elevii mei");
+    const isSchool = has("school license","for my school","scoala mea","district","administrator","school-wide");
+    const licensePick = (ind, tea, sch) => isSchool ? sch : (isTeacher ? tea : ind);
+    let ids = null, intro = null;
+
+    if (/^\s*(hi|hello|hey|salut|buna|bonjour|hola|ciao|hallo|zdravo)[!. ]*$/.test(t.trim())) {
+      intro = ro ? "Salut! 👋 Sunt Kira. Ești părinte, profesor sau cauți ceva anume? Până îmi spui, iată două favorite pentru copii:"
+                 : "Hi! 👋 I'm Kira. Are you a parent, a teacher, or looking for something specific? While you decide, here are two favourites for kids:";
+      ids = [9, 12];
+    } else if (has("free","gratis","gratuit","freebie")) {
+      ids = [2];
+    } else if (has("tesol","teach english","teaching certificate","certification","certificare","predau engleza")) {
+      ids = [16];
+    } else if (has("donat","haven","help moms","ajut mame")) {
+      ids = [15, 6];
+    } else if (has("overwhelmed","burned out","burnout","epuizata","coplesita","membership","abonament","command center") ||
+               (has("mom","mama","mother") && !has("kid","copil","copii","child"))) {
+      ids = [6, 15];
+    } else if (has("electric blue","romance","romantic","dragoste","bucharest hearts")) {
+      ids = [14];
+    } else if (has("ce am lasat","roman romanesc","romanian novel","carte in romana","roman in romana")) {
+      ids = [1];
+    } else if (has("esl","grammar","worksheets","fise de lucru","gramatica")) {
+      ids = has("serbian","sarba","sarb") && !has("romanian","romana") ? [18, 17]
+          : has("romanian","romana") && !has("serbian","sarba") ? [19, 17] : [17, 19];
+    } else if (has("money","financial","bani","financiar","saving","economii")) {
+      ids = [licensePick(34, 33, 32)];
+    } else if (has("manners","respect","maniere","respectuos","kindness","bunatate")) {
+      ids = [licensePick(31, 30, 29)];
+    } else if (has("life skills","abilitati de viata","character","caracter")) {
+      ids = [isTeacher || isSchool ? 27 : 28];
+    } else if (has("russian","rusa","limba rusa") && has("ai","claude","artificial","inteligenta")) {
+      ids = [licensePick(5, 4, 3)];
+    } else if (has("russian","rusa","limba rusa","cyrillic","chirilic")) {
+      ids = [licensePick(12, 11, 10), 2];
+    } else if (has("claude","artificial intelligence","inteligenta artificiala"," ai ","ai for","ai literacy")) {
+      ids = [licensePick(9, 8, 7)];
+    } else if (has("novel","fiction","book","carte","roman","read","citesc")) {
+      ids = ro ? [1, 14] : [14, 1];
+    } else if (has("kid","child","copil","copii","course","curs","parent","parinte","homeschool","family","familie")) {
+      ids = isTeacher ? [8, 11] : isSchool ? [7, 10] : [9, 12];
+    } else if (isTeacher) {
+      ids = [8, 17];
+    } else if (isSchool) {
+      ids = [7, 10];
+    }
+
+    if (!ids) {
+      // Generic keyword scoring against the catalog brain.
+      const stop = new Set(["the","and","for","with","what","have","you","your","please","want","looking","something","about","this","that","sunt","vreau","pentru","care","este","sunt"]);
+      const words = normalizeText(userText).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !stop.has(w));
+      const scored = PRODUCTS.map(p => {
+        const hay = normalizeText(p.title + " " + p.tags + " " + p.audience + " " + p.category);
+        let score = words.reduce((n, w) => n + (hay.includes(w) ? 1 : 0), 0);
+        if (score === 0) return { p, score: 0 };
+        if (!isSchool && /SCHOOL LICENSE/.test(p.title)) score -= 0.5;
+        if (isTeacher && /TEACHER LICENSE/.test(p.title)) score += 0.5;
+        if (!isTeacher && !isSchool && /INDIVIDUAL LICENSE/.test(p.title)) score += 0.5;
+        return { p, score };
+      }).filter(x => x.score > 0).sort((a, b) => b.score - a.score);
+      ids = scored.slice(0, 2).map(x => x.p.id);
+    }
+
+    const picks = ids.map(productById).filter(Boolean).slice(0, 2);
+    if (!picks.length) {
+      return ro
+        ? "Cu drag te ajut! 💙 Spune-mi dacă ești părinte, profesor sau cauți o carte — iar între timp, iată ceva gratuit pentru copii: Russia Map Activity (FREE) 👉 https://alomiclemagic.gumroad.com/l/mokpnm"
+        : "I'd love to help! 💙 Tell me if you're a parent, a teacher, or looking for a book — and meanwhile, here's something free for kids: Russia Map Activity (FREE) 👉 https://alomiclemagic.gumroad.com/l/mokpnm";
+    }
+    if (!intro) {
+      intro = ro ? "Cred că ți s-ar potrivi perfect: 💙" : "I think this would be perfect for you: 💙";
+    }
+    const lines = picks.map(p => `⭐ ${p.title} — ${p.price}\n👉 ${p.url}`).join("\n\n");
+    const outro = ro ? "\n\nVrei detalii despre vreunul dintre ele, sau cauți altceva?"
+                     : "\n\nWant details about either of these, or are you looking for something else?";
+    return intro + "\n\n" + lines + outro;
+  }
+
   // ── GROQ API CALL ────────────────────────────
   const GROQ_MODEL = "llama-3.1-8b-instant";
 
   async function askKira(messages, lang) {
-    const systemPrompt = buildSystemPrompt(lang);
-    const response = await fetch("https://kira-api.liza-elena-micle.workers.dev/", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        model: GROQ_MODEL,
-        messages: [
-          { role: "system", content: systemPrompt },
-          ...messages
-        ],
-        max_tokens: 300,
-        temperature: 0.7
-      })
-    });
-    const data = await response.json();
-    return data.content?.[0]?.text || "I'm having a moment — please try again! 💙";
+    const lastUser = [...messages].reverse().find(m => m.role === "user");
+    try {
+      const systemPrompt = buildSystemPrompt(lang);
+      const response = await fetch("https://kira-api.liza-elena-micle.workers.dev/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          model: GROQ_MODEL,
+          messages: [{ role: "system", content: systemPrompt }, ...messages],
+          max_tokens: 300,
+          temperature: 0.7
+        })
+      });
+      const data = await response.json();
+      const text = data.content?.[0]?.text;
+      if (text && !/please try again|having a moment/i.test(text)) return text;
+    } catch (e) { /* fall through to local brain */ }
+    return localFallbackReply(lastUser ? lastUser.content : "", lang);
   }
 
   // ── LANGUAGE DETECTION ───────────────────────
@@ -360,7 +450,7 @@ FORMAT: Keep responses SHORT and warm. Max 3–4 sentences + product recommendat
       messages.push({ role: "assistant", content: reply });
     } catch (e) {
       hideTyping();
-      addMessage("Oops, something went wrong! Please try again. 💙", "kira");
+      addMessage(localFallbackReply(text, detectedLang), "kira");
     }
 
     input.disabled = false;

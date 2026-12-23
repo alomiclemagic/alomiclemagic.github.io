@@ -20,19 +20,6 @@ const KIRA_PRODUCTS = [
     pitch: "Un roman românesc autentic, emoționant, scris cu suflet de Elena Micle."
   },
   {
-    id: 13,
-    title: "Electric Blue — Launch Special (Chapters 1–6)",
-    category: "fiction",
-    language: "en",
-    audience: ["romance readers", "adult fiction"],
-    tags: ["romance novel", "english fiction", "Bucharest Hearts", "Elena Micle", "limited"],
-    price: 3.99,
-    currency: "USD",
-    url: "https://alomiclemagic.gumroad.com/l/ynbcrz",
-    description: "Launch special offer for Electric Blue chapters 1–6, a romance novel set in Bucharest by Elena Micle.",
-    pitch: "Escape into a passionate Bucharest romance — grab the launch special while it lasts."
-  },
-  {
     id: 14,
     title: "Electric Blue — Chapter Bundle (1–6)",
     category: "fiction",
