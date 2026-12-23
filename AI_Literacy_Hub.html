@@ -80,6 +80,26 @@
   .ov-title{font-weight:700;font-size:0.85rem;color:var(--navy);margin-bottom:4px;}
   .ov-desc{font-size:0.75rem;color:var(--muted);}
 
+
+  .next-steps{max-width:900px;margin:0 auto;padding:8px 24px 48px;display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  @media(max-width:720px){.next-steps{grid-template-columns:1fr;}}
+  .next-card{background:white;border-radius:20px;padding:32px;border:1px solid var(--border);box-shadow:0 2px 16px rgba(0,0,0,0.04);}
+  .next-card.course{background:linear-gradient(160deg,#0d1b2a,#1a1035);color:white;border:none;}
+  .next-eyebrow{font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--purple);margin-bottom:10px;}
+  .next-card.course .next-eyebrow{color:var(--gold);}
+  .next-title{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--navy);margin-bottom:10px;line-height:1.25;}
+  .next-card.course .next-title{color:white;}
+  .next-text{color:var(--muted);font-size:0.92rem;margin-bottom:18px;}
+  .next-card.course .next-text{color:rgba(255,255,255,0.75);}
+  .next-form{display:flex;gap:8px;flex-wrap:wrap;}
+  .next-form input{flex:1;min-width:180px;padding:12px 16px;border:1px solid var(--border);border-radius:100px;font-family:'DM Sans',sans-serif;font-size:0.9rem;outline:none;}
+  .next-form input:focus{border-color:var(--purple);}
+  .next-btn{display:inline-block;background:linear-gradient(135deg,var(--purple),#5b21b6);color:white;padding:12px 24px;border-radius:100px;font-size:0.9rem;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;text-decoration:none;transition:all 0.2s;}
+  .next-btn:hover{transform:translateY(-2px);}
+  .next-btn.gold{background:linear-gradient(135deg,var(--gold),#d97706);color:#1a1a2e;}
+  .next-note{font-size:0.78rem;color:var(--muted);margin-top:12px;}
+  .next-card.course .next-note{color:rgba(255,255,255,0.55);}
+  .next-note a{color:var(--gold);}
   footer{background:var(--navy);padding:20px;text-align:center;color:rgba(255,255,255,0.45);font-size:0.8rem;}
   footer a{color:var(--gold);text-decoration:none;}
 </style>
@@ -414,6 +434,26 @@
   </div>
 </div>
 
+<section class="next-steps" aria-label="Stay in touch and go deeper">
+  <div class="next-card">
+    <div class="next-eyebrow">💌 Free · Optional</div>
+    <h2 class="next-title">New free tools &amp; AI tips, in your inbox</h2>
+    <p class="next-text">The tools above stay 100% free with no sign-up — always. If you'd like Elena to let you know when new free tools, lessons and resources for kids, teachers and moms appear, join her email list on Gumroad.</p>
+    <form class="next-form" id="hub-subscribe-form">
+      <input type="email" id="hub-subscribe-email" placeholder="Your email address" aria-label="Your email address" required>
+      <button type="submit" class="next-btn">Join free →</button>
+    </form>
+    <p class="next-note">You'll confirm on Gumroad (one quick step, no account needed). No spam, ever. Unsubscribe anytime. 💛</p>
+  </div>
+  <div class="next-card course">
+    <div class="next-eyebrow">🤖⭐ Go deeper · Ages 8–14</div>
+    <h2 class="next-title">Understanding Claude: A Kid's Complete Guide to AI</h2>
+    <p class="next-text">Your child is already talking to AI — help them understand it. 25 interactive lessons guided by Kira ⭐: what AI really is, prompt skills, staying safe online, and thinking critically about the future.</p>
+    <a class="next-btn gold" href="https://alomiclemagic.gumroad.com/l/txbjp" target="_blank" rel="noopener">🏠 For Families — $79</a>
+    <p class="next-note">Teaching a class? <a href="https://alomiclemagic.gumroad.com/l/syzdu" target="_blank" rel="noopener">Teacher license $149</a> · <a href="https://alomiclemagic.gumroad.com/l/cgfkso" target="_blank" rel="noopener">School license $299</a> · Instant download · Lifetime access</p>
+  </div>
+</section>
+
 <footer>
   <a href="index.html">✨ alo.micle.magic</a> · AI Literacy Hub · Created by Elena Micle · © 2026 · 100% Free Always
 </footer>
@@ -459,12 +499,12 @@ async function callClaude(prompt, outputId, btnId) {
   outputText.innerHTML = '<div class="loading"><div class="spinner"></div> Elena\'s AI is working on this for you...</div>';
 
   try {
-    const response = await fetch("https://api.anthropic.com/v1/messages", {
+    const response = await fetch("https://kira-api.liza-elena-micle.workers.dev/", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "claude-sonnet-4-20250514",
         max_tokens: 1000,
+        temperature: 0.7,
         messages: [{ role: "user", content: prompt }]
       })
     });
@@ -581,6 +621,16 @@ For each activity include: name, brief description, materials needed (if any), t
 
   callClaude(prompt, 'activity', 'activity');
 }
+
+
+// ── EMAIL CAPTURE (Gumroad subscribe) ────────────────────────
+document.getElementById('hub-subscribe-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var email = document.getElementById('hub-subscribe-email').value.trim();
+  var url = 'https://alomiclemagic.gumroad.com/subscribe';
+  if (email) url += '?email=' + encodeURIComponent(email);
+  window.open(url, '_blank');
+});
 
 // ── COPY OUTPUT ──────────────────────────────────────────────
 function copyOutput(id, btn) {
