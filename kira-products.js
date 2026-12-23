@@ -16,7 +16,7 @@ const KIRA_PRODUCTS = [
     price: 5,
     currency: "USD",
     url: "https://alomiclemagic.gumroad.com/l/itpjzj",
-    description: "Roman contemporan românesc în 11 capitole, scris de Elena Micle. O poveste emoționantă despre ce lăsăm în urmă și ce purtăm cu noi.",
+    description: "Roman contemporan românesc în 15 capitole, ediție extinsă, scris de Elena Micle. O poveste emoționantă despre ce lăsăm în urmă și ce purtăm cu noi.",
     pitch: "Un roman românesc autentic, emoționant, scris cu suflet de Elena Micle."
   },
   {
