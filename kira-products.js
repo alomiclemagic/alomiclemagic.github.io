@@ -196,7 +196,7 @@ const KIRA_PRODUCTS = [
     language: "en",
     audience: ["adults", "career changers", "educators", "ESL teachers", "aspiring teachers"],
     tags: ["TESOL", "ESL", "certification", "teaching", "career", "professional development"],
-    price: 398,
+    price: 199,
     currency: "USD",
     url: "https://gumroad.com/products/vnwjtd",
     description: "Complete TESOL certification course to become a certified ESL teacher. Professional development for career changers and educators.",
