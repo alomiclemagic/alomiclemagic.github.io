@@ -21,7 +21,8 @@ There is HELP. There is HOPE.
 **Crisis Resources:**
 - **US — Suicide Prevention Lifeline:** Call or text **988**
 - **Crisis Text Line:** Text HOME to **741741**
-- **Romania:** **0800 801 200** (free, 24/7)
+- **Romania emergency:** **112**
+- **Romania:** **0800 801 200** (Fri–Sun 19:00–07:00)
 - **Domestic Violence Romania:** 0800 500 333
 - **International:** findahelpline.com — find help in your country
 
@@ -305,7 +306,8 @@ Start small. Build momentum. Celebrate every step forward.
 **Crisis Help:**
 - Suicide Prevention (US): Call or text 988
 - Crisis Text Line: Text HOME to 741741
-- Romania: 0800 801 200
+- Romania emergency: 112
+- Romania: 0800 801 200 (Fri–Sun 19:00–07:00)
 - International: findahelpline.com
 - Befrienders Worldwide: befrienders.org
 

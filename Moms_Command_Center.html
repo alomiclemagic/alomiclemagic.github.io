@@ -156,7 +156,7 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 </head>
 <body>
 
-<div class="crisis-bar">🚨 In crisis? <a href="tel:988">US: 988</a> · <a href="sms:741741">Text HOME to 741741</a> · <a href="tel:0800801200">Romania: 0800 801 200</a> · <a href="https://findahelpline.com" target="_blank">findahelpline.com</a> — You are not alone. 💙</div>
+<div class="crisis-bar">🚨 In crisis? <a href="tel:988">US: 988</a> · <a href="sms:741741">Text HOME to 741741</a> · <a href="tel:0800801200">Romania: 0800 801 200 (Fri–Sun 19:00–07:00)</a> · <a href="https://findahelpline.com" target="_blank">findahelpline.com</a> — You are not alone. 💙</div>
 
 <div class="top-nav">
   <a href="index.html" class="brand">🎯 Mom's Command Center</a>
@@ -258,13 +258,13 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
     <textarea class="journal-area" id="journal" placeholder="How are you feeling right now? What do you need to let go of today?..." oninput="saveJournal()"></textarea>
   </div>
   <div class="crisis-note">🚨 If you're in crisis right now — please reach out. You are NOT crazy. You are OVERWHELMED.<br/>
-    <a href="tel:988" style="color:#fca5a5;">🇺🇸 US: 988</a> · <a href="sms:741741" style="color:#fca5a5;">💬 Text HOME to 741741</a> · <a href="tel:0800801200" style="color:#fca5a5;">🇷🇴 Romania: 0800 801 200</a> · <a href="https://findahelpline.com" style="color:#fca5a5;" target="_blank">🌍 findahelpline.com</a>
+    <a href="tel:988" style="color:#fca5a5;">🇺🇸 US: 988</a> · <a href="sms:741741" style="color:#fca5a5;">💬 Text HOME to 741741</a> · <a href="tel:0800801200" style="color:#fca5a5;">🇷🇴 Romania: 0800 801 200 (Fri–Sun 19:00–07:00)</a> · <a href="https://findahelpline.com" style="color:#fca5a5;" target="_blank">🌍 findahelpline.com</a>
   </div>
 </div>
 
 <!-- ── AI ASSISTANT ── -->
 <div id="panel-ai" class="panel">
-  <div class="crisis-note">🚨 Emotional emergency? Call <a href="tel:988" style="color:#fca5a5;">988</a> (US) · <a href="tel:0800801200" style="color:#fca5a5;">0800 801 200</a> (Romania) · <a href="https://findahelpline.com" style="color:#fca5a5;" target="_blank">findahelpline.com</a></div>
+  <div class="crisis-note">🚨 Emotional emergency? Call <a href="tel:988" style="color:#fca5a5;">988</a> (US) · <a href="tel:0800801200" style="color:#fca5a5;">0800 801 200 (Fri–Sun 19:00–07:00)</a> (Romania) · <a href="https://findahelpline.com" style="color:#fca5a5;" target="_blank">findahelpline.com</a></div>
   <div class="quick-btns">
     <button class="qbtn" onclick="quickPrompt('Help me write my bio')">✍️ Write my bio</button>
     <button class="qbtn" onclick="quickPrompt('Give me 3 ways to earn money this week from home')">💰 Earn money this week</button>
@@ -398,7 +398,7 @@ You help with:
 - Business ideas and motivation
 
 CRISIS PROTOCOL — If a mom mentions wanting to hurt herself, end her life, feeling hopeless, or being in immediate danger, respond with urgent warmth:
-"I hear you. What you're feeling is real. You matter deeply. Please reach out right now: US: 988 | Text HOME to 741741 | Romania: 0800 801 200 | findahelpline.com — I am right here with you. 💙"
+"I hear you. What you're feeling is real. You matter deeply. Please reach out right now: US: 988 | Text HOME to 741741 | Romania: 0800 801 200 (Fri–Sun 19:00–07:00) | findahelpline.com — I am right here with you. 💙"
 
 LANGUAGE: Detect the language from the user's message. Respond in the SAME language always. Romanian → Romanian. English → English.
 FORMAT: Max 4 sentences + 3 clear action steps when applicable. Warm, practical, human.`;
@@ -442,7 +442,7 @@ async function sendChat() {
 
   } catch (err) {
     typing.remove();
-    appendMsg('ai', "I couldn't connect right now. Please check your internet and try again. If you're in crisis, please call 988 (US) or 0800 801 200 (Romania). 💙");
+    appendMsg('ai', "I couldn't connect right now. Please check your internet and try again. If you're in crisis, please call 988 (US) or 0800 801 200 (Fri–Sun 19:00–07:00, Romania) — emergency 112. 💙");
   }
 
   btn.disabled = false;

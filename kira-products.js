@@ -199,8 +199,8 @@ const KIRA_PRODUCTS = [
     price: 199,
     currency: "USD",
     url: "https://gumroad.com/products/vnwjtd",
-    description: "Complete TESOL certification course to become a certified ESL teacher. Professional development for career changers and educators.",
-    pitch: "Get TESOL certified and open the door to teaching English anywhere in the world."
+    description: "Complete TESOL course: 12 modules, self-paced, certificate of completion. Professional development for career changers and educators.",
+    pitch: "12 self-paced modules of practical TESOL training by a 22-year ESL educator."
   },
 
   // ── ESL GRAMMAR BUNDLES ──────────────────────
@@ -364,10 +364,10 @@ const KIRA_PRODUCTS = [
     tags: ["donation", "single moms", "support", "HAVEN", "community", "charity"],
     price: 5,
     currency: "USD",
-    note: "pay-what-you-want from $5",
+    note: "HAVEN is free; optional donation via Gumroad",
     url: "https://alomiclemagic.gumroad.com/l/qqmwlu",
-    description: "Support the HAVEN program — helping single moms in crisis. Pay-what-you-want from $5.",
-    pitch: "One mom helping other moms — your support changes a life."
+    description: "HAVEN is free. Optional donations via Gumroad go strictly to helping women who need help.",
+    pitch: "HAVEN is free — donate only if you wish; donations go strictly to helping women who need help."
   }
 ];
 
