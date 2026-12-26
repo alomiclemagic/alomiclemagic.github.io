@@ -1,6 +1,6 @@
 // ============================================
 // KIRA PRODUCT BRAIN — alo.micle.magic catalog
-// 34 products, structured for semantic matching
+// Product catalog, structured for semantic matching
 // ============================================
 
 const KIRA_PRODUCTS = [
@@ -21,16 +21,16 @@ const KIRA_PRODUCTS = [
   },
   {
     id: 14,
-    title: "Electric Blue — Chapter Bundle (1–6)",
+    title: "Electric Blue — Complete Novel (Kindle)",
     category: "fiction",
     language: "en",
     audience: ["romance readers", "adult fiction"],
-    tags: ["romance novel", "english fiction", "Bucharest Hearts", "Elena Micle"],
-    price: 4.99,
+    tags: ["romance novel", "english fiction", "Bucharest Hearts", "Elena Micle", "Amazon", "Kindle"],
+    price: 2.99,
     currency: "USD",
-    url: "https://gumroad.com/products/kkyxct",
-    description: "Complete chapter bundle 1–6 of Electric Blue, a romance novel by Elena Micle.",
-    pitch: "Six chapters of heat, heart, and Bucharest nights."
+    url: "https://www.amazon.com/dp/B0GPM47VBT",
+    description: "Electric Blue, the complete romance novel by Elena Micle, as a Kindle eBook on Amazon. Paperback also available on Amazon for $15.",
+    pitch: "The complete novel — heat, heart, and Bucharest nights."
   },
 
   // ── AI LITERACY ─────────────────────────────
@@ -191,15 +191,15 @@ const KIRA_PRODUCTS = [
   // ── TESOL / TEACHER TRAINING ─────────────────
   {
     id: 16,
-    title: "Complete TESOL Certification Course — Become a Certified ESL Teacher",
+    title: "Complete TESOL Course — 12 modules, self-paced",
     category: "tesol",
     language: "en",
     audience: ["adults", "career changers", "educators", "ESL teachers", "aspiring teachers"],
-    tags: ["TESOL", "ESL", "certification", "teaching", "career", "professional development"],
+    tags: ["TESOL", "ESL", "teaching", "career", "professional development"],
     price: 199,
     currency: "USD",
     url: "https://gumroad.com/products/vnwjtd",
-    description: "Complete TESOL course: 12 modules, self-paced, certificate of completion. Professional development for career changers and educators.",
+    description: "Complete TESOL course: 12 modules, self-paced. Practical training and professional development for career changers and educators. No earnings, job placement, accreditation or worldwide recognition is promised.",
     pitch: "12 self-paced modules of practical TESOL training by a 22-year ESL educator."
   },
 
@@ -368,6 +368,34 @@ const KIRA_PRODUCTS = [
     url: "https://alomiclemagic.gumroad.com/l/qqmwlu",
     description: "HAVEN is free. Optional donations via Gumroad go strictly to helping women who need help.",
     pitch: "HAVEN is free — donate only if you wish; donations go strictly to helping women who need help."
+  },
+
+  // ── PRINTED BOOKS ON AMAZON ──────────────────
+  {
+    id: 35,
+    title: "Russian for Kids — Complete Beginner Course (Paperback)",
+    category: "language-learning",
+    language: "en",
+    audience: ["parents", "teachers", "homeschoolers", "kids"],
+    tags: ["Russian", "kids", "printed book", "Amazon", "beginners", "25 lessons"],
+    price: 14.99,
+    currency: "USD",
+    url: "https://www.amazon.com/dp/B0HXRB4P9S",
+    description: "The complete printed Russian for Kids beginner course book — 25 structured lessons. Paperback on Amazon.",
+    pitch: "The printed course book: 25 structured Russian lessons for young beginners."
+  },
+  {
+    id: 36,
+    title: "AI Friends Student Workbook (Paperback)",
+    category: "ai-literacy",
+    language: "en",
+    audience: ["parents", "teachers", "homeschoolers", "kids"],
+    tags: ["AI literacy", "kids", "workbook", "printed book", "Amazon", "25 lessons"],
+    price: 13.99,
+    currency: "USD",
+    url: "https://www.amazon.com/dp/B0HYRBF9I2",
+    description: "AI Friends Student Workbook — 25 lessons of exercises, activities and reflection prompts for young learners exploring AI. Paperback on Amazon.",
+    pitch: "A hands-on AI workbook kids can write in — 25 lessons of activities."
   }
 ];
 
@@ -378,7 +406,7 @@ const KIRA_CATEGORIES = {
   "language-learning": "Russian language courses for kids",
   "bundle": "Combined course bundles for maximum value",
   "membership": "Monthly membership program for moms",
-  "tesol": "Professional TESOL teacher certification",
+  "tesol": "Practical TESOL training for ESL teachers",
   "esl-resources": "ESL grammar and worksheet packs for Romanian and Serbian speakers",
   "life-skills": "Social skills, manners, and life skills courses",
   "financial-literacy": "Money and financial literacy courses for kids",

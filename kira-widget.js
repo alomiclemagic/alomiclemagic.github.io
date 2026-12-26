@@ -20,9 +20,9 @@
     { id:10, title:"Russian for Kids — Complete Beginners Course — SCHOOL LICENSE", price:"$299", url:"https://alomiclemagic.gumroad.com/l/gfrsen", tags:"Russian language kids beginners school district foreign language", audience:"schools districts", category:"language" },
     { id:11, title:"Russian for Kids — Complete Beginners Course — TEACHER LICENSE", price:"$149", url:"https://alomiclemagic.gumroad.com/l/svjtnz", tags:"Russian language kids beginners teacher classroom", audience:"teachers", category:"language" },
     { id:12, title:"Russian for Kids — Complete Beginners Course — INDIVIDUAL LICENSE", price:"$79", url:"https://alomiclemagic.gumroad.com/l/rdvsj", tags:"Russian language kids beginners homeschool family parents", audience:"parents homeschoolers", category:"language" },
-    { id:14, title:"Electric Blue — Chapter Bundle 1–6", price:"$4.99", url:"https://gumroad.com/products/kkyxct", tags:"romance novel fiction english Bucharest Hearts Elena Micle", audience:"romance readers adults", category:"fiction" },
+    { id:14, title:"Electric Blue — Complete Novel (Kindle)", price:"$2.99", url:"https://www.amazon.com/dp/B0GPM47VBT", tags:"romance novel fiction english Bucharest Hearts Elena Micle Amazon Kindle complete novel", audience:"romance readers adults", category:"fiction" },
     { id:15, title:"HAVEN is free — optional donation to help women who need help", price:"Donation (Gumroad)", url:"https://alomiclemagic.gumroad.com/l/qqmwlu", tags:"donation single moms support community HAVEN charity helping", audience:"donors supporters community", category:"community" },
-    { id:16, title:"Complete TESOL Course — 12 modules, self-paced", price:"$199", url:"https://gumroad.com/products/vnwjtd", tags:"TESOL ESL certification teaching career professional development adult teacher training", audience:"adults career changers aspiring teachers educators", category:"tesol" },
+    { id:16, title:"Complete TESOL Course — 12 modules, self-paced", price:"$199", url:"https://gumroad.com/products/vnwjtd", tags:"TESOL ESL teaching career professional development adult teacher training", audience:"adults career changers aspiring teachers educators", category:"tesol" },
     { id:17, title:"Romanian and Serbian Ultimate ESL Bundle", price:"$59.99", url:"https://alomiclemagic.gumroad.com/l/iqdfpl", tags:"ESL grammar Romanian Serbian bundle worksheets ultimate", audience:"ESL teachers Romanian Serbian speakers", category:"esl" },
     { id:18, title:"ESL Grammar Essentials Bundle — Serbian Version", price:"$34.99", url:"https://alomiclemagic.gumroad.com/l/fylmy", tags:"ESL grammar Serbian bundle worksheets", audience:"ESL teachers Serbian classrooms", category:"esl" },
     { id:19, title:"Complete ESL Grammar — Romanian Bundle", price:"$34.99", url:"https://alomiclemagic.gumroad.com/l/zdoci", tags:"ESL grammar Romanian bundle complete", audience:"ESL teachers Romanian classrooms", category:"esl" },
@@ -34,6 +34,8 @@
     { id:32, title:"The Ultimate Kids' Money Guide — SCHOOL LICENSE", price:"$199.99", url:"https://alomiclemagic.gumroad.com/l/zrmjy", tags:"money financial literacy kids school district entrepreneurship savings", audience:"schools districts", category:"money" },
     { id:33, title:"The Ultimate Kids' Money Guide — TEACHER LICENSE", price:"$49.99", url:"https://alomiclemagic.gumroad.com/l/htaawi", tags:"money financial literacy kids teacher classroom entrepreneurship", audience:"teachers", category:"money" },
     { id:34, title:"The Ultimate Kids' Money Guide — INDIVIDUAL LICENSE", price:"$29.99", url:"https://alomiclemagic.gumroad.com/l/qyoeiv", tags:"money financial literacy kids parents family homeschool", audience:"parents homeschoolers families", category:"money" },
+    { id:35, title:"Russian for Kids — Complete Beginner Course (Paperback)", price:"$14.99", url:"https://www.amazon.com/dp/B0HXRB4P9S", tags:"Russian kids printed book Amazon beginners 25 lessons course book", audience:"parents teachers homeschoolers kids", category:"language" },
+    { id:36, title:"AI Friends Student Workbook (Paperback)", price:"$13.99", url:"https://www.amazon.com/dp/B0HYRBF9I2", tags:"AI literacy kids workbook printed book Amazon 25 lessons activities", audience:"parents teachers homeschoolers kids", category:"ai-literacy" },
   ];
 
   // ── BUILD SYSTEM PROMPT ──────────────────────
@@ -59,8 +61,10 @@ SMART MATCHING RULES:
 - If someone asks about AI for kids → Understanding Claude courses
 - If someone wants a Romanian novel → Ce am lăsat în urmă
 - If someone wants romance in English → Electric Blue
-- Always include the direct Gumroad URL when recommending
-- If someone asks for a free option → Russia Map Activity
+- Always include the direct product URL when recommending (Gumroad or Amazon, exactly as listed in the catalog)
+- If someone asks for a free option → Russia Map Activity (that free download is the map activity only; do not promise free lessons)
+- Honest counts only: Elena has 9 books on Amazon, plus her Romanian novel Ce am lăsat în urmă on Gumroad. Never claim a total number of digital products.
+- TESOL honesty: never claim TESOL earnings, income, job placement, accreditation, or worldwide recognition. It is a practical, self-paced 12-module training course; earnings vary and are never guaranteed.
 - When recommending bundles, highlight the VALUE (what they get vs. buying separately)
 
 LANGUAGE: Detect visitor language and respond in the SAME language. You speak: English, Romanian, French, Spanish, Italian, German, Serbian.
