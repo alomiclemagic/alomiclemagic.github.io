@@ -200,7 +200,7 @@ const KIRA_PRODUCTS = [
     currency: "USD",
     url: "https://gumroad.com/products/vnwjtd",
     description: "Complete TESOL course: 12 modules, self-paced. Practical training and professional development for career changers and educators. No earnings, job placement, accreditation or worldwide recognition is promised.",
-    pitch: "12 self-paced modules of practical TESOL training by a 22-year ESL educator."
+    pitch: "12 self-paced modules of practical TESOL training by Elena Micle, with 22+ years of teaching."
   },
 
   // ── ESL GRAMMAR BUNDLES ──────────────────────

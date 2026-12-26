@@ -81,9 +81,9 @@ def _pick_hashtags(category: str, count: int = 6) -> str:
 # HOOK TEMPLATES — rotated for variety
 # ─────────────────────────────────────────────
 ESL_HOOKS = [
-    "In this video, I'm sharing one of my favourite classroom strategies — {title}. After 22 years of teaching ESL, this is the kind of activity I keep coming back to because it actually works.",
-    "Are your students struggling to stay engaged? Today I'm showing you {title} — a technique I've used in my own ESL classroom for years to keep even the most reluctant learners interested.",
-    "Teaching English should feel like an adventure, not a chore. In this video: {title} — a practical, classroom-tested idea you can use tomorrow.",
+    "In this video, I'm sharing one of my favourite teaching strategies — {title}. After 22+ years of teaching ESL, this is the kind of activity I keep coming back to because it actually works.",
+    "Are your students struggling to stay engaged? Today I'm showing you {title} — a technique I've used in my own ESL teaching for years to keep even the most reluctant learners interested.",
+    "Teaching English should feel like an adventure, not a chore. In this video: {title} — a practical, teaching-tested idea you can use tomorrow.",
 ]
 AI_HOOKS = [
     "AI is part of your child's world whether we explain it or not. Today, Kira Claude is here to help with {title} — in a way that actually makes sense for kids.",
@@ -172,7 +172,7 @@ TIMESTAMPS:
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 👋 ABOUT ELENA
-I'm Elena — TESOL-certified English teacher with 22+ years of classroom
+I'm Elena — TESOL-certified English teacher with 22+ years of teaching
 experience, published author, and creator of alo.micle.magic. I make ESL
 resources for teachers and homeschool families, AI literacy content for kids
 (with Kira Claude 🤖), and books for children and romance readers.
