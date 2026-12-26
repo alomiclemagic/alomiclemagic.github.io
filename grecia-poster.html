@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRECIA — Ziua Uniunii Europene</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #003DA5;
+    --blue-mid: #1565C0;
+    --blue-light: #E8F0FB;
+    --gold: #C9A84C;
+    --gold-light: #F5E6B8;
+    --white: #FAFAF5;
+    --ink: #1a1a2e;
+    --terra: #B5562A;
+  }
+
+  @media print {
+    body { margin: 0; }
+    .poster { page-break-inside: avoid; }
+  }
+
+  body {
+    background: #d4c9a8;
+    font-family: 'Crimson Text', Georgia, serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .poster {
+    width: 794px;
+    min-height: 1123px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+  }
+
+  /* ── MEANDER BORDER ── */
+  .meander-top, .meander-bottom {
+    width: 100%;
+    height: 28px;
+    background-color: var(--blue);
+    position: relative;
+    overflow: hidden;
+  }
+  .meander-top::after, .meander-bottom::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      90deg,
+      transparent 0px, transparent 8px,
+      var(--gold) 8px, var(--gold) 10px
+    );
+    opacity: 0.35;
+  }
+
+  /* Greek key SVG pattern overlay */
+  .meander-top { border-bottom: 3px solid var(--gold); }
+  .meander-bottom { border-top: 3px solid var(--gold); margin-top: auto; }
+
+  /* ── SIDE COLUMNS ── */
+  .column-left, .column-right {
+    position: absolute;
+    top: 28px;
+    bottom: 28px;
+    width: 52px;
+    background: linear-gradient(180deg, #e8dcc8 0%, #f5ede0 50%, #e8dcc8 100%);
+    border: 1.5px solid #c5b08a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 5;
+  }
+  .column-left { left: 0; }
+  .column-right { right: 0; }
+
+  .col-cap {
+    width: 100%;
+    height: 30px;
+    background: #d4c5a9;
+    border-bottom: 2px solid #b09870;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+  }
+  .col-cap-bot {
+    border-bottom: none;
+    border-top: 2px solid #b09870;
+    margin-top: auto;
+  }
+  .col-line { width: 70%; height: 1.5px; background: #9a8060; }
+
+  .col-body {
+    flex: 1;
+    width: 100%;
+    background: repeating-linear-gradient(
+      180deg,
+      #ede3cf 0px, #ede3cf 12px,
+      #ddd0b4 12px, #ddd0b4 14px
+    );
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--blue);
+    margin: 0 52px;
+    padding: 22px 24px 18px;
+    text-align: center;
+    position: relative;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent, transparent 20px,
+      rgba(255,255,255,0.03) 20px, rgba(255,255,255,0.03) 40px
+    );
+  }
+
+  .eu-tag {
+    font-family: 'Crimson Text', serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0.9;
+  }
+
+  .title-gr {
+    font-family: 'Cinzel', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: 6px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.4), 0 0 40px rgba(201,168,76,0.2);
+  }
+
+  .title-gr span { color: var(--gold); }
+
+  .subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    color: var(--gold-light);
+    letter-spacing: 5px;
+    margin-top: 6px;
+    opacity: 0.85;
+  }
+
+  .flag-strip {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .flag-icon { font-size: 32px; }
+  .stars { font-size: 14px; color: var(--gold); letter-spacing: 3px; }
+
+  /* ── CONTENT AREA ── */
+  .content {
+    margin: 0 52px;
+    padding: 18px 20px;
+    background: var(--white);
+  }
+
+  /* ── INTRO BAND ── */
+  .intro-band {
+    background: var(--blue);
+    color: var(--white);
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--gold);
+    font-size: 14px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+  .intro-band strong { color: var(--gold); font-style: normal; font-weight: 600; }
+
+  /* ── GRID ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  /* ── CARD ── */
+  .card {
+    border: 1.5px solid var(--gold);
+    background: var(--white);
+    overflow: hidden;
+    position: relative;
+  }
+  .card.blue-card {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .card.terra-card {
+    background: #fdf3ea;
+    border-color: var(--terra);
+  }
+
+  .card-head {
+    background: var(--blue);
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    padding: 5px 12px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card.terra-card .card-head {
+    background: var(--terra);
+    color: var(--gold-light);
+  }
+  .card-head .icon { font-size: 13px; }
+
+  .card-body {
+    padding: 10px 12px;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .card.blue-card .card-body { color: var(--white); }
+
+  .card-body ul { padding-left: 14px; }
+  .card-body ul li { margin-bottom: 3px; }
+  .card-body ul li::marker { color: var(--gold); }
+
+  .fact { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 5px; }
+  .fact-dot { color: var(--gold); font-size: 16px; line-height: 1.2; flex-shrink: 0; }
+  .fact-text { font-size: 12px; line-height: 1.5; }
+
+  /* ── GOD CARDS ── */
+  .god-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .god-card {
+    background: var(--blue-light);
+    border: 1px solid var(--blue);
+    padding: 8px 5px;
+    text-align: center;
+    position: relative;
+  }
+  .god-card::before {
+    content: attr(data-god);
+    display: block;
+    font-size: 22px;
+    margin-bottom: 3px;
+  }
+  .god-name {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 1px;
+  }
+  .god-desc {
+    font-size: 9px;
+    color: #555;
+    font-style: italic;
+  }
+
+  /* ── ALPHABET SECTION ── */
+  .alpha-strip {
+    background: linear-gradient(135deg, var(--blue) 0%, #1a4a9e 100%);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    border: 1.5px solid var(--gold);
+  }
+  .alpha-title {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+  .alpha-letters {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .alpha-pair {
+    text-align: center;
+    min-width: 38px;
+  }
+  .alpha-greek { font-size: 18px; color: var(--gold); line-height: 1; }
+  .alpha-latin { font-size: 9px; color: rgba(255,255,255,0.7); letter-spacing: 1px; }
+
+  /* ── FOOD SECTION ── */
+  .food-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+  }
+  .food-item {
+    text-align: center;
+    background: #fef9f0;
+    border: 1px solid var(--gold);
+    padding: 6px 10px;
+    flex: 1;
+    min-width: 80px;
+  }
+  .food-emoji { font-size: 20px; display: block; margin-bottom: 3px; }
+  .food-name { font-family: 'Cinzel', serif; font-size: 8.5px; font-weight: 700; color: var(--blue); letter-spacing: 1px; }
+
+  /* ── MONUMENT BANNER ── */
+  .monument-banner {
+    background: #fdf8f0;
+    border: 1.5px solid var(--gold);
+    padding: 12px 16px;
+    margin-bottom: 14px;
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .monument-big {
+    font-size: 60px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .monument-text h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: var(--blue);
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+  }
+  .monument-text p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--blue);
+    margin: 0 52px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-text {
+    font-family: 'Cinzel', serif;
+    font-size: 9px;
+    color: var(--gold);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+  }
+  .footer-stars { color: var(--gold); font-size: 14px; letter-spacing: 4px; }
+
+  /* ── DECORATIVE ELEMENTS ── */
+  .gold-divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold) 20%, var(--gold) 80%, transparent);
+    margin: 12px 0;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::before, .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .highlight-box {
+    background: var(--gold-light);
+    border-left: 4px solid var(--gold);
+    border-right: 4px solid var(--gold);
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .highlight-box .big-stat {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .highlight-box .stat-label {
+    font-size: 11px;
+    color: var(--ink);
+    margin-top: 3px;
+  }
+
+  /* ── OLIMPIC ── */
+  .olympic-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--ink);
+    color: var(--white);
+    padding: 10px 16px;
+    margin-bottom: 14px;
+    border: 1.5px solid var(--gold);
+  }
+  .rings { font-size: 11px; letter-spacing: 1px; }
+  .rings span:nth-child(1) { color: #0085C7; }
+  .rings span:nth-child(2) { color: #F4C300; }
+  .rings span:nth-child(3) { color: #009F6B; }
+  .rings span:nth-child(4) { color: #DF0024; }
+  .rings span:nth-child(5) { color: var(--white); border: 1px solid white; border-radius: 50%; }
+  .olympic-text { font-size: 12px; line-height: 1.5; }
+  .olympic-text strong { color: var(--gold); font-family: 'Cinzel', serif; font-size: 13px; }
+
+  /* ── MAP AREA ── */
+  .geo-card {
+    background: var(--blue-light);
+    border: 1.5px solid var(--blue);
+    padding: 10px 12px;
+  }
+  .geo-flag { font-size: 40px; text-align: center; display: block; margin-bottom: 6px; }
+  .geo-fact { display: flex; justify-content: space-between; font-size: 11.5px; border-bottom: 1px solid rgba(0,61,165,0.2); padding: 3px 0; }
+  .geo-fact:last-child { border-bottom: none; }
+  .geo-label { color: var(--blue); font-weight: 600; font-family: 'Cinzel', serif; font-size: 9.5px; letter-spacing: 1px; }
+  .geo-value { color: var(--ink); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- TOP MEANDER -->
+  <div class="meander-top"></div>
+
+  <!-- COLUMNS -->
+  <div class="column-left">
+    <div class="col-cap"><div class="col-line"></div><div class="col-line"></div></div>
+    <div class="col-body"></div>
+    <div class="col-cap col-cap-bot"><div class="col-line"></div><div class="col-line"></div></div>
+  </div>
+  <div class="column-right">
+    <div class="col-cap"><div class="col-line"></div><div class="col-line"></div></div>
+    <div class="col-body"></div>
+    <div class="col-cap col-cap-bot"><div class="col-line"></div><div class="col-line"></div></div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eu-tag">⭐ Ziua Uniunii Europene — 9 mai ⭐</div>
+    <div class="title-gr">GRE<span>C</span>IA</div>
+    <div class="subtitle">Ελλάδα &nbsp;·&nbsp; Hellada &nbsp;·&nbsp; Greece</div>
+    <div class="flag-strip">
+      <span class="flag-icon">🇬🇷</span>
+      <span class="stars">★ ★ ★ ★ ★ ★ ★ ★ ★</span>
+      <span class="flag-icon">🇬🇷</span>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- INTRO -->
+    <div class="intro-band" style="margin-top:14px;">
+      Grecia este leagănul civilizației occidentale. Aici s-au născut <strong>democrația</strong>, <strong>filosofia</strong>, <strong>teatrul</strong> și <strong>Jocurile Olimpice</strong>. Cu o istorie de peste <strong>4.000 de ani</strong>, Grecia a modelat lumea în care trăim astăzi.
+    </div>
+
+    <!-- ROW 1 -->
+    <div class="grid-2">
+
+      <!-- GEO CARD -->
+      <div class="geo-card">
+        <span class="geo-flag">🇬🇷</span>
+        <div class="geo-fact"><span class="geo-label">Capitală</span><span class="geo-value">Atena (Αθήνα)</span></div>
+        <div class="geo-fact"><span class="geo-label">Populație</span><span class="geo-value">~10,4 milioane</span></div>
+        <div class="geo-fact"><span class="geo-label">Suprafață</span><span class="geo-value">131.957 km²</span></div>
+        <div class="geo-fact"><span class="geo-label">Monedă</span><span class="geo-value">Euro (€) — din 2001</span></div>
+        <div class="geo-fact"><span class="geo-label">Limbă</span><span class="geo-value">Greacă (Ελληνικά)</span></div>
+        <div class="geo-fact"><span class="geo-label">Ziua națională</span><span class="geo-value">25 martie</span></div>
+        <div class="geo-fact"><span class="geo-label">Membru UE din</span><span class="geo-value">1981</span></div>
+        <div class="geo-fact"><span class="geo-label">Insule</span><span class="geo-value">~6.000 (227 locuite)</span></div>
+      </div>
+
+      <!-- MONUMENT -->
+      <div class="card">
+        <div class="card-head"><span class="icon">🏛️</span> Monument emblematic</div>
+        <div class="card-body">
+          <div style="text-align:center; font-size:52px; margin: 6px 0;">🏛️</div>
+          <div style="font-family:'Cinzel',serif; font-size:14px; font-weight:700; color:var(--blue); text-align:center; margin-bottom:6px;">PARTENONUL</div>
+          <p style="font-size:12px; line-height:1.6; text-align:center;">Construit în <strong>447–432 î.Hr.</strong> pe Acropola din Atena, Partenonul este templul dedicat zeiței <strong>Atena</strong>. Este unul dintre cele mai importante monumente ale lumii antice și simbolul Greciei.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ZEII OLIMPIENI -->
+    <div class="section-title">⚡ Zeii Olimpieni ⚡</div>
+    <div class="god-grid">
+      <div class="god-card" data-god="⚡">
+        <span class="god-name">ZEUS</span>
+        <span class="god-desc">Regele zeilor &amp; fulgerul</span>
+      </div>
+      <div class="god-card" data-god="🔱">
+        <span class="god-name">POSEIDON</span>
+        <span class="god-desc">Zeul mărilor</span>
+      </div>
+      <div class="god-card" data-god="🌾">
+        <span class="god-name">DEMETER</span>
+        <span class="god-desc">Zeița recoltei</span>
+      </div>
+      <div class="god-card" data-god="🦉">
+        <span class="god-name">ATENA</span>
+        <span class="god-desc">Înțelepciune &amp; război</span>
+      </div>
+      <div class="god-card" data-god="☀️">
+        <span class="god-name">APOLLO</span>
+        <span class="god-desc">Soare, muzică, poezie</span>
+      </div>
+      <div class="god-card" data-god="🌙">
+        <span class="god-name">ARTEMIS</span>
+        <span class="god-desc">Luna &amp; vânătoarea</span>
+      </div>
+    </div>
+
+    <!-- ALPHABET -->
+    <div class="alpha-strip">
+      <div class="alpha-title">📜 Alfabetul Grec — originea scrierii europene</div>
+      <div class="alpha-letters">
+        <div class="alpha-pair"><div class="alpha-greek">Α α</div><div class="alpha-latin">Alpha</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Β β</div><div class="alpha-latin">Beta</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Γ γ</div><div class="alpha-latin">Gamma</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Δ δ</div><div class="alpha-latin">Delta</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Ε ε</div><div class="alpha-latin">Epsilon</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Ζ ζ</div><div class="alpha-latin">Zeta</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Θ θ</div><div class="alpha-latin">Theta</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Λ λ</div><div class="alpha-latin">Lambda</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Μ μ</div><div class="alpha-latin">Mu</div></div>
+        <div class="alpha-pair"><div class="alpha-greek">Ω ω</div><div class="alpha-latin">Omega</div></div>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+    <div class="grid-3">
+
+      <!-- INVENTII -->
+      <div class="card">
+        <div class="card-head"><span class="icon">💡</span> Invenții grecești</div>
+        <div class="card-body">
+          <ul>
+            <li>Democrația</li>
+            <li>Filosofia</li>
+            <li>Matematica</li>
+            <li>Teatrul &amp; drama</li>
+            <li>Medicina modernă</li>
+            <li>Geometria (Euclid)</li>
+            <li>Scrierile istorice</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- PERSONALITATI -->
+      <div class="card">
+        <div class="card-head"><span class="icon">🧠</span> Mari personalități</div>
+        <div class="card-body">
+          <div class="fact"><span class="fact-dot">•</span><span class="fact-text"><strong>Socrate</strong> — filosof</span></div>
+          <div class="fact"><span class="fact-dot">•</span><span class="fact-text"><strong>Platon</strong> — filosof</span></div>
+          <div class="fact"><span class="fact-dot">•</span><span class="fact-text"><strong>Aristotel</strong> — filosof, om de știință</span></div>
+          <div class="fact"><span class="fact-dot">•</span><span class="fact-text"><strong>Hipocrate</strong> — părintele medicinei</span></div>
+          <div class="fact"><span class="fact-dot">•</span><span class="fact-text"><strong>Pitagora</strong> — matematician</span></div>
+          <div class="fact"><span class="fact-dot">•</span><span class="fact-text"><strong>Homer</strong> — poet epic</span></div>
+        </div>
+      </div>
+
+      <!-- MANCARE -->
+      <div class="card terra-card">
+        <div class="card-head"><span class="icon">🫒</span> Bucătăria greacă</div>
+        <div class="card-body">
+          <div class="fact"><span class="fact-dot">🫒</span><span class="fact-text"><strong>Ulei de măsline</strong> — baza oricărui preparat</span></div>
+          <div class="fact"><span class="fact-dot">🥗</span><span class="fact-text"><strong>Salată grecească</strong> — roșii, feta, măsline</span></div>
+          <div class="fact"><span class="fact-dot">🥙</span><span class="fact-text"><strong>Gyros</strong> — carne la rotisor în pită</span></div>
+          <div class="fact"><span class="fact-dot">🍯</span><span class="fact-text"><strong>Baklava</strong> — desert cu miere &amp; nuci</span></div>
+          <div class="fact"><span class="fact-dot">🐟</span><span class="fact-text"><strong>Pește &amp; fructe de mare</strong></span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- OLIMPIC -->
+    <div class="olympic-strip">
+      <div>
+        <div style="font-size:26px; margin-bottom:4px;">🏅</div>
+      </div>
+      <div class="olympic-text">
+        <strong>🏟️ Jocurile Olimpice — Născute în Grecia</strong><br>
+        Prima ediție a Jocurilor Olimpice a avut loc în <strong style="color:var(--gold)">Olympia, în 776 î.Hr.</strong> Jocurile moderne au fost reînviate în <strong style="color:var(--gold)">Atena, 1896</strong>. Flacăra olimpică pornește și astăzi din Olympia, Grecia, înainte de fiecare ediție a jocurilor.
+      </div>
+    </div>
+
+    <!-- CURIOSITATI -->
+    <div class="card blue-card" style="margin-bottom:14px;">
+      <div class="card-head" style="background:rgba(255,255,255,0.1); color:var(--gold)"><span class="icon">✨</span> Știați că...?</div>
+      <div class="card-body">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div class="fact"><span class="fact-dot">🌊</span><span class="fact-text">Grecia are cea mai lungă coastă din Europa: <strong>16.000 km</strong></span></div>
+          <div class="fact"><span class="fact-dot">🫒</span><span class="fact-text">Grecia produce <strong>80%</strong> din producția mondială de măsline negre</span></div>
+          <div class="fact"><span class="fact-dot">📚</span><span class="fact-text">Cuvintele „democrație", „filosofie", „muzică" sunt de origine <strong>greacă</strong></span></div>
+          <div class="fact"><span class="fact-dot">🏛️</span><span class="fact-text">Grecia are <strong>18 situri</strong> UNESCO pe lista patrimoniului mondial</span></div>
+          <div class="fact"><span class="fact-dot">🐱</span><span class="fact-text">Pisicile sunt considerate animale sacre în unele insule grecești</span></div>
+          <div class="fact"><span class="fact-dot">☀️</span><span class="fact-text">Grecia are peste <strong>300 de zile însorite</strong> pe an</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="footer-text">Ziua Europei — 9 mai 2026</span>
+    <span class="footer-stars">★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★</span>
+    <span class="footer-text">Grecia în Uniunea Europeană</span>
+  </div>
+
+  <!-- BOTTOM MEANDER -->
+  <div class="meander-bottom"></div>
+
+</div>
+</body>
+</html>
