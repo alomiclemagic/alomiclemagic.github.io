@@ -80,7 +80,7 @@ const KIRA_PRODUCTS = [
   // ── RUSSIAN FOR KIDS ─────────────────────────
   {
     id: 2,
-    title: "Russia Map Activity",
+    title: "Russian for Kids — 3 Free Starter Lessons + Russia Map Activity (FREE)",
     category: "language-learning",
     language: "en",
     audience: ["kids", "parents", "teachers", "homeschoolers"],
@@ -88,7 +88,7 @@ const KIRA_PRODUCTS = [
     price: 0,
     currency: "USD",
     url: "https://alomiclemagic.gumroad.com/l/mokpnm",
-    description: "Free Russia map activity worksheet for kids. Great intro to Russian geography.",
+    description: "Free starter pack for kids: 3 Russian lessons plus the Russia Map Activity. A gentle first step into Russian language and geography.",
     pitch: "Free download — a fun map activity to spark your child's curiosity about Russia."
   },
   {
@@ -357,11 +357,11 @@ const KIRA_PRODUCTS = [
   // ── COMMUNITY / SUPPORT ──────────────────────
   {
     id: 15,
-    title: "Support HAVEN — Help Single Moms in Crisis",
+    title: "Support HAVEN — Help Moms in Crisis",
     category: "community",
     language: "en",
     audience: ["donors", "supporters", "community", "advocates"],
-    tags: ["donation", "single moms", "support", "HAVEN", "community", "charity"],
+    tags: ["donation", "moms", "support", "HAVEN", "community", "charity"],
     price: 5,
     currency: "USD",
     note: "HAVEN is free; optional donation via Gumroad",

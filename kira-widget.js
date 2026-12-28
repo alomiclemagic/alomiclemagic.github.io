@@ -9,7 +9,7 @@
   // ── PRODUCT BRAIN ────────────────────────────
   const PRODUCTS = [
     { id:1,  title:"Ce am lăsat în urmă (roman românesc)", price:"$5", url:"https://alomiclemagic.gumroad.com/l/itpjzj", tags:"romanian novel fiction drama roman Elena Micle contemporary", audience:"romanian readers adults fiction lovers", category:"fiction" },
-    { id:2,  title:"Russia Map Activity (FREE)", price:"FREE", url:"https://alomiclemagic.gumroad.com/l/mokpnm", tags:"russia map activity free worksheet geography kids", audience:"kids parents teachers homeschoolers", category:"freebie" },
+    { id:2,  title:"Russian for Kids — 3 Free Starter Lessons + Russia Map Activity (FREE)", price:"FREE", url:"https://alomiclemagic.gumroad.com/l/mokpnm", tags:"russia map activity free worksheet geography kids", audience:"kids parents teachers homeschoolers", category:"freebie" },
     { id:3,  title:"Russian for Kids + Understanding Claude Bundle — SCHOOL LICENSE", price:"$499", url:"https://alomiclemagic.gumroad.com/l/vijhd", tags:"russian AI literacy bundle school district future skills language technology", audience:"schools districts administrators", category:"bundle" },
     { id:4,  title:"Russian for Kids + Understanding Claude Bundle — TEACHER LICENSE", price:"$239", url:"https://alomiclemagic.gumroad.com/l/intfwu", tags:"russian AI literacy bundle teacher classroom future skills", audience:"teachers classroom educators", category:"bundle" },
     { id:5,  title:"Russian for Kids + Understanding Claude Bundle — INDIVIDUAL LICENSE", price:"$129", url:"https://alomiclemagic.gumroad.com/l/wqvyu", tags:"russian AI literacy bundle homeschool family parents future skills", audience:"parents homeschoolers families", category:"bundle" },
@@ -21,7 +21,7 @@
     { id:11, title:"Russian for Kids — Complete Beginners Course — TEACHER LICENSE", price:"$149", url:"https://alomiclemagic.gumroad.com/l/svjtnz", tags:"Russian language kids beginners teacher classroom", audience:"teachers", category:"language" },
     { id:12, title:"Russian for Kids — Complete Beginners Course — INDIVIDUAL LICENSE", price:"$79", url:"https://alomiclemagic.gumroad.com/l/rdvsj", tags:"Russian language kids beginners homeschool family parents", audience:"parents homeschoolers", category:"language" },
     { id:14, title:"Electric Blue — Complete Novel (Kindle)", price:"$2.99", url:"https://www.amazon.com/dp/B0GPM47VBT", tags:"romance novel fiction english Bucharest Hearts Elena Micle Amazon Kindle complete novel", audience:"romance readers adults", category:"fiction" },
-    { id:15, title:"HAVEN is free — optional donation to help women who need help", price:"Donation (Gumroad)", url:"https://alomiclemagic.gumroad.com/l/qqmwlu", tags:"donation single moms support community HAVEN charity helping", audience:"donors supporters community", category:"community" },
+    { id:15, title:"HAVEN is free — optional donation to help women who need help", price:"Donation (Gumroad)", url:"https://alomiclemagic.gumroad.com/l/qqmwlu", tags:"donation moms support community HAVEN charity helping", audience:"donors supporters community", category:"community" },
     { id:16, title:"Complete TESOL Course — 12 modules, self-paced", price:"$199", url:"https://gumroad.com/products/vnwjtd", tags:"TESOL ESL teaching career professional development adult teacher training", audience:"adults career changers aspiring teachers educators", category:"tesol" },
     { id:17, title:"Romanian and Serbian Ultimate ESL Bundle", price:"$59.99", url:"https://alomiclemagic.gumroad.com/l/iqdfpl", tags:"ESL grammar Romanian Serbian bundle worksheets ultimate", audience:"ESL teachers Romanian Serbian speakers", category:"esl" },
     { id:18, title:"ESL Grammar Essentials Bundle — Serbian Version", price:"$34.99", url:"https://alomiclemagic.gumroad.com/l/fylmy", tags:"ESL grammar Serbian bundle worksheets", audience:"ESL teachers Serbian classrooms", category:"esl" },
@@ -62,7 +62,7 @@ SMART MATCHING RULES:
 - If someone wants a Romanian novel → Ce am lăsat în urmă
 - If someone wants romance in English → Electric Blue
 - Always include the direct product URL when recommending (Gumroad or Amazon, exactly as listed in the catalog)
-- If someone asks for a free option → Russia Map Activity (that free download is the map activity only; do not promise free lessons)
+- If someone asks for a free option → Russian for Kids — 3 Free Starter Lessons + Russia Map Activity (FREE)
 - Honest counts only: Elena has 9 books on Amazon, plus her Romanian novel Ce am lăsat în urmă on Gumroad. Never claim a total number of digital products.
 - TESOL honesty: never claim TESOL earnings, income, job placement, accreditation, or worldwide recognition. It is a practical, self-paced 12-module training course; earnings vary and are never guaranteed.
 - When recommending bundles, highlight the VALUE (what they get vs. buying separately)
@@ -153,8 +153,8 @@ FORMAT: Keep responses SHORT and warm. Max 3–4 sentences + product recommendat
     const picks = ids.map(productById).filter(Boolean).slice(0, 2);
     if (!picks.length) {
       return ro
-        ? "Cu drag te ajut! 💙 Spune-mi dacă ești părinte, profesor sau cauți o carte — iar între timp, iată ceva gratuit pentru copii: Russia Map Activity (FREE) 👉 https://alomiclemagic.gumroad.com/l/mokpnm"
-        : "I'd love to help! 💙 Tell me if you're a parent, a teacher, or looking for a book — and meanwhile, here's something free for kids: Russia Map Activity (FREE) 👉 https://alomiclemagic.gumroad.com/l/mokpnm";
+        ? "Cu drag te ajut! 💙 Spune-mi dacă ești părinte, profesor sau cauți o carte — iar între timp, iată ceva gratuit pentru copii: Russian for Kids — 3 Free Starter Lessons + Russia Map Activity (FREE) 👉 https://alomiclemagic.gumroad.com/l/mokpnm"
+        : "I'd love to help! 💙 Tell me if you're a parent, a teacher, or looking for a book — and meanwhile, here's something free for kids: Russian for Kids — 3 Free Starter Lessons + Russia Map Activity (FREE) 👉 https://alomiclemagic.gumroad.com/l/mokpnm";
     }
     if (!intro) {
       intro = ro ? "Cred că ți s-ar potrivi perfect: 💙" : "I think this would be perfect for you: 💙";

@@ -251,7 +251,7 @@ export default function MomOS() {
           </div>
 
           <div style={styles.footer}>
-            <p style={styles.footerText}>💙 Built with love for single moms everywhere</p>
+            <p style={styles.footerText}>💙 Built with love for moms everywhere</p>
             <a href="https://alomiclemagic.github.io" target="_blank" style={styles.footerLink}>
               alomiclemagic.github.io
             </a>
