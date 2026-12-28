@@ -366,8 +366,8 @@ const KIRA_PRODUCTS = [
     currency: "USD",
     note: "HAVEN is free; optional donation via Gumroad",
     url: "https://alomiclemagic.gumroad.com/l/qqmwlu",
-    description: "HAVEN is free. Optional donations via Gumroad go strictly to helping women who need help.",
-    pitch: "HAVEN is free — donate only if you wish; donations go strictly to helping women who need help."
+    description: "HAVEN is free. Optional donations go into the HAVEN fund, administered personally by Elena to help mothers who come to HAVEN, whenever a need appears. Amounts are recorded and help is reported anonymously.",
+    pitch: "HAVEN is free — donate only if you wish. Optional donations go into the HAVEN fund, administered personally by Elena to help mothers who come to HAVEN, whenever a need appears. Amounts are recorded and help is reported anonymously."
   },
 
   // ── PRINTED BOOKS ON AMAZON ──────────────────
