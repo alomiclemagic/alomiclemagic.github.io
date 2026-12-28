@@ -25,7 +25,7 @@ const KIRA_PRODUCTS = [
     category: "fiction",
     language: "en",
     audience: ["romance readers", "adult fiction"],
-    tags: ["romance novel", "english fiction", "Bucharest Hearts", "Elena Micle", "Amazon", "Kindle"],
+    tags: ["romance novel", "english fiction", "Elena Micle", "Amazon", "Kindle"],
     price: 2.99,
     currency: "USD",
     url: "https://www.amazon.com/dp/B0GPM47VBT",
