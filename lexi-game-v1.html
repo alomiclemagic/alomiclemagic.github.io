@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lexi's Magical Treehouse ⚡</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --sky: #1a1a3e;
+    --electric: #7DF9FF;
+    --gold: #FFD700;
+    --purple: #9B59FF;
+    --green: #4ADE80;
+    --pink: #FF6B9D;
+    --orange: #FF8C42;
+    --teal: #2DFFC7;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--sky);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* STARS */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: twinkle var(--d, 3s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  /* SCREENS */
+  .screen {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: opacity 0.5s;
+  }
+  .screen.hidden { opacity: 0; pointer-events: none; }
+
+  /* WELCOME SCREEN */
+  #welcome {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+  .welcome-treehouse {
+    font-size: clamp(80px, 15vw, 140px);
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(125,249,255,0.5));
+    margin-bottom: 10px;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  .welcome-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2rem, 7vw, 4rem);
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(255,215,0,0.6);
+    margin-bottom: 8px;
+    animation: glow 2s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { text-shadow: 0 0 20px rgba(255,215,0,0.4); }
+    50% { text-shadow: 0 0 40px rgba(255,215,0,0.9), 0 0 60px rgba(255,215,0,0.4); }
+  }
+  .welcome-sub {
+    font-size: clamp(1rem, 3vw, 1.5rem);
+    color: var(--electric);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .surprise-tag {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    padding: 8px 24px;
+    border-radius: 40px;
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    font-weight: 800;
+    margin-bottom: 28px;
+    display: inline-block;
+    animation: bounce 1s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+  .start-btn {
+    background: linear-gradient(135deg, var(--electric), var(--teal));
+    color: var(--sky);
+    border: none;
+    padding: 18px 48px;
+    border-radius: 50px;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-family: 'Fredoka One', cursive;
+    cursor: pointer;
+    box-shadow: 0 8px 32px rgba(125,249,255,0.4);
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .start-btn:hover { transform: scale(1.07); box-shadow: 0 12px 40px rgba(125,249,255,0.6); }
+  .start-btn:active { transform: scale(0.97); }
+
+  .kira-greeting {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(125,249,255,0.08);
+    border: 1px solid rgba(125,249,255,0.2);
+    border-radius: 20px;
+    padding: 14px 20px;
+    max-width: 500px;
+  }
+  .falcon-emoji { font-size: 2rem; animation: electric 1.5s ease-in-out infinite; }
+  @keyframes electric {
+    0%, 100% { filter: drop-shadow(0 0 8px cyan); }
+    50% { filter: drop-shadow(0 0 20px cyan) drop-shadow(0 0 40px #7DF9FF); }
+  }
+  .kira-text {
+    font-size: clamp(0.8rem, 2vw, 0.95rem);
+    color: rgba(255,255,255,0.8);
+    text-align: left;
+    line-height: 1.5;
+  }
+
+  /* GAME SCREEN */
+  #game {
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+  }
+
+  /* GAME LAYOUT */
+  .game-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: auto 1fr;
+    gap: 12px;
+    width: 100%;
+    max-width: 1100px;
+    height: 100vh;
+    padding: 12px;
+  }
+
+  /* SCENE */
+  .scene-container {
+    grid-row: 1 / 3;
+    background: linear-gradient(180deg, #0d0d2e 0%, #1a1a4e 40%, #0d2a1a 100%);
+    border-radius: 24px;
+    border: 2px solid rgba(125,249,255,0.2);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 400px;
+  }
+  .scene-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12rem;
+    filter: drop-shadow(0 0 40px rgba(74,222,128,0.3));
+    animation: scenefloat 4s ease-in-out infinite;
+  }
+  @keyframes scenefloat {
+    0%,100%{transform:translateY(0) rotate(-2deg)}
+    50%{transform:translateY(-10px) rotate(2deg)}
+  }
+  .scene-name {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(8px);
+    color: var(--gold);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    padding: 6px 20px;
+    border-radius: 30px;
+    border: 1px solid rgba(255,215,0,0.3);
+    white-space: nowrap;
+  }
+  .scene-animals {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 90%;
+  }
+  .scene-animal {
+    font-size: 2.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    animation: animalfloat var(--af, 3s) ease-in-out infinite;
+    animation-delay: var(--afd, 0s);
+  }
+  @keyframes animalfloat {
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-6px)}
+  }
+  .scene-animal:hover { transform: scale(1.3) translateY(-8px) !important; filter: drop-shadow(0 0 16px gold); }
+
+  /* NAV ARROWS */
+  .nav-arrows {
+    position: absolute;
+    bottom: 60px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .nav-btn {
+    background: rgba(125,249,255,0.15);
+    border: 1px solid rgba(125,249,255,0.3);
+    color: var(--electric);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    font-family: 'Fredoka One', cursive;
+    transition: all 0.2s;
+  }
+  .nav-btn:hover { background: rgba(125,249,255,0.3); transform: scale(1.1); }
+
+  /* RIGHT PANEL */
+  .right-panel {
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* DIALOGUE BOX */
+  .dialogue-box {
+    background: rgba(10,10,40,0.9);
+    border: 2px solid rgba(125,249,255,0.3);
+    border-radius: 20px;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dialogue-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid rgba(125,249,255,0.15);
+    padding-bottom: 10px;
+  }
+  .dialogue-speaker {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    color: var(--electric);
+  }
+  .dialogue-text {
+    color: rgba(255,255,255,0.9);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    flex: 1;
+    min-height: 80px;
+  }
+  .dialogue-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .choice-btn {
+    background: rgba(125,249,255,0.08);
+    border: 1px solid rgba(125,249,255,0.25);
+    color: var(--electric);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.82rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .choice-btn:hover { background: rgba(125,249,255,0.2); border-color: var(--electric); transform: translateX(4px); }
+
+  /* INVENTORY */
+  .inventory-box {
+    background: rgba(10,10,40,0.9);
+    border: 2px solid rgba(155,89,255,0.3);
+    border-radius: 20px;
+    padding: 14px;
+  }
+  .inventory-title {
+    font-family: 'Fredoka One', cursive;
+    color: var(--purple);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .inventory-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 40px;
+  }
+  .inv-item {
+    font-size: 1.5rem;
+    background: rgba(155,89,255,0.15);
+    border-radius: 10px;
+    padding: 6px;
+    border: 1px solid rgba(155,89,255,0.3);
+    cursor: default;
+    transition: transform 0.2s;
+    title: attr(data-name);
+  }
+  .inv-item:hover { transform: scale(1.2); }
+
+  /* ANIMAL POPUP */
+  .popup-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .popup-overlay.active { opacity: 1; pointer-events: all; }
+  .popup-card {
+    background: linear-gradient(160deg, #1a1a4e, #0d2a1a);
+    border: 2px solid rgba(125,249,255,0.4);
+    border-radius: 28px;
+    padding: 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    transform: scale(0.8);
+    transition: transform 0.3s;
+  }
+  .popup-overlay.active .popup-card { transform: scale(1); }
+  .popup-emoji { font-size: 5rem; margin-bottom: 12px; animation: float 2s ease-in-out infinite; }
+  .popup-name {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .popup-role {
+    color: var(--electric);
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .popup-desc {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .popup-close {
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .popup-close:hover { transform: scale(1.06); }
+  .popup-close:active { transform: scale(0.97); }
+
+  /* SURPRISE POPUP */
+  #surprise-popup {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s;
+  }
+  #surprise-popup.active { opacity: 1; pointer-events: all; }
+  .surprise-card {
+    background: linear-gradient(160deg, #2d1b69, #1a1a4e, #0d2a1a);
+    border: 3px solid var(--gold);
+    border-radius: 32px;
+    padding: 36px 28px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 0 60px rgba(255,215,0,0.3);
+  }
+  .surprise-emojis { font-size: 3rem; letter-spacing: 8px; margin-bottom: 16px; animation: bounce 1s infinite; }
+  .surprise-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(255,215,0,0.6);
+    margin-bottom: 8px;
+  }
+  .surprise-msg {
+    color: rgba(255,255,255,0.9);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+  .surprise-btn {
+    background: linear-gradient(135deg, var(--gold), var(--orange));
+    color: var(--sky);
+    border: none;
+    padding: 14px 40px;
+    border-radius: 40px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .surprise-btn:hover { transform: scale(1.07); box-shadow: 0 8px 24px rgba(255,215,0,0.4); }
+
+  /* CONFETTI */
+  .confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear infinite;
+    z-index: 300;
+    pointer-events: none;
+  }
+  @keyframes confettiFall {
+    0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* MINI GAME */
+  #minigame-screen {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, #0a0a2e, #1a0a3e);
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s;
+  }
+  #minigame-screen.active { opacity: 1; pointer-events: all; }
+  .mg-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .mg-sub {
+    color: var(--electric);
+    font-size: 1rem;
+    margin-bottom: 28px;
+    font-weight: 700;
+  }
+  .mg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .mg-card {
+    width: 80px;
+    height: 80px;
+    background: rgba(125,249,255,0.08);
+    border: 2px solid rgba(125,249,255,0.2);
+    border-radius: 16px;
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .mg-card.flipped { background: rgba(125,249,255,0.2); border-color: var(--electric); }
+  .mg-card.matched { background: rgba(74,222,128,0.2); border-color: var(--green); cursor: default; animation: matchpop 0.4s ease; }
+  @keyframes matchpop { 0%{transform:scale(1)} 50%{transform:scale(1.2)} 100%{transform:scale(1)} }
+  .mg-back-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    padding: 10px 28px;
+    border-radius: 30px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .mg-back-btn:hover { background: rgba(255,255,255,0.2); }
+  .mg-score {
+    color: var(--gold);
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+
+  /* TEST PACK MOBILE */
+  @media (max-width:700px){
+    #game{overflow-y:auto;justify-content:flex-start}
+    .game-layout{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;min-height:100%}
+    .scene-container{grid-row:auto;min-height:320px}
+    .right-panel{grid-row:auto}
+    .mg-grid{grid-template-columns:repeat(4,64px);gap:8px}
+    .mg-card{width:64px;height:64px}
+    .nav-btn,.choice-btn,.start-btn{min-height:44px}
+  }
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:12px;left:12px;z-index:9999;background:rgba(10,10,40,.75);color:#fff;padding:8px 14px;border-radius:20px;font-family:sans-serif;font-size:.85rem;text-decoration:none;border:1px solid rgba(255,255,255,.35)">← alo.micle.magic</a>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- WELCOME SCREEN -->
+<div class="screen" id="welcome">
+  <div style="display:flex;flex-direction:column;align-items:center;max-width:580px;width:100%;">
+    <div class="welcome-treehouse">🌳</div>
+    <div class="welcome-title">Lexi's Magical Treehouse</div>
+    <div class="welcome-sub">A Magical World to Explore ✨</div>
+    <div class="surprise-tag">✨ A magical adventure awaits! ✨</div>
+    <button class="start-btn" onclick="startGame()">⚡ Let's Go! ⚡</button>
+    <div class="kira-greeting" style="margin-top:20px;">
+      <div class="falcon-emoji">⚡🦅</div>
+      <div class="kira-text">
+        <strong style="color:var(--electric)">Kira the Electric Falcon</strong> says:<br>
+        "I've been waiting for you, Lexi! Your treehouse is ready, your friends are here, and the magic is real. Let's go on an adventure together! 💙"
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen hidden" id="game">
+  <div class="game-layout">
+
+    <!-- SCENE -->
+    <div class="scene-container" id="scene-container">
+      <div class="scene-name" id="scene-name">🌳 The Treehouse</div>
+      <div class="scene-bg" id="scene-bg">🌳</div>
+      <div class="scene-animals" id="scene-animals"></div>
+      <div class="nav-arrows">
+        <button class="nav-btn" onclick="prevRoom()">← Back</button>
+        <button class="nav-btn" onclick="nextRoom()">Next →</button>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <!-- DIALOGUE -->
+      <div class="dialogue-box">
+        <div class="dialogue-header">
+          <div class="falcon-emoji" style="font-size:1.4rem">⚡🦅</div>
+          <div class="dialogue-speaker" id="dialogue-speaker">Kira</div>
+        </div>
+        <div class="dialogue-text" id="dialogue-text">
+          Welcome to your magical treehouse, Lexi! Click on any animal to meet them, or explore the rooms! ✨
+        </div>
+        <div class="dialogue-choices" id="dialogue-choices">
+          <button class="choice-btn" onclick="playMemoryGame()">🎮 Play the Memory Game!</button>
+          <button class="choice-btn" onclick="showSurprise()">🎁 My Surprise!</button>
+          <button class="choice-btn" onclick="goToRoom(1)">🌊 Visit Sierra the Mermaid</button>
+        </div>
+      </div>
+
+      <!-- INVENTORY -->
+      <div class="inventory-box">
+        <div class="inventory-title">✨ Magic Items Collected</div>
+        <div class="inventory-items" id="inventory">
+          <span style="color:rgba(255,255,255,0.4);font-size:0.82rem">Click animals to collect magic items!</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ANIMAL POPUP -->
+<div class="popup-overlay" id="animal-popup">
+  <div class="popup-card">
+    <div class="popup-emoji" id="popup-emoji">🐱</div>
+    <div class="popup-name" id="popup-name">Thomas</div>
+    <div class="popup-role" id="popup-role">Guardian Cat</div>
+    <div class="popup-desc" id="popup-desc">Thomas guards the treehouse door every night and loves warm milk and bedtime stories.</div>
+    <button class="popup-close" onclick="closePopup()">See you soon! 👋</button>
+  </div>
+</div>
+
+<!-- SURPRISE POPUP -->
+<div id="surprise-popup">
+  <div class="surprise-card">
+    <div class="surprise-emojis">🎂🎈🌟🎁✨</div>
+    <div class="surprise-title">A Surprise for You, Lexi! 🎉</div>
+    <div class="surprise-msg">
+      This magical treehouse was built <strong>just for you</strong> — with love, for a brave adventurer. 💙<br><br>
+      You have golden curls, a brave heart, and 12 animal friends who adore you. Sierra swims just for you. Flamur breathes golden fire on your surprise. And the Electric Falcon will always be your guide. ⚡<br><br>
+      <strong style="color:var(--gold)">You are magical, Lexi. Don't ever forget it. 🌟</strong>
+    </div>
+    <button class="surprise-btn" onclick="closeSurprise()">Start the Adventure! 🚀</button>
+  </div>
+</div>
+
+<!-- MEMORY GAME -->
+<div id="minigame-screen">
+  <div class="mg-title">🎮 Animal Memory Game!</div>
+  <div class="mg-sub" id="mg-sub">Find all the matching pairs!</div>
+  <div class="mg-score" id="mg-score">Pairs: 0 / 6</div>
+  <div class="mg-grid" id="mg-grid"></div>
+  <button class="mg-back-btn" onclick="closeMinigame()">← Back to Treehouse</button>
+</div>
+
+<script>
+// ── STARS ──
+const starsEl = document.getElementById('stars');
+for(let i=0;i<80;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  const size=Math.random()*3+1;
+  s.style.cssText=`width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*3}s;--delay:${Math.random()*3}s`;
+  starsEl.appendChild(s);
+}
+
+// ── DATA ──
+const animals = [
+  { id:'thomas', emoji:'🐱', name:'Thomas', role:'The Brave Guardian Cat', color:'#FF8C42',
+    desc:'Thomas is the bravest cat in the treehouse. He has orange fur and green eyes, and he guards the front door every night. He collected 9 lives — and he used 2 of them protecting Lexi from the darkness! He loves warm milk and bedtime stories.',
+    item:'🐾', itemName:'Thomas\'s paw print', room:0 },
+  { id:'mia', emoji:'🐰', name:'Mia', role:'The Wizard Rabbit', color:'#9B59FF',
+    desc:'Mia used to be a wizard, and sometimes she still remembers the spells! Her favorite magic is making flowers appear out of nowhere. She has the softest white fur and the twitchiest nose — which means she can always tell when adventure is coming!',
+    item:'🌸', itemName:'Mia\'s magic flower', room:0 },
+  { id:'arlo', emoji:'🐢', name:'Arlo', role:'The Ancient Wise Turtle', color:'#4ADE80',
+    desc:'Arlo is the oldest and wisest creature in the treehouse. He\'s been alive for 200 years and has traveled the whole world on his back — slowly! He carries the Map of Everything on his shell, and if you look carefully, you can see all the rooms of the treehouse drawn there.',
+    item:'🗺️', itemName:'Arlo\'s ancient map', room:0 },
+  { id:'sierra', emoji:'🧜‍♀️', name:'Sierra', role:'The Purple-Tailed Mermaid', color:'#7DF9FF',
+    desc:'Sierra has the most beautiful purple tail in the whole ocean! She lives in the crystal pool under the treehouse and can make the water glow at night. She teaches Lexi about the deep sea — did you know mermaids can talk to dolphins, electric eels, and even the moon?',
+    item:'🐚', itemName:'Sierra\'s magic shell', room:1 },
+  { id:'flamur', emoji:'🐉', name:'Flamur', role:'The Golden Dragon', color:'#FFD700',
+    desc:'Flamur is a friendly dragon with golden wings! He breathes warm, sparkly fire that never burns — it just lights up the night sky like a million tiny stars. He guards the highest room in the treehouse and loves to roar happy celebration songs!',
+    item:'🔥', itemName:'Flamur\'s golden spark', room:2 },
+  { id:'nutella', emoji:'🐻', name:'Nutella', role:'The Chocolate Bear', color:'#8B4513',
+    desc:'Nutella is a small brown bear who loves — you guessed it — Nutella! She has a little jar she carries everywhere. She\'s the best cook in the treehouse and makes the most amazing pancakes on Sunday mornings. She always saves the last pancake for Lexi.',
+    item:'🥞', itemName:'Nutella\'s pancake', room:0 },
+  { id:'panda', emoji:'🐼', name:'Panda', role:'The Dreamy Cloud Panda', color:'#FFFFFF',
+    desc:'Panda is magical — he can turn into a cloud! When it rains, it\'s usually Panda floating above and being a little dramatic. He loves making shapes in the sky and his favorite shape is a heart. He floats above Lexi\'s bed at night to keep the bad dreams away.',
+    item:'☁️', itemName:'Panda\'s dream cloud', room:3 },
+  { id:'blacky', emoji:'🐈‍⬛', name:'Blacky', role:'The Moonlight Cat', color:'#9B59FF',
+    desc:'Blacky appears only when the moon is bright — and disappears like a shadow when the sun rises! She knows all the secrets of the night sky and can speak to stars. She leaves tiny paw prints made of moonlight wherever she walks.',
+    item:'🌙', itemName:'Blacky\'s moonprint', room:3 },
+  { id:'max', emoji:'🐕', name:'Max', role:'The Loyal Golden Dog', color:'#FFD700',
+    desc:'Max is the most loyal friend in the treehouse. He has golden fur that always smells like sunshine and fresh grass. He can run as fast as the wind, and when Lexi is sad, he puts his head on her lap and stays there until she smiles again.',
+    item:'⭐', itemName:'Max\'s golden star', room:0 },
+  { id:'fluffy', emoji:'🐇', name:'Fluffy', role:'The Cloud-White Bunny', color:'#FFFFFF',
+    desc:'Fluffy is the softest thing you\'ve ever touched — softer than clouds, softer than snowflakes, softer than the gentlest wind. She hops everywhere and leaves little trails of sparkles. She\'s best friends with Mia, even though Mia used to be a wizard.',
+    item:'✨', itemName:'Fluffy\'s sparkle dust', room:0 },
+  { id:'peter', emoji:'🐦', name:'Peter', role:'The Talking Parrot', color:'#4ADE80',
+    desc:'Peter is bright green with red wings and he knows 300 words! His favorite words are "Lexi", "adventure", and "pancakes". He sits on the highest branch and announces when visitors are coming. He also tells the best jokes in the treehouse.',
+    item:'🎤', itemName:'Peter\'s magic feather', room:2 },
+  { id:'luna', emoji:'🦊', name:'Luna', role:'The Stargazer Fox', color:'#FF8C42',
+    desc:'Luna has the most beautiful orange-red fur with a white-tipped tail that looks like a shooting star! She loves astronomy and has memorized every constellation. On clear nights, she climbs to the roof of the treehouse and maps the sky.',
+    item:'🌟', itemName:'Luna\'s star map', room:3 },
+  { id:'vulturasu', emoji:'🐔', name:'Vulturaș', role:'The Brave Chicken-Who-is-Actually-a-Vulture', color:'#FF6B9D',
+    desc:'Vulturaș KNOWS she is not a chicken. She is clearly a magnificent vulture and she will tell you this several times. She has a tiny crown she made from twigs and she leads the morning parade every day. The other animals love her very much.',
+    item:'👑', itemName:'Vulturaș\'s tiny crown', room:0 },
+];
+
+const rooms = [
+  { name:'🌳 The Treehouse', emoji:'🌳', animals:['thomas','mia','arlo','nutella','max','fluffy','vulturasu'],
+    dialogue:"Welcome home, Lexi! This is the heart of your magical treehouse. All your friends are here waiting. Click on them to say hello! 🏠✨" },
+  { name:'🌊 Sierra\'s Crystal Pool', emoji:'🌊', animals:['sierra'],
+    dialogue:"We've reached Sierra's pool! See how the water glows purple? That's because Sierra's tail is magic. Did you know that mermaids can breathe underwater AND above water? They choose! Just like you choose what to dream about. 🌊💜" },
+  { name:'🔥 Flamur\'s Sky Tower', emoji:'🏰', animals:['flamur','peter'],
+    dialogue:"Way up high in the Sky Tower lives Flamur the golden dragon! He loves visitors and will roar a happy celebration song for you. Peter the parrot will announce your arrival — he's been practicing 'LEXI IS HERE!' all morning! 🔥👑" },
+  { name:'🌙 The Moonlight Garden', emoji:'🌕', animals:['panda','blacky','luna'],
+    dialogue:"Shh... the Moonlight Garden is a magical quiet place. Panda turns into clouds up there, Blacky walks in moonpaw-prints, and Luna counts the stars. They're all waiting to show you the night sky. ⭐🌙" },
+];
+
+// ── STATE ──
+let currentRoom = 0;
+let collectedItems = new Set();
+let inventory = [];
+
+// ── START ──
+function startGame() {
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+  renderRoom();
+  // Show surprise popup after 1 second
+  setTimeout(showSurprise, 800);
+}
+
+// ── ROOMS ──
+function renderRoom() {
+  const room = rooms[currentRoom];
+  document.getElementById('scene-name').textContent = room.name;
+  document.getElementById('scene-bg').textContent = room.emoji;
+  document.getElementById('dialogue-text').textContent = room.dialogue;
+  document.getElementById('dialogue-speaker').textContent = 'Kira ⚡';
+
+  // Render animals
+  const container = document.getElementById('scene-animals');
+  container.innerHTML = '';
+  room.animals.forEach((id, i) => {
+    const animal = animals.find(a => a.id === id);
+    if (!animal) return;
+    const span = document.createElement('span');
+    span.className = 'scene-animal';
+    span.textContent = animal.emoji;
+    span.style.setProperty('--af', `${2.5 + i*0.4}s`);
+    span.style.setProperty('--afd', `${i*0.2}s`);
+    span.title = animal.name;
+    span.onclick = () => showAnimal(animal);
+    container.appendChild(span);
+  });
+
+  // Update choices based on room
+  updateChoices();
+}
+
+function updateChoices() {
+  const choices = document.getElementById('dialogue-choices');
+  choices.innerHTML = '';
+
+  if(currentRoom !== 0) {
+    addChoice('🌳 Back to Treehouse', () => { currentRoom=0; renderRoom(); });
+  }
+  if(currentRoom !== 1) addChoice('🌊 Sierra\'s Pool', () => goToRoom(1));
+  if(currentRoom !== 2) addChoice('🔥 Sky Tower', () => goToRoom(2));
+  if(currentRoom !== 3) addChoice('🌙 Moonlight Garden', () => goToRoom(3));
+  addChoice('🎮 Play Memory Game!', playMemoryGame);
+}
+
+function addChoice(text, fn) {
+  const btn = document.createElement('button');
+  btn.className = 'choice-btn';
+  btn.textContent = text;
+  btn.onclick = fn;
+  document.getElementById('dialogue-choices').appendChild(btn);
+}
+
+function goToRoom(n) { currentRoom = n; renderRoom(); }
+function nextRoom() { currentRoom = (currentRoom + 1) % rooms.length; renderRoom(); }
+function prevRoom() { currentRoom = (currentRoom - 1 + rooms.length) % rooms.length; renderRoom(); }
+
+// ── ANIMAL POPUP ──
+function showAnimal(animal) {
+  document.getElementById('popup-emoji').textContent = animal.emoji;
+  document.getElementById('popup-name').textContent = animal.name;
+  document.getElementById('popup-role').textContent = animal.role;
+  document.getElementById('popup-role').style.color = animal.color;
+  document.getElementById('popup-desc').textContent = animal.desc;
+  document.getElementById('animal-popup').classList.add('active');
+
+  // Collect item
+  if (!collectedItems.has(animal.id)) {
+    collectedItems.add(animal.id);
+    inventory.push({ emoji: animal.item, name: animal.itemName });
+    updateInventory();
+  }
+}
+
+function closePopup() {
+  document.getElementById('animal-popup').classList.remove('active');
+}
+
+function updateInventory() {
+  const el = document.getElementById('inventory');
+  el.innerHTML = '';
+  if (inventory.length === 0) {
+    el.innerHTML = '<span style="color:rgba(255,255,255,0.4);font-size:0.82rem">Click animals to collect magic items!</span>';
+    return;
+  }
+  inventory.forEach(item => {
+    const span = document.createElement('span');
+    span.className = 'inv-item';
+    span.textContent = item.emoji;
+    span.title = item.name;
+    el.appendChild(span);
+  });
+}
+
+// ── SURPRISE ──
+function showSurprise() {
+  document.getElementById('surprise-popup').classList.add('active');
+  launchConfetti();
+}
+function closeSurprise() {
+  document.getElementById('surprise-popup').classList.remove('active');
+}
+
+function launchConfetti() {
+  const colors = ['#FFD700','#FF6B9D','#7DF9FF','#9B59FF','#4ADE80','#FF8C42'];
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    c.className='confetti-piece';
+    c.style.cssText=`left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*1.5}s;border-radius:${Math.random()>0.5?'50%':'2px'}`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// ── MEMORY GAME ──
+const memoryEmojis = ['🐱','🐰','🧜‍♀️','🐉','🦊','🐼'];
+let memCards = [], memFlipped = [], memMatched = 0, memLocked = false;
+
+function playMemoryGame() {
+  document.getElementById('minigame-screen').classList.add('active');
+  initMemoryGame();
+}
+
+function initMemoryGame() {
+  memMatched = 0;
+  memFlipped = [];
+  memLocked = false;
+  document.getElementById('mg-score').textContent = 'Pairs: 0 / 6';
+  document.getElementById('mg-sub').textContent = 'Find all the matching pairs!';
+
+  const pairs = [...memoryEmojis, ...memoryEmojis];
+  pairs.sort(() => Math.random() - 0.5);
+
+  const grid = document.getElementById('mg-grid');
+  grid.innerHTML = '';
+  memCards = [];
+
+  pairs.forEach((emoji, i) => {
+    const card = document.createElement('div');
+    card.className = 'mg-card';
+    card.dataset.emoji = emoji;
+    card.dataset.index = i;
+    card.dataset.flipped = 'false';
+    card.textContent = '❓';
+    card.onclick = () => flipCard(card);
+    grid.appendChild(card);
+    memCards.push(card);
+  });
+}
+
+function flipCard(card) {
+  if (memLocked) return;
+  if (card.dataset.flipped === 'true') return;
+  if (card.classList.contains('matched')) return;
+
+  card.textContent = card.dataset.emoji;
+  card.classList.add('flipped');
+  card.dataset.flipped = 'true';
+  memFlipped.push(card);
+
+  if (memFlipped.length === 2) {
+    memLocked = true;
+    const [a, b] = memFlipped;
+    if (a.dataset.emoji === b.dataset.emoji) {
+      a.classList.add('matched');
+      b.classList.add('matched');
+      memMatched++;
+      document.getElementById('mg-score').textContent = `Pairs: ${memMatched} / 6`;
+      memFlipped = [];
+      memLocked = false;
+      if (memMatched === 6) {
+        setTimeout(() => {
+          document.getElementById('mg-sub').textContent = '🎉 Amazing! You found all the pairs! 🌟';
+          launchConfetti();
+        }, 400);
+      }
+    } else {
+      setTimeout(() => {
+        a.textContent = '❓'; a.classList.remove('flipped'); a.dataset.flipped = 'false';
+        b.textContent = '❓'; b.classList.remove('flipped'); b.dataset.flipped = 'false';
+        memFlipped = [];
+        memLocked = false;
+      }, 900);
+    }
+  }
+}
+
+function closeMinigame() {
+  document.getElementById('minigame-screen').classList.remove('active');
+}
+
+// ── INIT ──
+renderRoom();
+</script>
+</body>
+</html>

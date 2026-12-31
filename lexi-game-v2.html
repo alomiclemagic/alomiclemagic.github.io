@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Lexi's Magical Treehouse ⚡ v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --sky:#0d0d2e; --electric:#7DF9FF; --gold:#FFD700;
+  --purple:#B44FFF; --green:#4ADE80; --pink:#FF6B9D;
+  --orange:#FF8C42; --teal:#2DFFC7; --red:#FF4757;
+  --white:rgba(255,255,255,0.92);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--sky);font-family:'Nunito',sans-serif;min-height:100vh;overflow:hidden;user-select:none}
+
+/* STARS */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+.star{position:absolute;border-radius:50%;background:white;animation:twinkle var(--d,3s) ease-in-out infinite;animation-delay:var(--dd,0s)}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:1;transform:scale(1.5)}}
+
+/* SCREENS */
+.screen{position:fixed;inset:0;z-index:10;transition:opacity .4s;display:flex;align-items:center;justify-content:center}
+.screen.hidden{opacity:0;pointer-events:none}
+
+/* WELCOME */
+#welcome{flex-direction:column;text-align:center;padding:20px;gap:10px}
+.w-tree{font-size:clamp(70px,12vw,120px);animation:float 3s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(125,249,255,.5))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.w-title{font-family:'Bubblegum Sans',cursive;font-size:clamp(2rem,7vw,4rem);color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,.7);animation:glow 2s ease-in-out infinite}
+@keyframes glow{0%,100%{text-shadow:0 0 20px rgba(255,215,0,.4)}50%{text-shadow:0 0 50px rgba(255,215,0,1),0 0 80px rgba(255,215,0,.4)}}
+.w-sub{font-size:clamp(.9rem,2.5vw,1.3rem);color:var(--electric);font-weight:800}
+.w-tag{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;padding:8px 24px;border-radius:40px;font-size:clamp(.8rem,2vw,1rem);font-weight:800;display:inline-block;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.w-buttons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.big-btn{border:none;padding:16px 36px;border-radius:50px;font-size:clamp(1rem,2.5vw,1.3rem);font-family:'Bubblegum Sans',cursive;cursor:pointer;transition:all .2s;letter-spacing:1px}
+.btn-electric{background:linear-gradient(135deg,var(--electric),var(--teal));color:var(--sky);box-shadow:0 8px 30px rgba(125,249,255,.4)}
+.btn-story{background:linear-gradient(135deg,var(--purple),var(--pink));color:white;box-shadow:0 8px 30px rgba(180,79,255,.4)}
+.big-btn:hover{transform:scale(1.08) translateY(-2px)}
+.big-btn:active{transform:scale(.97)}
+.kira-box{display:flex;align-items:center;gap:12px;background:rgba(125,249,255,.06);border:1px solid rgba(125,249,255,.2);border-radius:20px;padding:14px 18px;max-width:520px;margin-top:8px}
+.falcon{font-size:1.8rem;animation:electric 2s ease-in-out infinite;flex-shrink:0}
+@keyframes electric{0%,100%{filter:drop-shadow(0 0 6px cyan)}50%{filter:drop-shadow(0 0 24px cyan) drop-shadow(0 0 48px #7DF9FF)}}
+.kira-msg{font-size:clamp(.75rem,1.8vw,.9rem);color:rgba(255,255,255,.8);text-align:left;line-height:1.5}
+
+/* GAME */
+#game{flex-direction:column;padding:10px}
+.game-wrap{display:grid;grid-template-columns:1fr 300px;gap:10px;width:100%;max-width:1080px;height:calc(100vh - 20px)}
+
+/* SCENE */
+.scene{border-radius:22px;border:2px solid rgba(125,249,255,.2);position:relative;overflow:hidden;cursor:default;background:linear-gradient(180deg,#0a0a28 0%,#141432 40%,#0a1a0a 100%)}
+.scene-title{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.55);backdrop-filter:blur(8px);color:var(--gold);font-family:'Bubblegum Sans',cursive;font-size:1.1rem;padding:6px 20px;border-radius:30px;border:1px solid rgba(255,215,0,.3);white-space:nowrap;z-index:5}
+.scene-emoji{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);font-size:clamp(80px,12vw,140px);filter:drop-shadow(0 0 40px rgba(74,222,128,.25));animation:scenefloat 4s ease-in-out infinite}
+@keyframes scenefloat{0%,100%{transform:translate(-50%,-55%) rotate(-2deg)}50%{transform:translate(-50%,-60%) rotate(2deg)}}
+.scene-animals{position:absolute;bottom:60px;left:50%;transform:translateX(-50%);display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:90%;z-index:5}
+.sanimal{font-size:2.4rem;cursor:pointer;transition:all .2s;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));animation:abob var(--t,3s) ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes abob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sanimal:hover{transform:scale(1.4) translateY(-10px)!important;filter:drop-shadow(0 0 20px gold)}
+.navrow{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.navbtn{background:rgba(125,249,255,.12);border:1px solid rgba(125,249,255,.25);color:var(--electric);border-radius:12px;padding:7px 16px;font-size:.95rem;cursor:pointer;font-family:'Bubblegum Sans',cursive;transition:all .2s}
+.navbtn:hover{background:rgba(125,249,255,.28);transform:scale(1.08)}
+.secret-hint{position:absolute;bottom:14px;right:16px;font-size:1.5rem;animation:secretpulse 2s ease-in-out infinite;cursor:pointer;z-index:5}
+@keyframes secretpulse{0%,100%{opacity:.3;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+
+/* RIGHT PANEL */
+.rpanel{display:flex;flex-direction:column;gap:10px}
+.dialogue{background:rgba(8,8,36,.92);border:2px solid rgba(125,249,255,.25);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.dhead{display:flex;align-items:center;gap:8px;border-bottom:1px solid rgba(125,249,255,.12);padding-bottom:8px}
+.dname{font-family:'Bubblegum Sans',cursive;color:var(--electric);font-size:.95rem}
+.dtext{color:var(--white);font-size:.85rem;line-height:1.65;flex:1;min-height:70px}
+.dchoices{display:flex;flex-direction:column;gap:5px}
+.cbtn{background:rgba(125,249,255,.07);border:1px solid rgba(125,249,255,.2);color:var(--electric);border-radius:10px;padding:7px 12px;font-size:.78rem;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;text-align:left;transition:all .2s}
+.cbtn:hover{background:rgba(125,249,255,.18);border-color:var(--electric);transform:translateX(4px)}
+
+.invbox{background:rgba(8,8,36,.92);border:2px solid rgba(155,89,255,.3);border-radius:20px;padding:12px}
+.invtitle{font-family:'Bubblegum Sans',cursive;color:var(--purple);font-size:.85rem;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.invitems{display:flex;flex-wrap:wrap;gap:6px;min-height:36px}
+.invitem{font-size:1.4rem;background:rgba(155,89,255,.12);border-radius:8px;padding:5px;border:1px solid rgba(155,89,255,.25);transition:transform .2s;cursor:default}
+.invitem:hover{transform:scale(1.25)}
+
+/* POPUP */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(5px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.on{opacity:1;pointer-events:all}
+.popup{background:linear-gradient(160deg,#14144a,#0a2016);border:2px solid rgba(125,249,255,.4);border-radius:26px;padding:26px;max-width:400px;width:100%;text-align:center;transform:scale(.85);transition:transform .3s}
+.overlay.on .popup{transform:scale(1)}
+.pem{font-size:4.5rem;margin-bottom:10px;animation:float 2s ease-in-out infinite}
+.pname{font-family:'Bubblegum Sans',cursive;font-size:1.7rem;color:var(--gold);margin-bottom:4px}
+.prole{font-size:.82rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+.pdesc{color:var(--white);font-size:.88rem;line-height:1.7;margin-bottom:18px}
+.pclose{background:linear-gradient(135deg,var(--pink),var(--purple));color:white;border:none;padding:11px 30px;border-radius:30px;font-family:'Bubblegum Sans',cursive;font-size:.95rem;cursor:pointer;transition:all .2s}
+.pclose:hover{transform:scale(1.07)}
+
+/* SURPRISE */
+#surprise{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .5s}
+#surprise.on{opacity:1;pointer-events:all}
+.bdcard{background:linear-gradient(160deg,#2d1b69,#1a1a4e,#0d2a1a);border:3px solid var(--gold);border-radius:30px;padding:32px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 0 60px rgba(255,215,0,.3)}
+.bdemoji{font-size:2.8rem;letter-spacing:6px;margin-bottom:14px;animation:pulse 1s infinite}
+.bdtitle{font-family:'Bubblegum Sans',cursive;font-size:2rem;color:var(--gold);text-shadow:0 0 20px rgba(255,215,0,.6);margin-bottom:10px}
+.bdmsg{color:rgba(255,255,255,.9);line-height:1.8;font-size:.92rem;margin-bottom:22px}
+.bdbtn{background:linear-gradient(135deg,var(--gold),var(--orange));color:var(--sky);border:none;padding:13px 36px;border-radius:40px;font-family:'Bubblegum Sans',cursive;font-size:1.1rem;cursor:pointer;transition:all .2s}
+.bdbtn:hover{transform:scale(1.07);box-shadow:0 8px 24px rgba(255,215,0,.4)}
+
+/* MEMORY GAME */
+#memgame{position:fixed;inset:0;background:linear-gradient(180deg,#0a0a2e,#1a0a3e);z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+#memgame.on{opacity:1;pointer-events:all}
+.mgtitle{font-family:'Bubblegum Sans',cursive;font-size:2rem;color:var(--gold);margin-bottom:4px}
+.mgsub{color:var(--electric);font-size:.95rem;margin-bottom:6px;font-weight:800}
+.mgscore{color:var(--gold);font-family:'Bubblegum Sans',cursive;font-size:1.2rem;margin-bottom:16px}
+.mggrid{display:grid;grid-template-columns:repeat(4,72px);gap:10px;margin-bottom:18px}
+.mgcard{width:72px;height:72px;background:rgba(125,249,255,.07);border:2px solid rgba(125,249,255,.2);border-radius:14px;font-size:2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s}
+.mgcard.flip{background:rgba(125,249,255,.18);border-color:var(--electric)}
+.mgcard.match{background:rgba(74,222,128,.18);border-color:var(--green);cursor:default;animation:mpop .4s ease}
+@keyframes mpop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+.mgback{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:white;padding:9px 26px;border-radius:30px;font-family:'Bubblegum Sans',cursive;font-size:.95rem;cursor:pointer;transition:all .2s}
+.mgback:hover{background:rgba(255,255,255,.18)}
+
+/* PUZZLE GAME */
+#puzzle{position:fixed;inset:0;background:linear-gradient(180deg,#0d0028,#001428);z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+#puzzle.on{opacity:1;pointer-events:all}
+.pztitle{font-family:'Bubblegum Sans',cursive;font-size:1.8rem;color:var(--purple);margin-bottom:8px}
+.pzquestion{background:rgba(180,79,255,.1);border:2px solid rgba(180,79,255,.3);border-radius:18px;padding:20px 24px;max-width:480px;text-align:center;margin-bottom:20px}
+.pzq{font-size:3rem;margin-bottom:10px}
+.pztext{color:var(--white);font-size:1rem;line-height:1.6;font-weight:700}
+.pzopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px;margin-bottom:16px}
+.pzopt{background:rgba(125,249,255,.07);border:2px solid rgba(125,249,255,.2);color:var(--white);border-radius:14px;padding:12px;font-size:.9rem;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;transition:all .2s;text-align:center}
+.pzopt:hover{background:rgba(125,249,255,.2);border-color:var(--electric);transform:scale(1.04)}
+.pzopt.correct{background:rgba(74,222,128,.25);border-color:var(--green);animation:mpop .4s}
+.pzopt.wrong{background:rgba(255,71,87,.2);border-color:var(--red)}
+.pzfeedback{font-family:'Bubblegum Sans',cursive;font-size:1.3rem;min-height:36px;text-align:center}
+.pzscore{color:var(--gold);font-family:'Bubblegum Sans',cursive;font-size:1.1rem;margin-bottom:12px}
+.pzback{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:white;padding:9px 26px;border-radius:30px;font-family:'Bubblegum Sans',cursive;font-size:.95rem;cursor:pointer;transition:all .2s;margin-top:8px}
+.pzback:hover{background:rgba(255,255,255,.18)}
+
+/* SECRET ROOM */
+#secret{position:fixed;inset:0;background:linear-gradient(180deg,#1a0028,#000814);z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .4s}
+#secret.on{opacity:1;pointer-events:all}
+.srtitle{font-family:'Bubblegum Sans',cursive;font-size:2rem;color:var(--gold);text-shadow:0 0 20px rgba(255,215,0,.5);margin-bottom:6px}
+.srsub{color:var(--electric);font-size:.9rem;font-weight:800;margin-bottom:20px}
+.sr-items{display:grid;grid-template-columns:repeat(3,120px);gap:14px;margin-bottom:20px}
+.sritem{background:rgba(255,215,0,.06);border:2px solid rgba(255,215,0,.2);border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;transition:all .2s}
+.sritem:hover{background:rgba(255,215,0,.15);border-color:var(--gold);transform:translateY(-4px) scale(1.05)}
+.sritem-em{font-size:2.5rem;margin-bottom:6px}
+.sritem-name{color:var(--gold);font-family:'Bubblegum Sans',cursive;font-size:.85rem}
+.srback{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:white;padding:9px 26px;border-radius:30px;font-family:'Bubblegum Sans',cursive;font-size:.95rem;cursor:pointer;transition:all .2s}
+.srback:hover{background:rgba(255,255,255,.18)}
+.sr-code{display:flex;gap:8px;margin-bottom:16px}
+.srdig{background:rgba(255,215,0,.08);border:2px solid rgba(255,215,0,.25);color:var(--gold);font-family:'Bubblegum Sans',cursive;font-size:1.5rem;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.srkeypad{display:grid;grid-template-columns:repeat(3,56px);gap:8px;margin-bottom:14px}
+.srkey{background:rgba(255,215,0,.08);border:2px solid rgba(255,215,0,.2);color:var(--gold);font-family:'Bubblegum Sans',cursive;font-size:1.2rem;width:56px;height:56px;border-radius:12px;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.srkey:hover{background:rgba(255,215,0,.25);transform:scale(1.08)}
+.srfeedback{font-family:'Bubblegum Sans',cursive;font-size:1.1rem;min-height:28px;text-align:center}
+
+/* STORY */
+#story{position:fixed;inset:0;background:linear-gradient(160deg,#0a0a28,#001428,#0a1a0a);z-index:150;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .4s}
+#story.on{opacity:1;pointer-events:all}
+.stytitle{font-family:'Bubblegum Sans',cursive;font-size:1.8rem;color:var(--teal);margin-bottom:14px}
+.stypanel{background:rgba(0,0,0,.5);border:2px solid rgba(45,255,199,.2);border-radius:20px;padding:20px 24px;max-width:580px;width:100%;margin-bottom:18px}
+.styscene{font-size:3rem;text-align:center;margin-bottom:10px}
+.stynamediv{font-family:'Bubblegum Sans',cursive;color:var(--teal);font-size:.9rem;margin-bottom:8px;border-bottom:1px solid rgba(45,255,199,.15);padding-bottom:8px}
+.stytext{color:var(--white);font-size:.92rem;line-height:1.75}
+.stychoices{display:flex;flex-direction:column;gap:8px;max-width:580px;width:100%}
+.stycbtn{background:rgba(45,255,199,.07);border:2px solid rgba(45,255,199,.2);color:var(--teal);border-radius:12px;padding:11px 16px;font-size:.85rem;font-family:'Nunito',sans-serif;font-weight:800;cursor:pointer;text-align:left;transition:all .2s}
+.stycbtn:hover{background:rgba(45,255,199,.18);border-color:var(--teal);transform:translateX(5px)}
+.styback{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:white;padding:8px 22px;border-radius:30px;font-family:'Bubblegum Sans',cursive;font-size:.9rem;cursor:pointer;transition:all .2s;margin-top:8px;align-self:flex-start}
+.styback:hover{background:rgba(255,255,255,.15)}
+
+/* CONFETTI */
+.cf{position:fixed;width:9px;height:9px;border-radius:2px;animation:cfall linear infinite;z-index:300;pointer-events:none}
+@keyframes cfall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* RESPONSIVE */
+@media(max-width:700px){
+  .game-wrap{grid-template-columns:1fr}
+  .rpanel{display:flex}
+}
+
+/* TEST PACK MOBILE */
+@media(max-width:700px){
+  #game{overflow-y:auto;align-items:flex-start}
+  .game-wrap{grid-template-columns:1fr;height:auto;min-height:100%}
+  .scene{min-height:340px}
+  .mggrid{grid-template-columns:repeat(4,64px);gap:8px}
+  .mgcard{width:64px;height:64px}
+  .sr-items{grid-template-columns:repeat(3,96px)}
+  .pzopts{grid-template-columns:1fr;width:100%}
+  .navbtn,.cbtn,.big-btn{min-height:44px}
+  #memgame,#puzzle,#secret,#story{overflow-y:auto;justify-content:flex-start;padding-top:28px}
+}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:12px;left:12px;z-index:9999;background:rgba(10,10,40,.75);color:#fff;padding:8px 14px;border-radius:20px;font-family:sans-serif;font-size:.85rem;text-decoration:none;border:1px solid rgba(255,255,255,.35)">← alo.micle.magic</a>
+
+<div id="stars"></div>
+
+<!-- WELCOME -->
+<div class="screen" id="welcome">
+  <div style="display:flex;flex-direction:column;align-items:center;max-width:580px;width:100%;gap:10px">
+    <div class="w-tree">🌳</div>
+    <div class="w-title">Lexi's Magical Treehouse</div>
+    <div class="w-sub">✨ Version 2.0 — Even More Magic! ✨</div>
+    <div class="w-tag">✨ For a brave, magical adventurer ✨</div>
+    <div class="w-buttons">
+      <button class="big-btn btn-electric" onclick="startGame()">⚡ Free Play!</button>
+      <button class="big-btn btn-story" onclick="startStory()">📖 Story Adventure!</button>
+    </div>
+    <div class="kira-box">
+      <div class="falcon">⚡🦅</div>
+      <div class="kira-msg">
+        <strong style="color:var(--electric)">Kira the Electric Falcon</strong> says:<br>
+        "Lexi! New secret room, harder puzzles, a STORY adventure — and Nutella the cat is waiting! 🐱 Let's go!"
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GAME -->
+<div class="screen hidden" id="game">
+  <div class="game-wrap">
+    <div class="scene" id="scene">
+      <div class="scene-title" id="sctitle">🌳 The Treehouse</div>
+      <div class="scene-emoji" id="scemoji">🌳</div>
+      <div class="scene-animals" id="scanimals"></div>
+      <div class="navrow">
+        <button class="navbtn" onclick="prevRoom()">← Back</button>
+        <button class="navbtn" onclick="nextRoom()">Next →</button>
+      </div>
+      <div class="secret-hint" id="secrethint" onclick="openSecret()" title="Psst... secret room!">🔮</div>
+    </div>
+    <div class="rpanel">
+      <div class="dialogue">
+        <div class="dhead"><div class="falcon" style="font-size:1.3rem">⚡🦅</div><div class="dname" id="dname">Kira</div></div>
+        <div class="dtext" id="dtext">Welcome back, Lexi! Your treehouse has a NEW secret room! Find the 🔮 and enter the code to unlock it! Click on your animal friends to say hello! ✨</div>
+        <div class="dchoices" id="dchoices"></div>
+      </div>
+      <div class="invbox">
+        <div class="invtitle">✨ Magic Collection</div>
+        <div class="invitems" id="inv"><span style="color:rgba(255,255,255,.35);font-size:.78rem">Click animals to collect magic items!</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ANIMAL POPUP -->
+<div class="overlay" id="apop">
+  <div class="popup">
+    <div class="pem" id="pem">🐱</div>
+    <div class="pname" id="pname">Thomas</div>
+    <div class="prole" id="prole">The Brave Guardian Cat</div>
+    <div class="pdesc" id="pdesc">Thomas guards the treehouse door every night.</div>
+    <button class="pclose" onclick="closePop()">See you soon! 👋</button>
+  </div>
+</div>
+
+<!-- SURPRISE -->
+<div id="surprise">
+  <div class="bdcard">
+    <div class="bdemoji">🎂🎈🌟🎁✨</div>
+    <div class="bdtitle">A Surprise for You, Lexi! 🎉</div>
+    <div class="bdmsg">
+      Your treehouse is HERE — with a secret room, story adventures, harder puzzles, and all your animal friends waiting for you! 💙<br><br>
+      Sierra has her purple tail. Nutella is a cat with golden eyes. Vulturaș still has her tiny crown. And the Electric Falcon will ALWAYS be your guide. ⚡<br><br>
+      <strong style="color:var(--gold)">You are magical, brave and smart. 🌟</strong>
+    </div>
+    <button class="bdbtn" onclick="closeSurprise()">Start the Adventure! 🚀</button>
+  </div>
+</div>
+
+<!-- MEMORY GAME -->
+<div id="memgame">
+  <div class="mgtitle">🎮 Memory Challenge!</div>
+  <div class="mgsub" id="mgsub">Find all 8 matching pairs! (Harder this time!)</div>
+  <div class="mgscore" id="mgscore">Pairs: 0 / 8</div>
+  <div class="mggrid" id="mggrid"></div>
+  <button class="mgback" onclick="closeMem()">← Back to Treehouse</button>
+</div>
+
+<!-- PUZZLE -->
+<div id="puzzle">
+  <div class="pztitle">🧩 Riddle Time!</div>
+  <div class="pzscore" id="pzscore">⭐ Score: 0 / 5</div>
+  <div class="pzquestion">
+    <div class="pzq" id="pzq">❓</div>
+    <div class="pztext" id="pztext">Loading riddle...</div>
+  </div>
+  <div class="pzopts" id="pzopts"></div>
+  <div class="pzfeedback" id="pzfeedback"></div>
+  <button class="pzback" onclick="closePuzzle()">← Back to Treehouse</button>
+</div>
+
+<!-- SECRET ROOM -->
+<div id="secret">
+  <div class="srtitle">🔮 The Secret Crystal Room</div>
+  <div class="srsub" id="srsub">Enter the magic code to unlock the treasure!</div>
+  <div class="sr-code" id="srcode">
+    <div class="srdig" id="d0">_</div>
+    <div class="srdig" id="d1">_</div>
+    <div class="srdig" id="d2">_</div>
+    <div class="srdig" id="d3">_</div>
+  </div>
+  <div class="srkeypad" id="srkeypad"></div>
+  <div class="srfeedback" id="srfeedback"></div>
+  <div id="srtreasure" style="display:none;text-align:center">
+    <div style="font-size:3rem;margin-bottom:10px">🎉✨🏆✨🎉</div>
+    <div style="font-family:'Bubblegum Sans',cursive;color:var(--gold);font-size:1.4rem;margin-bottom:8px">YOU FOUND THE SECRET TREASURE!</div>
+    <div class="sr-items" id="srtems"></div>
+  </div>
+  <button class="srback" onclick="closeSecret()">← Back to Treehouse</button>
+</div>
+
+<!-- STORY -->
+<div id="story">
+  <div class="stytitle">📖 The Adventure of the Electric Falcon</div>
+  <div class="stypanel">
+    <div class="styscene" id="styscene">⚡🌳</div>
+    <div class="stynamediv" id="stynamediv">Chapter 1</div>
+    <div class="stytext" id="stytext">Loading story...</div>
+  </div>
+  <div class="stychoices" id="stychoices"></div>
+  <button class="styback" onclick="closeStory()">← Back to Welcome</button>
+</div>
+
+<script>
+// ── STARS ──
+const starEl=document.getElementById('stars');
+for(let i=0;i<90;i++){
+  const s=document.createElement('div');s.className='star';
+  const sz=Math.random()*3+.5;
+  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*3}s;--dd:${Math.random()*3}s`;
+  starEl.appendChild(s);
+}
+
+// ── ANIMALS ──
+const animals=[
+  {id:'thomas',emoji:'🐱',name:'Thomas',role:'The Brave Guardian Cat',color:'#FF8C42',
+   desc:'Thomas is the bravest orange cat in the whole treehouse! He has bright green eyes and he guards the front door every single night — not sleeping, just watching. He used 2 of his 9 lives protecting Lexi from scary shadows. He loves warm milk and bedtime stories.',
+   item:'🐾',room:0},
+  {id:'mia',emoji:'🐰',name:'Mia',role:'The Wizard Rabbit',color:'#B44FFF',
+   desc:'Mia used to be a wizard in another life — and sometimes she still remembers the spells! Her magic creates flowers out of thin air. She has the softest white fur and a nose that twitches extra fast when adventure is near. She is best friends with Fluffy.',
+   item:'🌸',room:0},
+  {id:'arlo',emoji:'🐢',name:'Arlo',role:'The Ancient Wise Turtle',color:'#4ADE80',
+   desc:'Arlo is 200 years old and has seen EVERYTHING. He travels slowly but perfectly. On his shell you can see a tiny map of the entire treehouse! He knows every secret, every hidden room, and every magic code. He just won\'t tell unless you ask very nicely.',
+   item:'🗺️',room:0},
+  {id:'sierra',emoji:'🧜‍♀️',name:'Sierra',role:'The Purple-Tailed Mermaid',color:'#7DF9FF',
+   desc:'Sierra has the most beautiful PURPLE tail in the entire ocean! She lives in the glowing crystal pool below the treehouse. At night her tail makes the water shimmer like a million stars. She teaches Lexi that mermaids can speak to dolphins, electric eels, and even to the moon!',
+   item:'🐚',room:1},
+  {id:'flamur',emoji:'🐉',name:'Flamur',role:'The Golden Dragon',color:'#FFD700',
+   desc:'Flamur has enormous golden wings that sparkle in the sunlight. His fire is warm and magical — it never burns, it just makes everything glow like stars! He guards the highest tower and loves to roar celebration songs so loud the clouds shake.',
+   item:'🔥',room:2},
+  {id:'nutella',emoji:'🐈',name:'Nutella',role:'The Chocolate-Colored Cat',color:'#8B4513',
+   desc:'Nutella is a beautiful cat with chocolate-brown fur and golden eyes — She carries a tiny jar of her favorite treat everywhere. She is the best cook in the treehouse and always saves the last pancake for Lexi.',
+   item:'🥞',room:0},
+  {id:'panda',emoji:'🐼',name:'Panda',role:'The Dreamy Cloud Panda',color:'#FFFFFF',
+   desc:'Panda can turn INTO a cloud! When it rains on sunny days, it\'s usually Panda being dramatic up there. He shapes clouds into hearts, stars, and sometimes into Lexi\'s face! At night he floats above the bed to chase away bad dreams.',
+   item:'☁️',room:3},
+  {id:'blacky',emoji:'🐈‍⬛',name:'Blacky',role:'The Moonlight Cat',color:'#9B59FF',
+   desc:'Blacky is a mystery. She appears ONLY when the moon is full, and disappears like a shadow at sunrise. She walks on moonlight and leaves tiny glowing paw prints. She knows every star\'s name and whispers their secrets to those who listen carefully.',
+   item:'🌙',room:3},
+  {id:'max',emoji:'🐕',name:'Max',role:'The Golden Loyal Dog',color:'#FFD700',
+   desc:'Max has golden fur that always smells like sunshine and fresh grass. He runs as fast as the wind! When Lexi is sad, he puts his big warm head on her lap and stays there until she smiles. He has never once left her side when it mattered.',
+   item:'⭐',room:0},
+  {id:'fluffy',emoji:'🐇',name:'Fluffy',role:'The Sparkle Bunny',color:'#FFFFFF',
+   desc:'Fluffy is softer than clouds, softer than snow, softer than anything you\'ve ever touched. She hops everywhere leaving trails of tiny sparkles. She is best friends with Mia and they have secret whisper conversations that make them both burst out laughing.',
+   item:'✨',room:0},
+  {id:'peter',emoji:'🦜',name:'Peter',role:'The Talking Parrot',color:'#4ADE80',
+   desc:'Peter is bright green with red wings and knows exactly 300 words. His three favorites: "LEXI!", "ADVENTURE!", and "PANCAKES!". He sits on the tallest branch and announces visitors. He also tells terrible jokes and laughs loudest at his own punchlines.',
+   item:'🎤',room:2},
+  {id:'luna',emoji:'🦊',name:'Luna',role:'The Stargazer Fox',color:'#FF8C42',
+   desc:'Luna has the most stunning orange-red fur with a white-tipped tail like a shooting star! She has memorized every single constellation and can name any star you point to. On clear nights she climbs to the roof and makes star maps just for Lexi.',
+   item:'🌟',room:3},
+  {id:'vulturasu',emoji:'🐔',name:'Vulturaș',role:'The Brave "Vulture" (Definitely Not a Chicken)',color:'#FF6B9D',
+   desc:'Vulturaș KNOWS she is a vulture. She will tell you SEVERAL times. She has a tiny crown made from twigs and leads the morning parade every day at exactly 7am. The other animals pretend not to notice she is actually a chicken. They love her too much to say so.',
+   item:'👑',room:0},
+];
+
+const rooms=[
+  {name:'🌳 The Treehouse',emoji:'🌳',animals:['thomas','mia','arlo','nutella','max','fluffy','vulturasu'],
+   text:'Welcome home, Lexi! All your friends are here! Click any animal to talk to them. And psst — look for the 🔮 to find the SECRET ROOM! 🏠✨'},
+  {name:'🌊 Sierra\'s Crystal Pool',emoji:'🌊',animals:['sierra'],
+   text:'The water glows PURPLE because of Sierra\'s magical tail! She\'s been waiting for you. Did you know she can make the whole pool glow any color just by thinking about it? 💜🌊'},
+  {name:'🔥 Flamur\'s Sky Tower',emoji:'🏰',animals:['flamur','peter'],
+   text:'Way up high! Flamur roars celebration songs so loud the clouds shake — and Peter has been practicing "LEXI IS HERE!" since yesterday morning. He is VERY ready. 🔥🦜'},
+  {name:'🌙 Moonlight Garden',emoji:'🌕',animals:['panda','blacky','luna'],
+   text:'Shhhh... this is the quiet magic place. Panda turns into clouds, Blacky walks on moonlight, and Luna is mapping every star in the sky — just for you. 🌙⭐'},
+];
+
+let curRoom=0, collected=new Set(), inventory=[];
+
+// ── START ──
+function startGame(){
+  document.getElementById('welcome').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
+  renderRoom();
+  setTimeout(()=>document.getElementById('surprise').classList.add('on'),800);
+}
+function startStory(){
+  document.getElementById('welcome').classList.add('hidden');
+  openStory();
+}
+
+// ── ROOMS ──
+function renderRoom(){
+  const r=rooms[curRoom];
+  document.getElementById('sctitle').textContent=r.name;
+  document.getElementById('scemoji').textContent=r.emoji;
+  document.getElementById('dtext').textContent=r.text;
+  document.getElementById('dname').textContent='Kira ⚡';
+
+  // Twinkle secret hint only in room 0
+  document.getElementById('secrethint').style.opacity=curRoom===0?'1':'0';
+
+  const sc=document.getElementById('scanimals');sc.innerHTML='';
+  r.animals.forEach((id,i)=>{
+    const a=animals.find(x=>x.id===id);if(!a)return;
+    const sp=document.createElement('span');
+    sp.className='sanimal';sp.textContent=a.emoji;sp.title=a.name;
+    sp.style.setProperty('--t',`${2.5+i*.4}s`);
+    sp.style.setProperty('--d',`${i*.2}s`);
+    sp.onclick=()=>showAnimal(a);
+    sc.appendChild(sp);
+  });
+
+  const ch=document.getElementById('dchoices');ch.innerHTML='';
+  if(curRoom!==0)addC('🌳 The Treehouse',()=>goR(0));
+  if(curRoom!==1)addC('🌊 Sierra\'s Pool',()=>goR(1));
+  if(curRoom!==2)addC('🔥 Sky Tower',()=>goR(2));
+  if(curRoom!==3)addC('🌙 Moonlight Garden',()=>goR(3));
+  addC('🎮 Memory Game (HARD!)',openMem);
+  addC('🧩 Riddle Challenge!',openPuzzle);
+}
+function addC(t,fn){const b=document.createElement('button');b.className='cbtn';b.textContent=t;b.onclick=fn;document.getElementById('dchoices').appendChild(b)}
+function goR(n){curRoom=n;renderRoom()}
+function nextRoom(){curRoom=(curRoom+1)%rooms.length;renderRoom()}
+function prevRoom(){curRoom=(curRoom-1+rooms.length)%rooms.length;renderRoom()}
+
+// ── ANIMAL POPUP ──
+function showAnimal(a){
+  document.getElementById('pem').textContent=a.emoji;
+  document.getElementById('pname').textContent=a.name;
+  document.getElementById('prole').textContent=a.role;
+  document.getElementById('prole').style.color=a.color;
+  document.getElementById('pdesc').textContent=a.desc;
+  document.getElementById('apop').classList.add('on');
+  if(!collected.has(a.id)){collected.add(a.id);inventory.push({e:a.item,n:a.name});updateInv()}
+}
+function closePop(){document.getElementById('apop').classList.remove('on')}
+function updateInv(){
+  const el=document.getElementById('inv');el.innerHTML='';
+  if(!inventory.length){el.innerHTML='<span style="color:rgba(255,255,255,.3);font-size:.78rem">Click animals to collect magic items!</span>';return}
+  inventory.forEach(i=>{const s=document.createElement('span');s.className='invitem';s.textContent=i.e;s.title=i.n;el.appendChild(s)})
+}
+
+// ── SURPRISE ──
+function closeSurprise(){document.getElementById('surprise').classList.remove('on');launchConfetti()}
+function launchConfetti(){
+  const cols=['#FFD700','#FF6B9D','#7DF9FF','#B44FFF','#4ADE80','#FF8C42'];
+  for(let i=0;i<70;i++){
+    const c=document.createElement('div');c.className='cf';
+    c.style.cssText=`left:${Math.random()*100}%;background:${cols[~~(Math.random()*cols.length)]};width:${5+Math.random()*9}px;height:${5+Math.random()*9}px;animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*2}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    document.body.appendChild(c);setTimeout(()=>c.remove(),5000);
+  }
+}
+
+// ── MEMORY GAME (HARD — 8 pairs) ──
+const memEmojis=['🐱','🐰','🧜‍♀️','🐉','🦊','🐼','🦜','👑'];
+let mfli=[],mmat=0,mlocked=false;
+function openMem(){document.getElementById('memgame').classList.add('on');initMem()}
+function initMem(){
+  mmat=0;mfli=[];mlocked=false;
+  document.getElementById('mgscore').textContent='Pairs: 0 / 8';
+  document.getElementById('mgsub').textContent='Find all 8 matching pairs! (Harder this time!)';
+  const pairs=[...memEmojis,...memEmojis].sort(()=>Math.random()-.5);
+  const gr=document.getElementById('mggrid');gr.innerHTML='';
+  gr.style.gridTemplateColumns='repeat(4, 72px)';
+  pairs.forEach((em,i)=>{
+    const c=document.createElement('div');c.className='mgcard';
+    c.dataset.e=em;c.dataset.f='0';c.textContent='❓';
+    c.onclick=()=>flipMem(c);gr.appendChild(c);
+  });
+}
+function flipMem(c){
+  if(mlocked||c.dataset.f==='1'||c.classList.contains('match'))return;
+  c.textContent=c.dataset.e;c.classList.add('flip');c.dataset.f='1';mfli.push(c);
+  if(mfli.length===2){
+    mlocked=true;const[a,b]=mfli;
+    if(a.dataset.e===b.dataset.e){
+      a.classList.add('match');b.classList.add('match');mmat++;
+      document.getElementById('mgscore').textContent=`Pairs: ${mmat} / 8`;
+      mfli=[];mlocked=false;
+      if(mmat===8){setTimeout(()=>{document.getElementById('mgsub').textContent='🏆 AMAZING! You found ALL 8 pairs! You\'re a genius! 🌟';launchConfetti()},400)}
+    }else{setTimeout(()=>{a.textContent='❓';a.classList.remove('flip');a.dataset.f='0';b.textContent='❓';b.classList.remove('flip');b.dataset.f='0';mfli=[];mlocked=false},1000)}
+  }
+}
+function closeMem(){document.getElementById('memgame').classList.remove('on')}
+
+// ── PUZZLE / RIDDLES ──
+const riddles=[
+  {q:'❓',text:'I am always in front of you but can never be seen. What am I?',opts:['The future','A ghost','Air','Your nose'],ans:0,exp:'The FUTURE is always ahead but invisible! Smart! ⚡'},
+  {q:'🌊',text:'Sierra can breathe underwater AND above water. What else can do this?',opts:['A fish','A duck','A rock','A frog'],ans:3,exp:'Frogs breathe both ways — just like Sierra! 🐸'},
+  {q:'🐢',text:'Arlo is 200 years old. If he was born in 1826, in what century was he born?',opts:['17th century','18th century','19th century','20th century'],ans:2,exp:'1826 is in the 19th century (1801-1900)! You\'re brilliant! 🗺️'},
+  {q:'🌟',text:'Luna counts stars every night. If she counts 12 on Monday and double that on Tuesday, how many total?',opts:['24','36','12','48'],ans:1,exp:'12 + 24 = 36 stars! Luna is impressed! 🦊'},
+  {q:'🔥',text:'Flamur breathes fire that never burns. What is the OPPOSITE of fire?',opts:['Ice','Water','Wind','Dark'],ans:1,exp:'Water is the opposite of fire! Flamur says you\'re the wisest! 🐉'},
+];
+let pzi=0,pzsc=0,pzactive=false;
+function openPuzzle(){document.getElementById('puzzle').classList.add('on');pzi=0;pzsc=0;showRiddle()}
+function showRiddle(){
+  if(pzi>=riddles.length){
+    document.getElementById('pzfeedback').textContent=pzsc>=4?`🏆 AMAZING! ${pzsc}/5! You\'re a genius! ⚡`:`⭐ ${pzsc}/5! You\'re learning! Try again!`;
+    document.getElementById('pzopts').innerHTML='';return;
+  }
+  const r=riddles[pzi];
+  document.getElementById('pzscore').textContent=`⭐ Score: ${pzsc} / ${riddles.length}`;
+  document.getElementById('pzq').textContent=r.q;
+  document.getElementById('pztext').textContent=r.text;
+  document.getElementById('pzfeedback').textContent='';
+  pzactive=true;
+  const op=document.getElementById('pzopts');op.innerHTML='';
+  r.opts.forEach((o,i)=>{
+    const b=document.createElement('button');b.className='pzopt';b.textContent=o;
+    b.onclick=()=>{if(!pzactive)return;pzactive=false;
+      if(i===r.ans){b.classList.add('correct');pzsc++;document.getElementById('pzfeedback').style.color='var(--green)';document.getElementById('pzfeedback').textContent='✅ '+r.exp}
+      else{b.classList.add('wrong');document.getElementById('pzfeedback').style.color='var(--red)';document.getElementById('pzfeedback').textContent='❌ '+r.exp}
+      setTimeout(()=>{pzi++;showRiddle()},2000);
+    };op.appendChild(b);
+  });
+}
+function closePuzzle(){document.getElementById('puzzle').classList.remove('on')}
+
+// ── SECRET ROOM ──
+const SECRET_CODE='7777'; // four lucky sevens
+let srInput='';
+function openSecret(){
+  document.getElementById('secret').classList.add('on');
+  srInput='';updateCode();
+  document.getElementById('srfeedback').textContent='';
+  document.getElementById('srtreasure').style.display='none';
+  document.getElementById('srsub').textContent='Enter the magic code to unlock the treasure!';
+  // Build keypad
+  const kp=document.getElementById('srkeypad');kp.innerHTML='';
+  ['1','2','3','4','5','6','7','8','9','←','0','✓'].forEach(k=>{
+    const b=document.createElement('div');b.className='srkey';b.textContent=k;
+    b.onclick=()=>{
+      if(k==='←'){srInput=srInput.slice(0,-1)}
+      else if(k==='✓'){checkCode()}
+      else if(srInput.length<4){srInput+=k}
+      updateCode();
+    };kp.appendChild(b);
+  });
+}
+function updateCode(){
+  for(let i=0;i<4;i++){
+    const d=document.getElementById(`d${i}`);
+    d.textContent=srInput[i]||'_';
+  }
+}
+function checkCode(){
+  if(srInput===SECRET_CODE){
+    document.getElementById('srfeedback').style.color='var(--gold)';
+    document.getElementById('srfeedback').textContent='✨ CORRECT! You found the secret! ✨';
+    document.getElementById('srsub').textContent='🏆 Secret treasure unlocked!';
+    document.getElementById('srkeypad').style.display='none';
+    document.getElementById('srtreasure').style.display='block';
+    launchConfetti();
+    // Show treasure items
+    const treasures=[
+      {e:'💎',n:'The Crystal Diamond'},
+      {e:'🗝️',n:'The Golden Key'},
+      {e:'📜',n:'The Spell Scroll'},
+      {e:'🌈',n:'Rainbow Dust'},
+      {e:'⚡',n:'Falcon\'s Lightning'},
+      {e:'🌙',n:'Moon Crystal'},
+    ];
+    const el=document.getElementById('srtems');el.innerHTML='';
+    treasures.forEach(t=>{
+      const d=document.createElement('div');d.className='sritem';
+      d.innerHTML=`<div class="sritem-em">${t.e}</div><div class="sritem-name">${t.n}</div>`;
+      el.appendChild(d);
+      if(!inventory.find(x=>x.e===t.e)){inventory.push({e:t.e,n:t.n});updateInv()}
+    });
+  }else{
+    document.getElementById('srfeedback').style.color='var(--red)';
+    document.getElementById('srfeedback').textContent='❌ Wrong code! Hint: four lucky sevens!';
+    srInput='';updateCode();
+  }
+}
+function closeSecret(){document.getElementById('secret').classList.remove('on');document.getElementById('srkeypad').style.display='grid'}
+
+// ── STORY ──
+const storyNodes={
+  start:{
+    scene:'⚡🌳',ch:'Chapter 1: A Message from the Sky',
+    text:'It was a perfectly ordinary morning in the treehouse — which meant it was about to become extraordinary. Suddenly, a bolt of blue lightning landed at your feet. Inside was a tiny scroll. It read:\n\n"Lexi — Sierra has lost her purple glow. Without it, her crystal pool will go dark forever. Only the bravest girl in the world can save her. — Kira the Electric Falcon ⚡"\n\nWhat do you do?',
+    choices:[{t:'Rush to Sierra\'s pool immediately!',n:'sierra1'},{t:'First ask Arlo the wise turtle for advice.',n:'arlo1'},{t:'Gather all the animals and make a plan.',n:'plan1'}]
+  },
+  sierra1:{
+    scene:'🌊💜',ch:'Chapter 2: The Dark Pool',
+    text:'You run straight to Sierra\'s crystal pool. The water that was always bright purple is now... grey. Sierra sits at the edge, her tail barely glowing.\n\n"Lexi," she says softly. "Someone stole the Moon Pearl — the source of my color. It was taken to the highest room of Flamur\'s tower. But the door is locked with a riddle."\n\nShe looks up hopefully.',
+    choices:[{t:'Go straight to Flamur\'s tower!',n:'flamur1'},{t:'Ask Sierra if she knows the riddle.',n:'sierra2'},{t:'Ask Peter the parrot — he knows everything!',n:'peter1'}]
+  },
+  arlo1:{
+    scene:'🐢✨',ch:'Chapter 2: Arlo\'s Ancient Wisdom',
+    text:'Arlo looks at you with his 200-year-old eyes and nods slowly.\n\n"The Moon Pearl was taken," he says. "Long ago, I mapped a secret tunnel from the Moonlight Garden to Flamur\'s tower. Blacky showed it to me under a full moon. Take this..." he hands you his tiny map. "The tunnel entrance is behind the star-shaped stone in the garden."\n\nHe taps his shell wisely.',
+    choices:[{t:'Take the map and find the secret tunnel!',n:'tunnel1'},{t:'Thank Arlo and go ask Sierra what happened.',n:'sierra1'},{t:'Gather everyone first — this is a team mission!',n:'plan1'}]
+  },
+  plan1:{
+    scene:'🌳👑',ch:'Chapter 2: The Great Council',
+    text:'You call everyone together. Thomas stands guard at the door. Vulturaș takes notes (she insists she is the secretary). Nutella brings pancakes (obviously). Max sits loyally at your side.\n\nTogether you figure it out: the Moon Pearl is in Flamur\'s tower, the door needs a riddle answer, and Blacky knows a secret path. But Blacky only appears at night...\n\nMia suddenly says "I remember a spell! I can make it night for 10 minutes!"',
+    choices:[{t:'Ask Mia to cast the night spell!',n:'mia1'},{t:'Wait for actual nighttime and come back.',n:'night1'},{t:'Try Flamur\'s tower door directly!',n:'flamur1'}]
+  },
+  sierra2:{
+    scene:'🌊🔮',ch:'Chapter 3: The Riddle',
+    text:'"I heard the riddle," Sierra whispers. "It goes:\n\nI have cities but no houses. I have mountains but no trees. I have water but no fish. I have roads but no cars. What am I?"\n\nShe looks at you. Her tail flickers faintly purple for a moment — like she believes you can do it.',
+    choices:[{t:'A MAP! The answer is a map!',n:'victory'},{t:'A dream?',n:'wrong1'},{t:'A painting?',n:'wrong1'}]
+  },
+  peter1:{
+    scene:'🦜⚡',ch:'Chapter 3: Peter Knows!',
+    text:'"LEXI! LEXI! ADVENTURE! ADVENTURE!" Peter screams before you even explain. Then he calms down.\n\n"The riddle on Flamur\'s door — I heard it! I know everything! I know 300 words! The answer is—" he pauses dramatically, puffs his chest — "A MAP! Because a map has cities but no houses, roads but no cars, water but no fish! I\'m VERY smart!"\n\nHe bows. You run!',
+    choices:[{t:'Run to Flamur\'s tower with the answer!',n:'victory'},{t:'Double-check with Arlo first.',n:'arlo1'}]
+  },
+  tunnel1:{
+    scene:'🌙🗝️',ch:'Chapter 3: The Secret Tunnel',
+    text:'You find the star-shaped stone in the Moonlight Garden. You push it. It rolls away to reveal a tiny glowing tunnel! You crawl through...\n\nOn the other side is the back of Flamur\'s treasure room. And there it is — the Moon Pearl — glowing softly in a glass box.\n\nBut it\'s locked. On the lock is written: "What is heavier — a kilogram of feathers or a kilogram of gold?"',
+    choices:[{t:'"They\'re the SAME! Both are one kilogram!"',n:'victory'},{t:'"Gold! Gold is heavier!"',n:'wrong1'},{t:'"Feathers! There are more of them!"',n:'wrong1'}]
+  },
+  mia1:{
+    scene:'🌙✨',ch:'Chapter 3: Mia\'s Magic',
+    text:'Mia closes her eyes. She wiggles her nose 7 times. She says the magic words very softly...\n\nAnd suddenly the sky turns dark! Stars appear! And Blacky — beautiful mysterious Blacky — appears from the shadows, leaving moonlight pawprints.\n\n"You called me in daytime?" she says, amused. "Impressive. I\'ll show you the way to Flamur\'s tower. Follow my pawprints."',
+    choices:[{t:'Follow Blacky\'s moonlight pawprints!',n:'victory'}]
+  },
+  night1:{
+    scene:'🌙⏳',ch:'An Unexpected Turn',
+    text:'You wait. The sun sets beautifully over the treehouse. Blacky appears exactly as the first star shows. She smiles.\n\n"I knew you\'d wait for me properly," she says. "The secret path is this way. But we must be quick — I can only stay until dawn."\n\nShe leads you through the Moonlight Garden to a hidden door behind the silver rose bush.',
+    choices:[{t:'Follow Blacky quickly!',n:'victory'}]
+  },
+  flamur1:{
+    scene:'🏰🔐',ch:'Chapter 3: The Locked Door',
+    text:'You run up to Flamur\'s tower. The door is locked with a glowing riddle engraved in gold:\n\n"I have cities but no houses. Mountains but no trees. Water but no fish. Roads but no cars. What am I?"\n\nFlamur watches from above, breathing little golden sparks nervously. He wants you to succeed.',
+    choices:[{t:'"A MAP!"',n:'victory'},{t:'"A dream?"',n:'wrong1'},{t:'"A picture?"',n:'wrong1'}]
+  },
+  wrong1:{
+    scene:'❌💭',ch:'Hmm...',
+    text:'The door doesn\'t open. A gentle ding sound. A tiny note appears:\n\n"Not quite! Think harder, brave Lexi. What has all those things but none of the living creatures?"\n\nYou think...',
+    choices:[{t:'"OH! A MAP! It\'s a MAP!"',n:'victory'},{t:'Ask Peter the parrot for help.',n:'peter1'}]
+  },
+  victory:{
+    scene:'💎🌟🏆',ch:'THE END: A Hero Returns',
+    text:'The door opens with a glorious golden sound!\n\nYou take the Moon Pearl and run to the crystal pool. You place it gently in the water.\n\nImmediately — WHOOOOSH — the whole pool explodes into the most beautiful purple light! Sierra LEAPS from the water, tail blazing purple, laughing and spinning!\n\nAll the animals cheer. Thomas roars. Vulturaș flaps her wings dramatically. Nutella drops her pancakes (a very big deal). Max barks at the stars.\n\nAnd Kira the Electric Falcon circles above, his wings leaving trails of blue lightning in the sky, and says:\n\n"I always knew you\'d do it, Lexi. You are the bravest girl in the whole treehouse. In the whole world. In the whole universe. ⚡💙"\n\n🎉 THE END — YOU ARE A HERO! 🎉',
+    choices:[{t:'🎮 Play Again from the Start!',n:'start'},{t:'🌳 Go to Free Play Mode',fn:'closeStory'}]
+  },
+};
+
+function openStory(){document.getElementById('story').classList.add('on');showStoryNode('start')}
+function showStoryNode(id){
+  const n=storyNodes[id];if(!n)return;
+  document.getElementById('styscene').textContent=n.scene;
+  document.getElementById('stynamediv').textContent=n.ch;
+  document.getElementById('stytext').textContent=n.text;
+  if(id==='victory')launchConfetti();
+  const ch=document.getElementById('stychoices');ch.innerHTML='';
+  (n.choices||[]).forEach(c=>{
+    const b=document.createElement('button');b.className='stycbtn';b.textContent=c.t;
+    b.onclick=()=>{
+      if(c.fn==='closeStory'){closeStory();startGame()}
+      else showStoryNode(c.n);
+    };ch.appendChild(b);
+  });
+}
+function closeStory(){
+  document.getElementById('story').classList.remove('on');
+  document.getElementById('welcome').classList.remove('hidden');
+}
+</script>
+</body>
+</html>
