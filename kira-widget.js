@@ -10,13 +10,13 @@
   const PRODUCTS = [
     { id:1,  title:"Ce am lăsat în urmă (roman românesc)", price:"$5", url:"https://alomiclemagic.gumroad.com/l/itpjzj", tags:"romanian novel fiction drama roman Elena Micle contemporary", audience:"romanian readers adults fiction lovers", category:"fiction" },
     { id:2,  title:"Russian for Kids — 3 Free Starter Lessons + Russia Map Activity (FREE)", price:"FREE", url:"https://alomiclemagic.gumroad.com/l/mokpnm", tags:"russia map activity free worksheet geography kids", audience:"kids parents teachers homeschoolers", category:"freebie" },
-    { id:3,  title:"Russian for Kids + Understanding Claude Bundle — SCHOOL LICENSE", price:"$499", url:"https://alomiclemagic.gumroad.com/l/vijhd", tags:"russian AI literacy bundle school district future skills language technology", audience:"schools districts administrators", category:"bundle" },
-    { id:4,  title:"Russian for Kids + Understanding Claude Bundle — TEACHER LICENSE", price:"$239", url:"https://alomiclemagic.gumroad.com/l/intfwu", tags:"russian AI literacy bundle teacher classroom future skills", audience:"teachers classroom educators", category:"bundle" },
-    { id:5,  title:"Russian for Kids + Understanding Claude Bundle — INDIVIDUAL LICENSE", price:"$129", url:"https://alomiclemagic.gumroad.com/l/wqvyu", tags:"russian AI literacy bundle homeschool family parents future skills", audience:"parents homeschoolers families", category:"bundle" },
+    { id:3,  title:"Russian for Kids + My AI Helper and Me Bundle — SCHOOL LICENSE", price:"$499", url:"https://alomiclemagic.gumroad.com/l/vijhd", tags:"russian AI literacy bundle school district future skills language technology", audience:"schools districts administrators", category:"bundle" },
+    { id:4,  title:"Russian for Kids + My AI Helper and Me Bundle — TEACHER LICENSE", price:"$239", url:"https://alomiclemagic.gumroad.com/l/intfwu", tags:"russian AI literacy bundle teacher classroom future skills", audience:"teachers classroom educators", category:"bundle" },
+    { id:5,  title:"Russian for Kids + My AI Helper and Me Bundle — INDIVIDUAL LICENSE", price:"$129", url:"https://alomiclemagic.gumroad.com/l/wqvyu", tags:"russian AI literacy bundle homeschool family parents future skills", audience:"parents homeschoolers families", category:"bundle" },
     { id:6,  title:"Mom's Command Center — Monthly Membership", price:"$19.99/mo", url:"https://alomiclemagic.gumroad.com/l/crpbiv", tags:"membership moms mothers community support monthly organization overwhelmed busy", audience:"moms mothers parents women", category:"membership" },
-    { id:7,  title:"Understanding Claude — AI for Kids (25 Lessons) — SCHOOL LICENSE", price:"$299", url:"https://gumroad.com/products/cgfkso", tags:"AI literacy Claude kids artificial intelligence school district technology future", audience:"schools districts", category:"ai-literacy" },
-    { id:8,  title:"Understanding Claude — AI for Kids — TEACHER LICENSE", price:"$149", url:"https://alomiclemagic.gumroad.com/l/syzdu", tags:"AI literacy Claude kids teacher classroom technology", audience:"teachers", category:"ai-literacy" },
-    { id:9,  title:"Understanding Claude — AI for Kids — INDIVIDUAL LICENSE", price:"$79", url:"https://alomiclemagic.gumroad.com/l/txbjp", tags:"AI literacy Claude kids homeschool parents family technology", audience:"parents homeschoolers families", category:"ai-literacy" },
+    { id:7,  title:"My AI Helper and Me — AI for Kids (25 Lessons) — SCHOOL LICENSE", price:"$299", url:"https://gumroad.com/products/cgfkso", tags:"AI literacy kids artificial intelligence school district technology future", audience:"schools districts", category:"ai-literacy" },
+    { id:8,  title:"My AI Helper and Me — AI for Kids — TEACHER LICENSE", price:"$149", url:"https://alomiclemagic.gumroad.com/l/syzdu", tags:"AI literacy kids teacher classroom technology", audience:"teachers", category:"ai-literacy" },
+    { id:9,  title:"My AI Helper and Me — AI for Kids — INDIVIDUAL LICENSE", price:"$79", url:"https://alomiclemagic.gumroad.com/l/txbjp", tags:"AI literacy kids homeschool parents family technology", audience:"parents homeschoolers families", category:"ai-literacy" },
     { id:10, title:"Russian for Kids — Complete Beginners Course — SCHOOL LICENSE", price:"$299", url:"https://alomiclemagic.gumroad.com/l/gfrsen", tags:"Russian language kids beginners school district foreign language", audience:"schools districts", category:"language" },
     { id:11, title:"Russian for Kids — Complete Beginners Course — TEACHER LICENSE", price:"$149", url:"https://alomiclemagic.gumroad.com/l/svjtnz", tags:"Russian language kids beginners teacher classroom", audience:"teachers", category:"language" },
     { id:12, title:"Russian for Kids — Complete Beginners Course — INDIVIDUAL LICENSE", price:"$79", url:"https://alomiclemagic.gumroad.com/l/rdvsj", tags:"Russian language kids beginners homeschool family parents", audience:"parents homeschoolers", category:"language" },
@@ -58,7 +58,7 @@ SMART MATCHING RULES:
 - License logic: SCHOOL = unlimited school use, TEACHER = one classroom, INDIVIDUAL = home/personal/homeschool
 - If someone is overwhelmed/burned out/mom → Mom's Command Center membership
 - If someone wants to teach English → TESOL course
-- If someone asks about AI for kids → Understanding Claude courses
+- If someone asks about AI for kids → My AI Helper and Me courses
 - If someone wants a Romanian novel → Ce am lăsat în urmă
 - If someone wants romance in English → Electric Blue
 - Always include the direct product URL when recommending (Gumroad or Amazon, exactly as listed in the catalog)

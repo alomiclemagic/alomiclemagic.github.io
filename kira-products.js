@@ -36,26 +36,26 @@ const KIRA_PRODUCTS = [
   // ── AI LITERACY ─────────────────────────────
   {
     id: 7,
-    title: "Understanding Claude — A Kid's Complete Guide to AI (25 Lessons) — SCHOOL LICENSE",
+    title: "My AI Helper and Me — A Kid's Guide to AI Assistants (25 Lessons) — SCHOOL LICENSE",
     category: "ai-literacy",
     license: "school",
     language: "en",
     audience: ["schools", "educators", "districts", "homeschool co-ops"],
-    tags: ["AI literacy", "kids", "Claude", "school", "technology", "future skills"],
+    tags: ["AI literacy", "kids", "school", "technology", "future skills"],
     price: 299,
     currency: "USD",
     url: "https://gumroad.com/products/cgfkso",
-    description: "25-lesson AI literacy course for kids about Claude and AI. School/district license for unlimited classroom use.",
+    description: "25-lesson AI literacy course for families about AI assistants. School/district license for unlimited classroom use.",
     pitch: "Give your whole school the AI literacy foundation every child needs — 25 lessons, school-wide license."
   },
   {
     id: 8,
-    title: "Understanding Claude — A Kid's Complete Guide to AI — TEACHER LICENSE",
+    title: "My AI Helper and Me — A Kid's Guide to AI Assistants — TEACHER LICENSE",
     category: "ai-literacy",
     license: "teacher",
     language: "en",
     audience: ["teachers", "individual classrooms"],
-    tags: ["AI literacy", "kids", "Claude", "teacher", "technology"],
+    tags: ["AI literacy", "kids", "teacher", "technology"],
     price: 149,
     currency: "USD",
     url: "https://alomiclemagic.gumroad.com/l/syzdu",
@@ -64,12 +64,12 @@ const KIRA_PRODUCTS = [
   },
   {
     id: 9,
-    title: "Understanding Claude — A Kid's Complete Guide to AI — INDIVIDUAL LICENSE",
+    title: "My AI Helper and Me — A Kid's Guide to AI Assistants — INDIVIDUAL LICENSE",
     category: "ai-literacy",
     license: "individual",
     language: "en",
     audience: ["parents", "homeschoolers", "individual families"],
-    tags: ["AI literacy", "kids", "Claude", "homeschool", "parents", "technology"],
+    tags: ["AI literacy", "kids", "homeschool", "parents", "technology"],
     price: 79,
     currency: "USD",
     url: "https://alomiclemagic.gumroad.com/l/txbjp",
@@ -134,7 +134,7 @@ const KIRA_PRODUCTS = [
   // ── BUNDLES: Russian + AI Literacy ──────────
   {
     id: 3,
-    title: "Russian for Kids + Understanding Claude — SCHOOL LICENSE",
+    title: "Russian for Kids + My AI Helper and Me — SCHOOL LICENSE",
     category: "bundle",
     language: "en",
     audience: ["schools", "districts", "language + tech programs"],
@@ -142,12 +142,12 @@ const KIRA_PRODUCTS = [
     price: 499,
     currency: "USD",
     url: "https://alomiclemagic.gumroad.com/l/vijhd",
-    description: "School license bundle combining Russian for Kids + Understanding Claude AI course. Language + AI literacy — the two most future-ready skills in one.",
+    description: "School license bundle combining Russian for Kids + My AI Helper and Me AI course. Language + AI literacy — the two most future-ready skills in one.",
     pitch: "Two future-ready skills in one bundle: language + AI literacy, school-wide license."
   },
   {
     id: 4,
-    title: "Russian for Kids + Understanding Claude — TEACHER LICENSE",
+    title: "Russian for Kids + My AI Helper and Me — TEACHER LICENSE",
     category: "bundle",
     language: "en",
     audience: ["teachers", "classroom educators"],
@@ -155,12 +155,12 @@ const KIRA_PRODUCTS = [
     price: 239,
     currency: "USD",
     url: "https://alomiclemagic.gumroad.com/l/intfwu",
-    description: "Teacher license bundle: Russian for Kids + Understanding Claude AI literacy course.",
+    description: "Teacher license bundle: Russian for Kids + My AI Helper and Me AI literacy course.",
     pitch: "Teach language AND AI in your classroom — the ultimate future-skills combo."
   },
   {
     id: 5,
-    title: "Russian for Kids + Understanding Claude — INDIVIDUAL LICENSE",
+    title: "Russian for Kids + My AI Helper and Me — INDIVIDUAL LICENSE",
     category: "bundle",
     language: "en",
     audience: ["parents", "homeschoolers", "families"],
@@ -168,7 +168,7 @@ const KIRA_PRODUCTS = [
     price: 129,
     currency: "USD",
     url: "https://alomiclemagic.gumroad.com/l/wqvyu",
-    description: "Individual license bundle: Russian for Kids + Understanding Claude AI literacy course.",
+    description: "Individual license bundle: Russian for Kids + My AI Helper and Me AI literacy course.",
     pitch: "Give your child two superpowers: a new language and AI understanding — at home."
   },
 
@@ -402,7 +402,7 @@ const KIRA_PRODUCTS = [
 // ── CATEGORY DESCRIPTIONS for Kira ──────────────
 const KIRA_CATEGORIES = {
   "fiction": "Romanian and English novels by Elena Micle",
-  "ai-literacy": "Courses teaching children about AI and Claude",
+  "ai-literacy": "Courses teaching families about AI assistants",
   "language-learning": "Russian language courses for kids",
   "bundle": "Combined course bundles for maximum value",
   "membership": "Monthly membership program for moms",

@@ -146,7 +146,7 @@ def build_youtube_description(
 → Electric Blue (Romance): {LINKS["amazon"]}
 → One More Valentine (Romance): {LINKS["amazon"]}
 → Stories for My Daughter: {LINKS["amazon"]}
-→ Understanding Claude — AI for Kids: {LINKS["amazon"]}
+→ My AI Helper and Me — AI for Kids: {LINKS["amazon"]}
 → Russian for Kids Workbook: {LINKS["amazon"]}
 Browse all → {LINKS["amazon"]}
 """
