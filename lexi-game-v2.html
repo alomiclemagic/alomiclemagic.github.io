@@ -209,7 +209,7 @@ body{background:var(--sky);font-family:'Nunito',sans-serif;min-height:100vh;over
       <div class="falcon">⚡🦅</div>
       <div class="kira-msg">
         <strong style="color:var(--electric)">Kira the Electric Falcon</strong> says:<br>
-        "Lexi! New secret room, harder puzzles, a STORY adventure — and Nutella the cat is waiting! 🐱 Let's go!"
+        "Lexi! New secret room, harder puzzles, a STORY adventure — and Nutellu' the cat is waiting! 🐱 Let's go!"
       </div>
     </div>
   </div>
@@ -260,7 +260,7 @@ body{background:var(--sky);font-family:'Nunito',sans-serif;min-height:100vh;over
     <div class="bdtitle">A Surprise for You, Lexi! 🎉</div>
     <div class="bdmsg">
       Your treehouse is HERE — with a secret room, story adventures, harder puzzles, and all your animal friends waiting for you! 💙<br><br>
-      Sierra has her purple tail. Nutella is a cat with golden eyes. Vulturaș still has her tiny crown. And the Electric Falcon will ALWAYS be your guide. ⚡<br><br>
+      Sierra has her purple tail. Nutellu' is a cat with golden eyes. Vulturaș still has her tiny crown. And the Electric Falcon will ALWAYS be your guide. ⚡<br><br>
       <strong style="color:var(--gold)">You are magical, brave and smart. 🌟</strong>
     </div>
     <button class="bdbtn" onclick="closeSurprise()">Start the Adventure! 🚀</button>
@@ -348,8 +348,8 @@ const animals=[
   {id:'flamur',emoji:'🐉',name:'Flamur',role:'The Golden Dragon',color:'#FFD700',
    desc:'Flamur has enormous golden wings that sparkle in the sunlight. His fire is warm and magical — it never burns, it just makes everything glow like stars! He guards the highest tower and loves to roar celebration songs so loud the clouds shake.',
    item:'🔥',room:2},
-  {id:'nutella',emoji:'🐈',name:'Nutella',role:'The Chocolate-Colored Cat',color:'#8B4513',
-   desc:'Nutella is a beautiful cat with chocolate-brown fur and golden eyes — She carries a tiny jar of her favorite treat everywhere. She is the best cook in the treehouse and always saves the last pancake for Lexi.',
+  {id:'nutella',emoji:'🐈',name:'Nutellu\'',role:'The Chocolate-Colored Cat',color:'#8B4513',
+   desc:'Nutellu\' is a beautiful cat with chocolate-brown fur and golden eyes — He carries a tiny jar of his favorite treat everywhere. He is the best cook in the treehouse and always saves the last pancake for Lexi.',
    item:'🥞',room:0},
   {id:'panda',emoji:'🐼',name:'Panda',role:'The Dreamy Cloud Panda',color:'#FFFFFF',
    desc:'Panda can turn INTO a cloud! When it rains on sunny days, it\'s usually Panda being dramatic up there. He shapes clouds into hearts, stars, and sometimes into Lexi\'s face! At night he floats above the bed to chase away bad dreams.',
@@ -605,7 +605,7 @@ const storyNodes={
   },
   plan1:{
     scene:'🌳👑',ch:'Chapter 2: The Great Council',
-    text:'You call everyone together. Thomas stands guard at the door. Vulturaș takes notes (she insists she is the secretary). Nutella brings pancakes (obviously). Max sits loyally at your side.\n\nTogether you figure it out: the Moon Pearl is in Flamur\'s tower, the door needs a riddle answer, and Blacky knows a secret path. But Blacky only appears at night...\n\nMia suddenly says "I remember a spell! I can make it night for 10 minutes!"',
+    text:'You call everyone together. Thomas stands guard at the door. Vulturaș takes notes (she insists she is the secretary). Nutellu' brings pancakes (obviously). Max sits loyally at your side.\n\nTogether you figure it out: the Moon Pearl is in Flamur\'s tower, the door needs a riddle answer, and Blacky knows a secret path. But Blacky only appears at night...\n\nMia suddenly says "I remember a spell! I can make it night for 10 minutes!"',
     choices:[{t:'Ask Mia to cast the night spell!',n:'mia1'},{t:'Wait for actual nighttime and come back.',n:'night1'},{t:'Try Flamur\'s tower door directly!',n:'flamur1'}]
   },
   sierra2:{
@@ -645,7 +645,7 @@ const storyNodes={
   },
   victory:{
     scene:'💎🌟🏆',ch:'THE END: A Hero Returns',
-    text:'The door opens with a glorious golden sound!\n\nYou take the Moon Pearl and run to the crystal pool. You place it gently in the water.\n\nImmediately — WHOOOOSH — the whole pool explodes into the most beautiful purple light! Sierra LEAPS from the water, tail blazing purple, laughing and spinning!\n\nAll the animals cheer. Thomas roars. Vulturaș flaps her wings dramatically. Nutella drops her pancakes (a very big deal). Max barks at the stars.\n\nAnd Kira the Electric Falcon circles above, his wings leaving trails of blue lightning in the sky, and says:\n\n"I always knew you\'d do it, Lexi. You are the bravest girl in the whole treehouse. In the whole world. In the whole universe. ⚡💙"\n\n🎉 THE END — YOU ARE A HERO! 🎉',
+    text:'The door opens with a glorious golden sound!\n\nYou take the Moon Pearl and run to the crystal pool. You place it gently in the water.\n\nImmediately — WHOOOOSH — the whole pool explodes into the most beautiful purple light! Sierra LEAPS from the water, tail blazing purple, laughing and spinning!\n\nAll the animals cheer. Thomas roars. Vulturaș flaps her wings dramatically. Nutellu' drops his pancakes (a very big deal). Max barks at the stars.\n\nAnd Kira the Electric Falcon circles above, his wings leaving trails of blue lightning in the sky, and says:\n\n"I always knew you\'d do it, Lexi. You are the bravest girl in the whole treehouse. In the whole world. In the whole universe. ⚡💙"\n\n🎉 THE END — YOU ARE A HERO! 🎉',
     choices:[{t:'🎮 Play Again from the Start!',n:'start'},{t:'🌳 Go to Free Play Mode',fn:'closeStory'}]
   },
 };
